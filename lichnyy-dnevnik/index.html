@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Освободить место для нового — личный календарь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coffee:#3b2b24;--chocolate:#604638;--caramel:#a77b5b;--gold:#bd965d;
+  --gold-light:#e8d8bd;--milk:#f5efe6;--paper:#fffdf9;--ink:#302923;
+  --muted:#82766b;--line:#e6dbce;--sage:#788875;--rose:#a87978;
+  --shadow:0 16px 42px rgba(58,42,31,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eee4d8,#f8f4ed 48%,#e9dfd3);color:var(--ink);font-family:'Montserrat',Arial,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:30px 22px 60px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#34251f,#594133 58%,#806044);color:#fff8ee;border-radius:26px;padding:34px 38px;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(232,216,189,.22);border-radius:50%;right:-65px;top:-155px;box-shadow:0 0 0 22px rgba(232,216,189,.035),0 0 0 48px rgba(232,216,189,.025)}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#dfc59e;font-weight:700}
+h1{font-size:clamp(27px,4vw,43px);line-height:1.13;margin:12px 0 10px;font-weight:700;max-width:720px}
+.hero p{margin:0;color:#e8ddd0;font-size:13px;line-height:1.7;max-width:690px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid rgba(232,216,189,.32);border-radius:999px;padding:8px 12px;font-size:10px;color:#f0dfc7}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 2px 16px;flex-wrap:wrap}
+.progress-wrap{flex:1;min-width:220px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.progress{height:8px;background:#e4d8ca;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a4e,#c2a16d);border-radius:20px;transition:width .25s}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 10px 'Montserrat',sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--coffee);padding:10px 14px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px);border-color:var(--gold)}
+button.primary{background:var(--gold);color:#fff;border-color:var(--gold)}
+.week{margin:22px 0 28px}
+.week-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 3px 13px}
+.week-head h2{margin:0;color:var(--coffee);font-size:17px}
+.week-head span{font-size:10px;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:15px;min-height:290px;padding:13px 11px 11px;box-shadow:0 5px 16px rgba(58,42,31,.045);display:flex;flex-direction:column;position:relative}
+.day.special{border-color:#c8a878;box-shadow:inset 0 3px 0 var(--gold),0 5px 16px rgba(58,42,31,.05)}
+.day .date{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.04em}
+.day h3{font-size:11px;line-height:1.4;margin:8px 0;color:var(--coffee)}
+.task{font-size:10px;line-height:1.55;color:#5e534b;margin:0 0 10px}
+.focus{background:#f7f1e8;border-radius:9px;padding:8px;font-size:9px;line-height:1.5;color:#6b594a;margin:0 0 10px}
+.focus b{display:block;font-size:8px;letter-spacing:.1em;color:var(--gold);margin-bottom:3px}
+.checks{display:grid;gap:6px;margin-top:auto;padding-top:5px}
+.check{display:flex;align-items:center;gap:6px;font-size:8px;color:var(--muted);cursor:pointer}
+input[type=checkbox]{accent-color:#92704e;width:13px;height:13px;margin:0;flex:none}
+.notes{width:100%;min-height:52px;resize:vertical;border:0;border-top:1px dashed #d9cbbb;background:transparent;margin-top:10px;padding:7px 0 0;font:9px 'Montserrat',sans-serif;color:var(--ink);outline:none}
+.notes::placeholder{color:#b0a397}
+.manifest{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;margin-top:28px;box-shadow:var(--shadow)}
+.section-kicker{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.manifest h2{font-size:21px;color:var(--coffee);margin:7px 0 7px}
+.intro{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 18px}
+.manifest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.manifest-card{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fffefa}
+.manifest-card h3{margin:0 0 8px;font-size:12px;color:var(--coffee)}
+.manifest-card p{font-size:10px;line-height:1.7;color:#62564d;margin:0}
+.ritual{margin-top:16px;background:#f6f0e7;border-radius:14px;padding:15px}
+.ritual h3{font-size:11px;color:var(--coffee);margin:0 0 10px}
+.ritual-list{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.ritual-list label{display:flex;gap:7px;align-items:flex-start;font-size:9px;line-height:1.5;color:#66594f}
+.reflection{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.reflection label{font-size:10px;font-weight:700;color:var(--coffee);display:block;margin-bottom:7px}
+.reflection textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffefa;font:10px 'Montserrat',sans-serif;resize:vertical;outline-color:var(--gold)}
+.manifest-quote{text-align:center;margin:20px auto 0;max-width:760px;color:var(--coffee);font-size:14px;line-height:1.7;font-weight:700}
+.footer{text-align:center;color:#98897c;font-size:9px;margin:22px 0 0}
+@media(max-width:900px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:245px}.ritual-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.page{padding:14px 10px 35px}.hero{padding:25px 22px;border-radius:18px}.calendar{grid-template-columns:1fr}.day{min-height:0}.manifest{padding:17px}.manifest-grid,.reflection{grid-template-columns:1fr}.week-head{align-items:start;flex-direction:column}}
+@media print{
+ body{background:#fff}.page{max-width:none;padding:0}.hero{background:#3b2b24!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none}
+ .topbar .actions{display:none}.calendar{grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:255px;box-shadow:none;break-inside:avoid;padding:8px}
+ .week{break-after:page}.manifest{box-shadow:none;break-before:page}.notes{min-height:38px}
+ button{display:none}.footer{margin-top:10px}
+}
+
+/* Reflection journal */
+.reflection-journal{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.reflection-journal .section-intro{font-size:11px;line-height:1.75;color:var(--muted);max-width:850px}
+.question-group{border:1px solid var(--line);border-radius:15px;margin:12px 0;background:#fffefa;overflow:hidden}
+.question-group summary{cursor:pointer;list-style:none;padding:15px 17px;font-size:12px;font-weight:700;color:var(--coffee);display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#f8f2e9,#fffdf9)}
+.question-group summary::-webkit-details-marker{display:none}
+.question-group summary:after{content:'＋';color:var(--gold);font-size:17px;font-weight:500}
+.question-group[open] summary:after{content:'−'}
+.question-group .group-hint{padding:0 17px 9px;margin-top:-3px;font-size:9px;color:var(--muted);background:#fffdf9}
+.questions{padding:3px 17px 16px;display:grid;gap:13px}
+.question-item{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.question-item label{font-size:10px;line-height:1.6;font-weight:600;color:#51453c}
+.question-item textarea{width:100%;min-height:64px;border:1px solid #e6dbce;border-radius:9px;background:#fffefa;padding:9px 10px;font:10px/1.6 'Montserrat',sans-serif;color:var(--ink);resize:vertical;outline-color:var(--gold)}
+.question-item textarea::placeholder{color:#b0a397}
+.reflection-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.privacy-note{font-size:9px;line-height:1.6;color:var(--muted);background:#f6f0e7;border-radius:10px;padding:11px 13px}
+@media(max-width:600px){.reflection-journal{padding:16px}.question-group summary{padding:13px}.questions{padding:3px 12px 14px}}
+@media print{.reflection-journal{box-shadow:none;break-before:page}.question-group{break-inside:avoid}.question-group:not([open]) .questions{display:grid}.question-item textarea{min-height:48px}}
+
+
+/* Screen-by-screen reflection wizard */
+.reflection-journal.wizard-mode .question-group{display:none;border:0;background:transparent;margin:0}
+.reflection-journal.wizard-mode .question-group.active-group{display:block}
+.reflection-journal.wizard-mode .question-group summary{display:none}
+.reflection-journal.wizard-mode .question-group .group-hint{padding:0 0 12px;background:transparent;font-size:11px;line-height:1.6}
+.reflection-journal.wizard-mode .questions{padding:0;display:block}
+.reflection-journal.wizard-mode .question-item{display:none;min-height:260px;align-content:start;gap:14px;border:1px solid var(--line);border-radius:18px;background:#fffefa;padding:25px;box-shadow:0 8px 24px rgba(58,42,31,.05)}
+.reflection-journal.wizard-mode .question-item.active-question{display:grid}
+.reflection-journal.wizard-mode .question-item label{font-size:clamp(15px,2vw,20px);line-height:1.55;color:var(--coffee)}
+.reflection-journal.wizard-mode .question-item textarea{min-height:150px;font-size:13px;padding:14px}
+.wizard-head{margin:20px 0 12px}.wizard-kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}.wizard-question-count{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;margin:12px 0 7px}.wizard-track{height:7px;background:#e9dfd3;border-radius:20px;overflow:hidden}.wizard-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a4e,#c2a16d);transition:width .2s}.wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.wizard-nav .right{display:flex;gap:8px}.wizard-nav button{font-size:11px;padding:12px 18px}.wizard-nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}.wizard-tip{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(max-width:600px){.reflection-journal.wizard-mode .question-item{padding:18px;min-height:300px}.reflection-journal.wizard-mode .question-item textarea{min-height:170px}.wizard-nav button{padding:11px 13px}}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">Личный календарь · 1–14 декабря</div>
+    <h1>Освободить место<br>для нового</h1>
+    <p>Две недели ясных решений, бережного завершения прошлого и внимания к настоящему. Не нужно успеть всё идеально — достаточно одного честного шага за день.</p>
+    <div class="hero-meta">
+      <span class="pill">01 · Новые границы</span><span class="pill">02 · Отпустить прошлое</span><span class="pill">03 · Открыть настоящее</span>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Мой прогресс</span><strong id="progressText">0 из 42 отметок</strong></div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+    <div class="actions">
+      <button onclick="window.print()">Распечатать</button>
+      <button onclick="exportNotes()">Сохранить заметки</button>
+      <button class="primary" onclick="resetChecks()">Сбросить отметки</button>
+    </div>
+  </div>
+
+  <section class="week">
+    <div class="week-head"><h2>Неделя I · Расчистить пространство</h2><span>1–7 декабря</span></div>
+    <div class="calendar">
+      <article class="day"><div class="date">01 · ДЕКАБРЯ</div><h3>Мои границы</h3><p class="task">Записать, что я сохраняю в общении с Николаем, а что прекращаю.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я вправе выбирать формат отношений.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Шаг дня</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои заметки…"></textarea></article>
+      <article class="day"><div class="date">02 · ДЕКАБРЯ</div><h3>Подготовка</h3><p class="task">Подготовить слова для разговора с Николаем. Пока не начинать его.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я говорю спокойно и ясно.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Шаг дня</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои заметки…"></textarea></article>
+      <article class="day"><div class="date">03 · ДЕКАБРЯ</div><h3>Настрой на театр</h3><p class="task">Представить спокойный вечер без ожиданий и обещаний. Разрешить себе получить удовольствие.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я могу наслаждаться настоящим моментом.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Шаг дня</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои заметки…"></textarea></article>
+      <article class="day"><div class="date">04 · ДЕКАБРЯ</div><h3>Спокойствие</h3><p class="task">Не начинать разговор о переменах до театра. Сосредоточиться на своих делах.</p><div class="focus"><b>ФОКУС ДНЯ</b>Моя жизнь не стоит на паузе.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Шаг дня</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои заметки…"></textarea></article>
+      <article class="day"><div class="date">05 · ДЕКАБРЯ</div><h3>Организация</h3><p class="task">Проверить билеты и договорённости о вечере в театре.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я открыта приятным событиям.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Шаг дня</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои заметки…"></textarea></article>
+      <article class="day special"><div class="date">06 · ДЕКАБРЯ</div><h3>Театр с Николаем</h3><p class="task">Сходить в театр. Просто провести совместный вечер — без необходимости решать всё в этот день.</p><div class="focus"><b>ФОКУС ДНЯ</b>Совместный вечер не отменяет моих границ.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Театр</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Как прошёл вечер…"></textarea></article>
+      <article class="day special"><div class="date">07 · ДЕКАБРЯ</div><h3>Разговор с Николаем</h3><p class="task">Спокойно обозначить решение: сохранить человеческое и родительское общение, прекратить интимную связь.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я выбираю честность с собой.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · настрой</label><label class="check"><input type="checkbox"> Разговор</label><label class="check"><input type="checkbox"> Вечер · записать ощущения</label></div><textarea class="notes" placeholder="Что я чувствую после разговора…"></textarea></article>
+    </div>
+  </section>
+
+  <section class="week">
+    <div class="week-head"><h2>Неделя II · Открыть пространство настоящему</h2><span>8–14 декабря</span></div>
+    <div class="calendar">
+      <article class="day"><div class="date">08 · ДЕКАБРЯ</div><h3>Закрепить границы</h3><p class="task">Отделять родительские вопросы от личной близости. Не возвращаться к прежнему формату из привычки или чувства вины.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я могу быть доброжелательной и твёрдой.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Шаг дня</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои заметки…"></textarea></article>
+      <article class="day"><div class="date">09 · ДЕКАБРЯ</div><h3>Слава · осмыслить</h3><p class="task">Записать: что дала мне эта история, что причинило боль и чего я больше не хочу повторять.</p><div class="focus"><b>ФОКУС ДНЯ</b>Прошлое — часть моей истории, не мой маршрут.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Письменная практика</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Что я поняла…"></textarea></article>
+      <article class="day"><div class="date">10 · ДЕКАБРЯ</div><h3>Слава · отпустить</h3><p class="task">Не писать первой и не искать объяснения в молчании. Перестать ждать продолжения, которое не создаётся вдвоём.</p><div class="focus"><b>ФОКУС ДНЯ</b>Моя ценность не зависит от чужого ответа.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Отпустить ожидание</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Что я отпускаю…"></textarea></article>
+      <article class="day"><div class="date">11 · ДЕКАБРЯ</div><h3>Вернуться к себе</h3><p class="task">Выбрать занятие только для себя: творчество, прогулка, уход за собой или отдых.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я уже создаю жизнь, которая мне нравится.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Время для себя</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Что порадовало меня…"></textarea></article>
+      <article class="day"><div class="date">12 · ДЕКАБРЯ</div><h3>Вова · мои желания</h3><p class="task">Записать, каких отношений я хочу: инициативы, встреч, регулярности, взаимности, открытости и определённости.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я открыта взаимной любви.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Записать желания</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="В отношениях мне важно…"></textarea></article>
+      <article class="day"><div class="date">13 · ДЕКАБРЯ</div><h3>Вова · реальность</h3><p class="task">Смотреть на реальные проявления: инициативу, встречи, интерес и последовательность поступков.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я выбираю реальность, а не догадки.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Наблюдать без догадок</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Что я вижу в реальности…"></textarea></article>
+      <article class="day"><div class="date">14 · ДЕКАБРЯ</div><h3>Итоги двух недель</h3><p class="task">Оценить изменения: что завершено, что стало яснее и какой следующий шаг я выбираю для себя.</p><div class="focus"><b>ФОКУС ДНЯ</b>Я сама определяю, что впускать в свою жизнь.</div><div class="checks"><label class="check"><input type="checkbox"> Утро · манифестации</label><label class="check"><input type="checkbox"> Подвести итоги</label><label class="check"><input type="checkbox"> Вечер · благодарность</label></div><textarea class="notes" placeholder="Мои главные выводы…"></textarea></article>
+    </div>
+  </section>
+
+  <section class="manifest">
+    <div class="section-kicker">Ежедневная практика</div>
+    <h2>Настроиться. Почувствовать. Действовать.</h2>
+    <p class="intro">Манифестация — не ожидание чуда и не попытка управлять чужой волей. Это ясный фокус на желаемом, поддержка внутреннего состояния и конкретные шаги в его направлении.</p>
+    <div class="manifest-grid">
+      <div class="manifest-card"><h3>❤️ Отношения</h3><p>Я открыта взаимным, честным и тёплым отношениям. Рядом со мной человек, который выбирает меня свободно, проявляется последовательно и готов строить близость вместе со мной. Я не добиваюсь любви — я участвую в отношениях, где есть взаимность.</p></div>
+      <div class="manifest-card"><h3>💻 Сайты и собственный доход</h3><p>Мои навыки и идеи востребованы. Я создаю качественные сайты, нахожу своих клиентов и получаю достойную оплату за свою работу. Мой доход растёт вместе с опытом, портфолио и уверенностью в ценности того, что я создаю.</p></div>
+      <div class="manifest-card"><h3>🎓 Колледж и платформа СДО</h3><p>Я уверенно вхожу в новую профессиональную роль. Руководство видит мои компетенции и доверяет мне развитие и ведение платформы СДО. Я создаю удобную и полезную цифровую образовательную среду и получаю признание за свою работу.</p></div>
+      <div class="manifest-card"><h3>🌿 Моё состояние</h3><p>Я чувствую собственную ценность уже сейчас. Я разрешаю себе достаток, спокойствие, радость, интересные возможности и достойное отношение. Я замечаю то, что уже получается, и поддерживаю себя конкретными действиями.</p></div>
+    </div>
+    <div class="ritual">
+      <h3>Мой ежедневный ритуал</h3>
+      <div class="ritual-list">
+        <label><input type="checkbox"> Утром прочитать свои утверждения.</label>
+        <label><input type="checkbox"> Представить желаемое и почувствовать уверенность.</label>
+        <label><input type="checkbox"> Сделать один конкретный шаг к цели.</label>
+        <label><input type="checkbox"> Вечером записать три благодарности.</label>
+      </div>
+    </div>
+    <div class="reflection">
+      <div><label for="actionNote">Мой шаг сегодня</label><textarea id="actionNote" placeholder="Что конкретно я сделаю сегодня?"></textarea></div>
+      <div><label for="gratitudeNote">За что я сегодня благодарна</label><textarea id="gratitudeNote" placeholder="Три вещи, которые уже есть в моей жизни…"></textarea></div>
+    </div>
+    <div class="manifest-quote">«Я не выбираю мужчину, чтобы заполнить освободившееся место.<br>Я освобождаю место для отношений, которых действительно хочу».</div>
+  </section>
+
+  <section class="reflection-journal" id="selfReflection">
+    <div class="section-kicker">Большая практика самоанализа</div>
+    <h2>Моя карта отношений и желаний</h2>
+    <p class="section-intro">Отвечай письменно, в своём темпе. Не обязательно проходить все разделы за один раз. Здесь важны не красивые формулировки, а честные ответы. Каждый вопрос — отдельное поле, которое можно заполнять и дополнять.</p>
+    <div class="privacy-note">🔒 <b>Личное пространство.</b> Ответы и заметки сохраняются автоматически только в локальном хранилище этого браузера на этом устройстве. Они не отправляются на GitHub или на сервер сайта. Для резервной копии используй кнопку «Экспортировать мои ответы».</div>
+    <div class="reflection-tools">
+      <button class="primary" onclick="exportJournal()">Экспортировать мои ответы</button>
+      <button onclick="window.print()">Распечатать дневник</button>
+      <button onclick="clearJournal()">Очистить ответы</button>
+    </div>
+    <details class="question-group" open>
+      <summary>I. Я и мои настоящие желания</summary><div class="group-hint">Сначала — не о мужчинах, а о тебе и той жизни, которую ты хочешь.</div>
+      <div class="questions">
+        <div class="question-item"><label for="q1_1">1. Какой я хочу видеть свою жизнь через год?</label><textarea id="q1_1" data-journal="q1_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_2">2. Какое место в моей жизни должны занимать отношения?</label><textarea id="q1_2" data-journal="q1_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_3">3. Хочу ли я сейчас серьёзных отношений или мне важнее близость, страсть, общение и свобода?</label><textarea id="q1_3" data-journal="q1_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_4">4. Что для меня означает быть любимой?</label><textarea id="q1_4" data-journal="q1_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_5">5. Что для меня означает быть желанной?</label><textarea id="q1_5" data-journal="q1_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_6">6. Что я хочу чувствовать рядом с мужчиной?</label><textarea id="q1_6" data-journal="q1_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_7">7. Каких эмоций мне сейчас не хватает?</label><textarea id="q1_7" data-journal="q1_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_8">8. Чего я больше всего боюсь в отношениях?</label><textarea id="q1_8" data-journal="q1_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_9">9. Что я готова отдавать другому человеку?</label><textarea id="q1_9" data-journal="q1_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_10">10. Что я больше не готова отдавать в ущерб себе?</label><textarea id="q1_10" data-journal="q1_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_11">11. Какие мои потребности я слишком долго откладывала на потом?</label><textarea id="q1_11" data-journal="q1_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_12">12. Если убрать из моей жизни всех троих мужчин, чего бы я захотела для себя?</label><textarea id="q1_12" data-journal="q1_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q1_13">13. Я хочу конкретного мужчину или определённого состояния рядом с мужчиной?</label><textarea id="q1_13" data-journal="q1_13" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>II. Николай — что я действительно хочу завершить?</summary><div class="questions">
+        <div class="question-item"><label for="q2_1">1. Что на самом деле связывает меня с Николаем сегодня?</label><textarea id="q2_1" data-journal="q2_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_2">2. Что я получаю от этой связи?</label><textarea id="q2_2" data-journal="q2_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_3">3. Что она у меня забирает?</label><textarea id="q2_3" data-journal="q2_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_4">4. Почему я столько лет соглашалась на такой формат?</label><textarea id="q2_4" data-journal="q2_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_5">5. На что я надеялась все эти годы?</label><textarea id="q2_5" data-journal="q2_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_6">6. Жду ли я до сих пор, что Николай однажды изменит свою семейную ситуацию?</label><textarea id="q2_6" data-journal="q2_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_7">7. Если он никогда не изменит своего положения, хочу ли я продолжать нынешнюю близость?</label><textarea id="q2_7" data-journal="q2_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_8">8. Что я чувствую к нему: любовь, привязанность, привычку, благодарность, физическое влечение, нежность?</label><textarea id="q2_8" data-journal="q2_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_9">9. Что из этого я хочу сохранить?</label><textarea id="q2_9" data-journal="q2_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_10">10. Что я хочу прекратить окончательно?</label><textarea id="q2_10" data-journal="q2_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_11">11. Могу ли я общаться с ним как с отцом нашей дочери, не возвращаясь к интимной связи?</label><textarea id="q2_11" data-journal="q2_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_12">12. Боюсь ли я его реакции на мои новые границы?</label><textarea id="q2_12" data-journal="q2_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_13">13. Чего я опасаюсь лишиться, если прекращу прежний формат?</label><textarea id="q2_13" data-journal="q2_13" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_14">14. Что изменится в моей жизни, если я перестану быть эмоционально и физически доступной для него?</label><textarea id="q2_14" data-journal="q2_14" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q2_15">15. Если бы у нас не было общей истории и общей дочери, выбрала бы я сегодня именно такой формат отношений?</label><textarea id="q2_15" data-journal="q2_15" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>III. Слава — что именно я не могу отпустить?</summary><div class="questions">
+        <div class="question-item"><label for="q3_1">1. Что именно вернулось ко мне вместе со Славой?</label><textarea id="q3_1" data-journal="q3_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_2">2. Я скучаю по нему сегодняшнему или по человеку из моего прошлого?</label><textarea id="q3_2" data-journal="q3_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_3">3. Что я почувствовала, когда он снова появился?</label><textarea id="q3_3" data-journal="q3_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_4">4. Что для меня значило его внимание?</label><textarea id="q3_4" data-journal="q3_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_5">5. Почему его последующее молчание оказалось настолько болезненным?</label><textarea id="q3_5" data-journal="q3_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_6">6. Мне больно из-за потери человека или из-за того, что я не получила ответа?</label><textarea id="q3_6" data-journal="q3_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_7">7. Хочу ли я узнать его настоящего или восстановить историю, которая когда-то не состоялась?</label><textarea id="q3_7" data-journal="q3_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_8">8. Не идеализирую ли я возможность отношений, которых у нас фактически ещё не было?</label><textarea id="q3_8" data-journal="q3_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_9">9. Что я надеялась получить от него?</label><textarea id="q3_9" data-journal="q3_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_10">10. Если бы он вернулся, но предложил только редкие сообщения и эпизодические встречи, согласилась бы я?</label><textarea id="q3_10" data-journal="q3_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_11">11. Если бы он сказал, что не готов к отношениям, смогла бы я принять это?</label><textarea id="q3_11" data-journal="q3_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_12">12. Что мне необходимо услышать от него, чтобы перестать искать объяснения?</label><textarea id="q3_12" data-journal="q3_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_13">13. Могу ли я сама поставить точку, даже если он никогда не объяснит своего поведения?</label><textarea id="q3_13" data-journal="q3_13" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_14">14. Что я хочу забрать из этой истории с собой, а что оставить в прошлом?</label><textarea id="q3_14" data-journal="q3_14" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q3_15">15. Если Слава больше никогда не проявится, что именно я буду оплакивать: его самого, несостоявшиеся отношения или возможность снова почувствовать себя увиденной?</label><textarea id="q3_15" data-journal="q3_15" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>IV. Вова — настоящее или ожидание настоящего?</summary><div class="questions">
+        <div class="question-item"><label for="q4_1">1. Что именно делает Вову значимым для меня сейчас?</label><textarea id="q4_1" data-journal="q4_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_2">2. Что я чувствую рядом с ним?</label><textarea id="q4_2" data-journal="q4_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_3">3. Что мне нравится в нашем общении?</label><textarea id="q4_3" data-journal="q4_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_4">4. Что меня в нём не устраивает?</label><textarea id="q4_4" data-journal="q4_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_5">5. Чего мне не хватает в наших отношениях?</label><textarea id="q4_5" data-journal="q4_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_6">6. Почему я называю Вову своим настоящим?</label><textarea id="q4_6" data-journal="q4_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_7">7. Я выбираю его самого или ту возможность отношений, которую вижу в нём?</label><textarea id="q4_7" data-journal="q4_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_8">8. Насколько хорошо я знаю его сегодняшнего?</label><textarea id="q4_8" data-journal="q4_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_9">9. Что он реально делает для поддержания нашего контакта?</label><textarea id="q4_9" data-journal="q4_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_10">10. Проявляет ли он инициативу самостоятельно?</label><textarea id="q4_10" data-journal="q4_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_11">11. Есть ли в нашем общении последовательность?</label><textarea id="q4_11" data-journal="q4_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_12">12. Могу ли я рассчитывать на него?</label><textarea id="q4_12" data-journal="q4_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_13">13. Учитывает ли он мои желания и чувства?</label><textarea id="q4_13" data-journal="q4_13" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_14">14. Могу ли я открыто говорить с ним о том, что мне не подходит?</label><textarea id="q4_14" data-journal="q4_14" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_15">15. Если нынешняя неопределённость сохранится ещё полгода, буду ли я счастлива?</label><textarea id="q4_15" data-journal="q4_15" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_16">16. Что должно измениться, чтобы я почувствовала себя в этих отношениях спокойно?</label><textarea id="q4_16" data-journal="q4_16" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_17">17. Готова ли я узнать, что его представление о наших отношениях отличается от моего?</label><textarea id="q4_17" data-journal="q4_17" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q4_18">18. Я хочу быть с Вовой таким, какой он есть сейчас, или надеюсь, что он однажды станет другим?</label><textarea id="q4_18" data-journal="q4_18" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>V. Сравнение — не мужчин, а отношений</summary><div class="questions">
+        <div class="question-item"><label for="q5_1">1. С кем я могу быть собой, не контролируя каждое слово и действие?</label><textarea id="q5_1" data-journal="q5_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_2">2. С кем я чувствую себя спокойнее?</label><textarea id="q5_2" data-journal="q5_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_3">3. С кем я чувствую себя желанной?</label><textarea id="q5_3" data-journal="q5_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_4">4. С кем мне интересно не только эмоционально, но и интеллектуально?</label><textarea id="q5_4" data-journal="q5_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_5">5. Кто проявляет инициативу без постоянных напоминаний?</label><textarea id="q5_5" data-journal="q5_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_6">6. С кем я могу обсуждать сложные темы?</label><textarea id="q5_6" data-journal="q5_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_7">7. Кто способен учитывать мои потребности?</label><textarea id="q5_7" data-journal="q5_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_8">8. С кем я могу представить обычную повседневную жизнь?</label><textarea id="q5_8" data-journal="q5_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_9">9. С кем совпадают мои представления о близости?</label><textarea id="q5_9" data-journal="q5_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_10">10. Кто готов не только получать, но и вкладываться?</label><textarea id="q5_10" data-journal="q5_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_11">11. Где я чаще всего жду, надеюсь и додумываю?</label><textarea id="q5_11" data-journal="q5_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_12">12. Где я чувствую, что меня действительно выбирают?</label><textarea id="q5_12" data-journal="q5_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_13">13. Какие отношения я бы выбрала, если бы не боялась остаться одна?</label><textarea id="q5_13" data-journal="q5_13" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q5_14">14. Какие отношения я бы выбрала, если бы не испытывала сожаления о прошлом?</label><textarea id="q5_14" data-journal="q5_14" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>VI. Мои границы и условия отношений</summary><div class="questions">
+        <div class="question-item"><label for="q6_1">1. Что для меня является обязательным условием отношений?</label><textarea id="q6_1" data-journal="q6_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_2">2. Как часто мне важно общаться?</label><textarea id="q6_2" data-journal="q6_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_3">3. Как часто я хочу видеться?</label><textarea id="q6_3" data-journal="q6_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_4">4. Насколько для меня важна инициатива мужчины?</label><textarea id="q6_4" data-journal="q6_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_5">5. Что для меня означает верность?</label><textarea id="q6_5" data-journal="q6_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_6">6. Какую степень открытости я ожидаю?</label><textarea id="q6_6" data-journal="q6_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_7">7. Как я отношусь к длительным периодам молчания?</label><textarea id="q6_7" data-journal="q6_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_8">8. Готова ли я принимать отношения без определённого статуса?</label><textarea id="q6_8" data-journal="q6_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_9">9. Допустима ли для меня близость без взаимных обязательств?</label><textarea id="q6_9" data-journal="q6_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_10">10. Что я буду делать, если мои границы не уважают?</label><textarea id="q6_10" data-journal="q6_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_11">11. Какие компромиссы для меня допустимы?</label><textarea id="q6_11" data-journal="q6_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_12">12. На какие компромиссы я больше не соглашусь?</label><textarea id="q6_12" data-journal="q6_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_13">13. Я хочу отношений, в которых…</label><textarea id="q6_13" data-journal="q6_13" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_14">14. Я не согласна больше…</label><textarea id="q6_14" data-journal="q6_14" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_15">15. Для меня неприемлемо…</label><textarea id="q6_15" data-journal="q6_15" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_16">16. Я готова давать…</label><textarea id="q6_16" data-journal="q6_16" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q6_17">17. Я ожидаю взаимности в…</label><textarea id="q6_17" data-journal="q6_17" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>VII. Моя жизнь за пределами отношений</summary><div class="questions">
+        <div class="question-item"><label for="q7_1">1. Сколько я хочу зарабатывать самостоятельно?</label><textarea id="q7_1" data-journal="q7_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_2">2. Какой доход от создания сайтов я хочу получать ежемесячно?</label><textarea id="q7_2" data-journal="q7_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_3">3. Какие проекты мне действительно интересно создавать?</label><textarea id="q7_3" data-journal="q7_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_4">4. Каких клиентов я хочу привлекать?</label><textarea id="q7_4" data-journal="q7_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_5">5. Как я могу превратить свои навыки в устойчивый источник дохода?</label><textarea id="q7_5" data-journal="q7_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_6">6. Каким специалистом я хочу стать в колледже?</label><textarea id="q7_6" data-journal="q7_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_7">7. Почему мне важно, чтобы мне доверили ведение платформы СДО?</label><textarea id="q7_7" data-journal="q7_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_8">8. Какие компетенции мне нужно продемонстрировать руководству?</label><textarea id="q7_8" data-journal="q7_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_9">9. Какой результат работы с платформой я хотела бы показать через полгода?</label><textarea id="q7_9" data-journal="q7_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_10">10. Как я хочу распределять время между работой, собственными проектами, отношениями и собой?</label><textarea id="q7_10" data-journal="q7_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_11">11. Что я давно хочу сделать, но откладываю?</label><textarea id="q7_11" data-journal="q7_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_12">12. Какой будет моя жизнь, если я перестану ждать, когда кто-то другой определит её направление?</label><textarea id="q7_12" data-journal="q7_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q7_13">13. Что я могу начать создавать уже сейчас, независимо от того, как сложатся мои отношения?</label><textarea id="q7_13" data-journal="q7_13" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+      <details class="question-group"><summary>VIII. Итоговый выбор — чего я хочу на самом деле?</summary><div class="questions">
+        <div class="question-item"><label for="q8_1">1. Что я поняла о себе?</label><textarea id="q8_1" data-journal="q8_1" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_2">2. Какие повторяющиеся сценарии я заметила?</label><textarea id="q8_2" data-journal="q8_2" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_3">3. Где я действую из любви, а где — из страха потери?</label><textarea id="q8_3" data-journal="q8_3" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_4">4. Где я жду, что меня выберут, вместо того чтобы самой выбирать?</label><textarea id="q8_4" data-journal="q8_4" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_5">5. Какие отношения соответствуют моим сегодняшним желаниям?</label><textarea id="q8_5" data-journal="q8_5" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_6">6. Что мне нужно завершить, чтобы двигаться дальше?</label><textarea id="q8_6" data-journal="q8_6" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_7">7. Что я хочу сохранить?</label><textarea id="q8_7" data-journal="q8_7" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_8">8. Кого я действительно хочу впустить в свою жизнь?</label><textarea id="q8_8" data-journal="q8_8" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_9">9. На каких условиях?</label><textarea id="q8_9" data-journal="q8_9" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_10">10. Что я буду делать, если никто из этих мужчин не сможет предложить мне желаемого?</label><textarea id="q8_10" data-journal="q8_10" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_11">11. Как я могу сделать свою жизнь полноценной уже сейчас?</label><textarea id="q8_11" data-journal="q8_11" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_12">12. Какое решение я приму, если буду исходить не из страха, а из уважения к себе?</label><textarea id="q8_12" data-journal="q8_12" placeholder="Мой честный ответ…"></textarea></div>
+        <div class="question-item"><label for="q8_13">13. Если завтра рядом окажется мужчина, который даст мне желаемые отношения, буду ли я внутренне свободна принять эту любовь?</label><textarea id="q8_13" data-journal="q8_13" placeholder="Мой честный ответ…"></textarea></div>
+      </div></details>
+    <div class="privacy-note">Не нужно принимать окончательное решение после одного ответа. Возвращайся к записям, отмечай, что изменилось, и отделяй свои желания от ожиданий и предположений о других людях.</div>
+  </section>
+
+  <div class="footer">Личный план на 14 дней · бережно к себе, честно с собой, с вниманием к своим целям</div>
+</div>
+<script>
+const checks=[...document.querySelectorAll('input[type="checkbox"]')];
+const progressText=document.getElementById('progressText');
+const progressBar=document.getElementById('progressBar');
+function updateProgress(){
+  const dayChecks=[...document.querySelectorAll('.day input[type="checkbox"]')];
+  const done=dayChecks.filter(x=>x.checked).length;
+  progressText.textContent=`${done} из ${dayChecks.length} отметок`;
+  progressBar.style.width=(done/dayChecks.length*100)+'%';
+}
+checks.forEach(c=>c.addEventListener('change',()=>{updateProgress();saveLocal();}));
+function resetChecks(){
+  if(!confirm('Сбросить все отметки? Текст заметок останется на странице.'))return;
+  checks.forEach(c=>c.checked=false);updateProgress();saveLocal();
+}
+function collectJournal(){
+  const data={calendar:[],ritual:[],answers:{},action:document.getElementById('actionNote')?.value||'',gratitude:document.getElementById('gratitudeNote')?.value||''};
+  document.querySelectorAll('.day').forEach(day=>data.calendar.push({date:day.querySelector('.date')?.textContent||'',title:day.querySelector('h3')?.textContent||'',checks:[...day.querySelectorAll('input[type=checkbox]')].map(c=>c.checked),note:day.querySelector('textarea')?.value||''}));
+  document.querySelectorAll('.reflection-journal textarea[data-journal]').forEach(t=>data.answers[t.dataset.journal]=t.value);
+  document.querySelectorAll('.ritual-list input[type=checkbox]').forEach((c,i)=>data.ritual[i]=c.checked);
+  return data;
+}
+function saveLocal(){try{localStorage.setItem('alla_personal_14day_journal_v1',JSON.stringify(collectJournal()));}catch(e){}}
+function restoreLocal(){try{const d=JSON.parse(localStorage.getItem('alla_personal_14day_journal_v1')||'null');if(!d)return;
+  (d.calendar||[]).forEach((x,i)=>{const day=document.querySelectorAll('.day')[i];if(!day)return;(x.checks||[]).forEach((v,j)=>{const c=day.querySelectorAll('input[type=checkbox]')[j];if(c)c.checked=v;});const n=day.querySelector('textarea');if(n)n.value=x.note||'';});
+  Object.entries(d.answers||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});
+  (d.ritual||[]).forEach((v,i)=>{const c=document.querySelectorAll('.ritual-list input[type=checkbox]')[i];if(c)c.checked=v;});
+  if(document.getElementById('actionNote'))document.getElementById('actionNote').value=d.action||'';
+  if(document.getElementById('gratitudeNote'))document.getElementById('gratitudeNote').value=d.gratitude||'';
+}catch(e){}}
+function exportJournal(){
+  const data=collectJournal();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lichnyy-dnevnik-otvety.json';a.click();URL.revokeObjectURL(a.href);
+}
+function exportNotes(){exportJournal();}
+function clearJournal(){if(!confirm('Удалить все сохранённые ответы, заметки и отметки в этом браузере?'))return;localStorage.removeItem('alla_personal_14day_journal_v1');document.querySelectorAll('.day input[type=checkbox],.ritual-list input[type=checkbox]').forEach(c=>c.checked=false);document.querySelectorAll('textarea').forEach(t=>t.value='');updateProgress();}
+document.addEventListener('input',e=>{if(e.target.matches('textarea'))saveLocal();});
+document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]'))saveLocal();});
+restoreLocal();
+updateProgress();
+
+// Guided one-question-at-a-time navigation
+(function(){
+ const journal=document.getElementById('selfReflection'); if(!journal)return;
+ const groups=[...journal.querySelectorAll('.question-group')];
+ const questions=groups.flatMap((g,gi)=>[...g.querySelectorAll('.question-item')].map((q)=>({group:g,groupIndex:gi,el:q})));
+ if(!questions.length)return;
+ journal.classList.add('wizard-mode');
+ const head=document.createElement('div'); head.className='wizard-head';
+ head.innerHTML='<div class="wizard-kicker">Твой личный маршрут</div><div class="wizard-question-count"><span id="wizardSection"></span><strong id="wizardCount"></strong></div><div class="wizard-track"><span id="wizardBar"></span></div>';
+ const nav=document.createElement('div'); nav.className='wizard-nav';
+ nav.innerHTML='<button type="button" id="wizardPrev">← Назад</button><div class="right"><button type="button" id="wizardNext" class="primary">Следующий вопрос →</button></div>';
+ const tip=document.createElement('div'); tip.className='wizard-tip'; tip.textContent='Ответ сохраняется автоматически. Можно вернуться к предыдущему вопросу в любой момент.';
+ const tools=journal.querySelector('.reflection-tools'); tools.after(head);
+ const lastGroup=groups[groups.length-1]; lastGroup.after(nav); nav.after(tip);
+ let current=0;
+ function show(i){current=Math.max(0,Math.min(i,questions.length-1)); const item=questions[current]; groups.forEach(g=>g.classList.toggle('active-group',g===item.group)); questions.forEach((q,j)=>q.el.classList.toggle('active-question',j===current));
+  const title=item.group.querySelector('summary')?.textContent||'';
+  document.getElementById('wizardSection').textContent=title;
+  document.getElementById('wizardCount').textContent=`Вопрос ${current+1} из ${questions.length}`;
+  document.getElementById('wizardBar').style.width=((current+1)/questions.length*100)+'%';
+  document.getElementById('wizardPrev').disabled=current===0;
+  document.getElementById('wizardNext').textContent=current===questions.length-1?'Завершить ✓':'Следующий вопрос →';
+  if(current===questions.length-1)document.getElementById('wizardNext').title='Завершить и перейти к итогам';
+  item.el.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ document.getElementById('wizardPrev').addEventListener('click',()=>show(current-1));
+ document.getElementById('wizardNext').addEventListener('click',()=>{if(current<questions.length-1)show(current+1);else{journal.classList.remove('wizard-mode');journal.querySelectorAll('.question-group').forEach(g=>{g.style.display='block';g.open=true;});head.style.display='none';nav.style.display='none';tip.style.display='none';journal.scrollIntoView({behavior:'smooth'});}});
+ show(0);
+})();
+
+</script>
+</body>
+</html>
