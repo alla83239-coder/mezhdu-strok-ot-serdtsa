@@ -117,3 +117,11 @@ body:has(.relationship-shell){background:radial-gradient(ellipse at 50% 0%,#7955
 
 .route-tools{position:sticky;top:8px;z-index:70;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:10px 12px;border:1px solid #b58b58;border-radius:14px;background:rgba(43,29,20,.96);box-shadow:0 10px 26px rgba(20,12,8,.28);backdrop-filter:blur(12px)}
 @media(max-width:620px){.route-tools{justify-content:center}.route-tools button{flex:1 1 28%;padding:8px 6px;font-size:9px}}
+
+.route-screen-nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:1000;width:min(900px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid #b99869;border-radius:16px;background:rgba(38,25,18,.97);color:#fff7eb;box-shadow:0 12px 35px rgba(20,12,8,.35);backdrop-filter:blur(12px)}
+.route-screen-nav button{min-height:38px;padding:9px 14px;border:1px solid #c9a979;border-radius:999px;background:transparent;color:#fff7eb;font:600 10px Montserrat,Arial,sans-serif;cursor:pointer}
+.route-screen-nav button:disabled{opacity:.35;cursor:not-allowed}
+.route-screen-nav span{font-size:10px;text-align:center;font-weight:700}
+body:has(.relationship-shell){padding-bottom:82px}
+@media(max-width:620px){.route-screen-nav{gap:6px;padding:8px}.route-screen-nav button{flex:1 1 36%;padding:8px 5px;font-size:9px}.route-screen-nav span{flex:1 1 100%;order:-1}}
+@media print{.route-screen-nav{display:none!important}}
