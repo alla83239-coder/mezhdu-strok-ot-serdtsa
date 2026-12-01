@@ -300,8 +300,8 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   ['.culture-rhythm-grid','Ритм месяца'],
   ['.dashboard-kpis','Показатели здоровья'],
   ['.dashboard-grid','Обзор здоровья'],
-  ['.daughter-layout','Время с дочерью'],
-  ['.daughter-week-grid','Идеи на неделю'],
+  ['.daughter-layout','Семья, дети'],
+  ['.daughter-week-grid','Семейные идеи на неделю'],
   ['.daughter-prompts','Вопросы для разговора'],
   ['.daughter-challenges','Совместные челленджи']
  ];
