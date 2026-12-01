@@ -69,10 +69,10 @@ updateProgress();
   document.getElementById('wizardPrev').disabled=current===0;
   document.getElementById('wizardNext').textContent=current===questions.length-1?'Завершить ✓':'Следующий вопрос →';
   if(current===questions.length-1)document.getElementById('wizardNext').title='Завершить и перейти к итогам';
-  item.el.scrollIntoView({behavior:'smooth',block:'center'});
+
  }
  document.getElementById('wizardPrev').addEventListener('click',()=>show(current-1));
- document.getElementById('wizardNext').addEventListener('click',()=>{if(current<questions.length-1)show(current+1);else{journal.classList.remove('wizard-mode');journal.querySelectorAll('.question-group').forEach(g=>{g.style.display='block';g.open=true;});head.style.display='none';nav.style.display='none';tip.style.display='none';journal.scrollIntoView({behavior:'smooth'});}});
+ document.getElementById('wizardNext').addEventListener('click',()=>{if(current<questions.length-1)show(current+1);else{document.getElementById('wizardSection').textContent='ВСЕ ГЛАВЫ ПРОЙДЕНЫ';document.getElementById('wizardCount').textContent='Ответы сохранены';document.getElementById('wizardBar').style.width='100%';document.getElementById('wizardNext').textContent='Вернуться к первой главе';document.getElementById('wizardNext').onclick=()=>show(0);document.getElementById('wizardNext').removeEventListener('click',arguments.callee);}});
  show(0);
 })();
 
