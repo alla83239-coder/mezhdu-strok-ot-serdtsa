@@ -96,7 +96,6 @@ document.querySelectorAll('.relationship-choice').forEach(card=>card.addEventLis
 function routeFromHash(){const name=location.hash.slice(1);showRouteScreen(['nikolay','slava','vova','family','outcome'].includes(name)?name:'overview')}
 window.addEventListener('hashchange',routeFromHash);
 routeFromHash();
-})();
 document.querySelector('[data-route-save]')?.addEventListener('click',()=>{save();const b=document.querySelector('[data-route-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
 document.querySelector('[data-route-word]')?.addEventListener('click',()=>$('exportPlan').click());
 document.querySelector('[data-route-print]')?.addEventListener('click',()=>window.print());
@@ -116,4 +115,6 @@ document.querySelector('[data-route-print]')?.addEventListener('click',()=>windo
  document.querySelectorAll('[data-route-screen],.relationship-choice').forEach(el=>el.addEventListener('click',()=>requestAnimationFrame(sync)));
  window.addEventListener('hashchange',()=>requestAnimationFrame(sync));
  sync();
+})();
+
 })();
