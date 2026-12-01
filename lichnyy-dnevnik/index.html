@@ -20,7 +20,7 @@
     </div>
   </header>
 
-  <nav class="screen-nav" aria-label="Навигация по дневнику"><button class="active" data-screen="home">Главная</button><button data-screen="reflection">Мой маршрут</button><button data-screen="goal">Моя цель</button></nav>
+  <nav class="screen-nav" aria-label="Навигация по дневнику"><button class="active" data-screen="home">Главная</button><button data-screen="reflection">Мой маршрут</button><button data-screen="goal">Моя цель</button><button data-screen="relationships">Мои отношения</button></nav>
   <section class="app-screen active" id="screen-home">
   <div class="topbar">
     <div class="progress-wrap">
@@ -266,6 +266,41 @@
   </section>
 
   </section>
+
+  <section class="app-screen" id="screen-relationships">
+    <section class="relationships-page">
+      <div class="section-kicker">Седьмое направление · любовь без потери себя</div>
+      <h2>Мои отношения</h2>
+      <p class="relationship-intro">Не задача добиться, чтобы меня выбрали. Моя задача — понять, кого и на каких условиях я сама хочу впустить в свою жизнь.</p>
+      <div class="relationship-banner"><span>МОЙ НОВЫЙ СЦЕНАРИЙ</span><strong>Я остаюсь собой — и в близости, и вне отношений.</strong></div>
+      <div class="relationship-grid">
+        <article class="relationship-card"><div class="relationship-number">01</div><h3>Что я оставляю в прошлом</h3><p>Замечаю повторяющиеся сценарии, ожидания и то, что больше не хочу принимать.</p>
+          <label for="relPast">Какие ситуации повторялись в моих отношениях? Что я больше не готова терпеть?</label><textarea id="relPast" data-relationship="past" placeholder="Мои наблюдения…"></textarea>
+          <label for="relRelease">Что я готова перестать делать ради чужого внимания или одобрения?</label><textarea id="relRelease" data-relationship="release" placeholder="Я больше не обязана…"></textarea>
+        </article>
+        <article class="relationship-card"><div class="relationship-number">02</div><h3>Какой любви я хочу</h3><p>Формулирую не образ идеального мужчины, а качество отношений, в которых мне хорошо.</p>
+          <label for="relNeed">Какие чувства и формы близости мне важны?</label><textarea id="relNeed" data-relationship="need" placeholder="Мне важно чувствовать…"></textarea>
+          <label for="relValues">Какие качества подтверждаются поступками, а не только словами?</label><textarea id="relValues" data-relationship="values" placeholder="Для меня значимы…"></textarea>
+        </article>
+        <article class="relationship-card"><div class="relationship-number">03</div><h3>Мои новые правила отношений</h3><p>Определяю личные границы и способы сохранять собственную жизнь.</p>
+          <label for="relRules">На что я согласна, а что для меня неприемлемо?</label><textarea id="relRules" data-relationship="rules" placeholder="Мои границы…"></textarea>
+          <label for="relSelf">Как я буду заботиться о своей жизни, даже если в отношениях возникнет неопределённость?</label><textarea id="relSelf" data-relationship="self" placeholder="Я продолжу…"></textarea>
+        </article>
+      </div>
+      <div class="relationship-practice"><div class="section-kicker">Практика на 41 день</div><h3>Маленькие шаги к здоровой близости</h3>
+        <div class="relationship-checks">
+          <label><input type="checkbox" data-relationship-check="1"> Я замечаю факты, а не додумываю за другого человека</label>
+          <label><input type="checkbox" data-relationship-check="2"> Я не отменяю свои планы ради неопределённых обещаний</label>
+          <label><input type="checkbox" data-relationship-check="3"> Я могу прямо говорить о своих желаниях и границах</label>
+          <label><input type="checkbox" data-relationship-check="4"> Я поддерживаю собственные интересы и круг общения</label>
+          <label><input type="checkbox" data-relationship-check="5"> Я оцениваю взаимность по поступкам, а не по надеждам</label>
+        </div>
+        <label for="relDaily">Моя заметка о личной жизни</label><textarea id="relDaily" data-relationship="daily" placeholder="Что я сегодня поняла о себе и своих отношениях?"></textarea>
+      </div>
+      <p class="goal-privacy">Записи сохраняются в этом браузере. Это пространство для честной рефлексии, а не список требований к себе или другому человеку.</p>
+    </section>
+  </section>
+
   <div class="footer">Личный план на 14 дней · бережно к себе, честно с собой, с вниманием к своим целям</div>
 </div>
 <script src="js/app.js?v=2" defer></script>
