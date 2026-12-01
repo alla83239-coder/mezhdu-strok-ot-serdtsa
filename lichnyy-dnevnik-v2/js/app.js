@@ -188,7 +188,6 @@ function renderLifeChallenges(){
  const count=Object.values(saved).filter(x=>x&&x.done).length;$('lifeChallengeCount').textContent=count+' / 8';
  document.querySelectorAll('[data-life-period]').forEach(b=>b.classList.toggle('active',b.dataset.lifePeriod===lifeChallengePeriod))
 }
-document.querySelectorAll('[data-life-period]').forEach(b=>b.classList.toggle('active',b.dataset.lifePeriod===lifeChallengePeriod))}
 document.querySelectorAll('[data-life-period]').forEach(b=>b.addEventListener('click',()=>{lifeChallengePeriod=b.dataset.lifePeriod;renderLifeChallenges()}));
 
 // Editable daily routine, meals and Tarot work windows
