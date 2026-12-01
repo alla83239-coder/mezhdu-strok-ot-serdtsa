@@ -20,7 +20,7 @@
     </div>
   </header>
 
-  <nav class="screen-nav" aria-label="Навигация по дневнику"><button class="active" data-screen="home">Главная</button><button data-screen="reflection">Мой маршрут</button><button data-screen="goal">Моя цель</button><button data-screen="relationships">Мои отношения</button></nav>
+  <nav class="screen-nav" aria-label="Навигация по дневнику"><button class="active" data-screen="home">Главная</button><button data-screen="reflection">Мой маршрут</button><button data-screen="goal">Моя цель</button><button data-screen="relationships">Мои отношения</button><button data-screen="program">41 день</button></nav>
   <section class="app-screen active" id="screen-home">
   <div class="topbar">
     <div class="progress-wrap">
@@ -267,6 +267,38 @@
 
   </section>
 
+  <section class="app-screen" id="screen-program">
+    <section class="program-shell">
+      <div class="program-top">
+        <div><div class="section-kicker">1 декабря 2026 — 10 января 2027 · 41 день</div><h2>Освободить место для нового</h2><p>Семь направлений. Небольшие действия. Измеримые перемены без гонки и давления.</p></div>
+        <div class="program-progress"><strong id="programDone">0 / 41</strong><span>дней отмечено</span><div class="program-track"><i id="programBar"></i></div></div>
+      </div>
+      <div class="program-layout">
+        <aside class="program-rail" aria-label="Этапы программы">
+          <button class="stage-link active" data-stage="0">01 · Перезагрузка</button><button class="stage-link" data-stage="1">02 · Возвращение к себе</button><button class="stage-link" data-stage="2">03 · Первые результаты</button><button class="stage-link" data-stage="3">04 · Внутренняя опора</button><button class="stage-link" data-stage="4">05 · Действие</button><button class="stage-link" data-stage="5">06 · Закрепление</button>
+        </aside>
+        <div class="program-card" id="programCard" aria-live="polite">
+          <div class="program-card-meta"><span id="programStage">ЭТАП I · ПЕРЕЗАГРУЗКА</span><span id="programDate">1 декабря 2026</span></div>
+          <div class="program-day-count" id="programDayCount">ДЕНЬ 01 / 41</div>
+          <h3 id="programTitle">Инвентаризация жизни</h3>
+          <p id="programTask">Посмотреть на семь направлений жизни и зафиксировать исходную точку.</p>
+          <div class="program-focus"><span>ФОКУС ДНЯ</span><strong id="programFocus">Я начинаю с честной картины, а не с требований к себе.</strong></div>
+          <div class="program-actions">
+            <label class="program-done"><input type="checkbox" id="programCheck"> День выполнен</label>
+            <span class="program-category" id="programCategory">Внутренняя опора</span>
+          </div>
+          <label class="program-note-label" for="programNote">Мои заметки</label>
+          <textarea id="programNote" class="program-note" placeholder="Что я заметила, почувствовала или сделала?"></textarea>
+          <div class="program-nav"><button id="programPrev" type="button">← Назад</button><span id="programPosition">1 из 41</span><button class="primary" id="programNext" type="button">Следующий день →</button></div>
+        </div>
+      </div>
+      <div class="program-bottom"><span>Переходы только между экранами — без длинной прокрутки.</span><button id="programOverview" type="button">К обзору 41 дня</button></div>
+      <div class="program-overview" id="programOverviewPanel" hidden>
+        <div class="overview-head"><h3>Все 41 день</h3><button type="button" id="overviewClose">Вернуться к заданию</button></div>
+        <div class="overview-grid" id="programOverviewGrid"></div>
+      </div>
+    </section>
+  </section>
   <section class="app-screen" id="screen-relationships">
     <section class="relationships-page">
       <div class="section-kicker">Седьмое направление · любовь без потери себя</div>
@@ -304,6 +336,7 @@
   <div class="footer">Личный план на 14 дней · бережно к себе, честно с собой, с вниманием к своим целям</div>
 </div>
 <script src="js/app.js?v=2" defer></script>
-<script src="js/navigation.js?v=2" defer></script>
+<script src="js/navigation.js?v=3" defer></script>
+<script src="js/program-41days.js?v=1" defer></script>
 </body>
 </html>
