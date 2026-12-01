@@ -39,7 +39,7 @@ if(plannerHost)plannerHost.innerHTML='';
 days.forEach((d,i)=>{
  const dt=dateAt(i),stage=stages[i<7?0:i<14?1:i<21?2:i<28?3:i<35?4:5]||'';
  const names=personal?['Тело и уход','Самостоятельность','Профессиональная реализация','Дочь','Мама и папа','Финансы','Личная жизнь','Дом и режим']:['Тело и уход','Внутренняя опора','Профессия','Семья и дети','Семейные отношения','Финансы','Отношения','Дом и режим'];
- const rows=names.map((n,j)=>'<tr><td>'+esc(n)+'</td><td>□</td><td></td></tr>');
+ const rows=names.map((n,j)=>[esc(n),'□','']);
  dayHost.insertAdjacentHTML('beforeend','<section class="page day-page"><div class="page-top"><span>ДЕНЬ '+String(i+1).padStart(2,'0')+' / 41</span><span>'+dateLabel(dt)+'</span></div><div class="eyebrow">'+esc(stage)+' · '+esc(d[3]||'МОЙ МАРШРУТ')+'</div><h2>'+esc(d[0])+'</h2><div class="task-box"><strong>Основное действие дня</strong><p>'+esc(d[1])+'</p></div><blockquote>'+esc(d[2])+'</blockquote>'+prompt('Что я сделала сегодня?',3)+prompt('Что я заметила / почувствовала?',3)+prompt('Что хочу перенести или изменить?',2)+'<h3>Мои восемь направлений</h3>'+table(['Направление','Готово','Короткий результат'],rows,'compact-table')+'<div class="check-row">□ Выполнено полностью　 □ Частично　 □ Переношу на другой день</div><div class="day-footer">Маленький шаг тоже считается.</div></section>');
 });
 directions.forEach((direction,di)=>{
