@@ -248,3 +248,41 @@ renderStages();renderDirections('homeDirections');renderDirections('directionGri
 })();
 // Единая поэкранная навигация между разделами дневника
 (function(){const order=[...document.querySelectorAll('.main-nav [data-view]')].map(b=>b.dataset.view);const bar=document.createElement('div');bar.className='global-screen-nav';bar.innerHTML='<button type="button" data-screen-prev>← Предыдущий экран</button><span data-screen-label></span><button type="button" data-screen-next>Следующий экран →</button>';document.querySelector('.app-shell').append(bar);function sync(){const current=document.querySelector('.view.active')?.id.replace('view-','')||'home';const i=Math.max(0,order.indexOf(current));bar.querySelector('[data-screen-label]').textContent=(i+1)+' / '+order.length+' · '+(document.querySelector('.nav-btn.active')?.textContent||'Раздел');bar.querySelector('[data-screen-prev]').disabled=i===0;bar.querySelector('[data-screen-next]').disabled=i===order.length-1}bar.addEventListener('click',e=>{const current=document.querySelector('.view.active')?.id.replace('view-','')||'home',i=order.indexOf(current);if(e.target.closest('[data-screen-prev]')&&i>0)showView(order[i-1]);if(e.target.closest('[data-screen-next]')&&i<order.length-1)showView(order[i+1]);sync()});document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));const original=showView;window.showView= function(name){original(name);sync()};sync()})();
+
+// Достижения, коллекция значков и ненавязчивые звуковые отклики
+(function(){
+ const storeKey='diary_41days_rewards_v1';
+ let prefs={sound:true,earned:[]};
+ try{prefs={...prefs,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){}
+ const awards=[
+  {id:'first',icon:'🌱',name:'Первый росток',desc:'Первый завершённый день',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=1},
+  {id:'week',icon:'🌿',name:'Неделя заботы',desc:'Семь завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=7},
+  {id:'two',icon:'🪷',name:'Устойчивый ритм',desc:'Четырнадцать завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=14},
+  {id:'half',icon:'✨',name:'Половина пути',desc:'Двадцать один завершённый день',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=21},
+  {id:'month',icon:'🌙',name:'Месяц перемен',desc:'Тридцать завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=30},
+  {id:'finish',icon:'🏆',name:'Новый этап',desc:'Все 41 день отмечены',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=41},
+  {id:'daughter',icon:'💞',name:'Время вдвоём',desc:'Первая запись о совместном времени с дочерью',test:s=>(s.daughter?.entries||[]).length>=1},
+  {id:'creator',icon:'🎨',name:'Создательница',desc:'Первый шаг в профессиональном проекте',test:s=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':2')&&s.dailyActions[k]?.done)},
+  {id:'home',icon:'🕯️',name:'Свободное пространство',desc:'Первый завершённый шаг по дому',test:s=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':7')&&s.dailyActions[k]?.done)},
+  {id:'allround',icon:'🌟',name:'Восемь сторон жизни',desc:'Выполнено хотя бы по одному шагу во всех направлениях',test:s=>[0,1,2,3,4,5,6,7].every(n=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':'+n)&&s.dailyActions[k]?.done))}
+ ];
+ let audio=null;
+ function tone(freq=660,duration=.11,volume=.035){if(!prefs.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+ function chime(){tone(523,.12);setTimeout(()=>tone(659,.14),100);setTimeout(()=>tone(784,.2),210)}
+ const host=document.createElement('aside');host.className='reward-dock';host.innerHTML='<button class="reward-toggle" type="button" aria-expanded="false"><span>✦</span> Мои достижения <b class="reward-count">0</b></button><div class="reward-panel" hidden><div class="reward-panel-head"><div><small>МОЙ ПУТЬ</small><h3>Коллекция значков</h3></div><button type="button" class="sound-toggle" aria-pressed="true">♫ Звук: вкл.</button></div><p class="reward-caption">Значки открываются за реальные шаги. Здесь нет штрафов за паузы — только отметки того, что уже получилось.</p><div class="reward-grid"></div></div><div class="reward-toast" aria-live="polite"></div>';
+ document.querySelector('.app-shell')?.append(host);
+ const toggle=host.querySelector('.reward-toggle'),panel=host.querySelector('.reward-panel'),sound=host.querySelector('.sound-toggle'),grid=host.querySelector('.reward-grid'),count=host.querySelector('.reward-count'),toast=host.querySelector('.reward-toast');
+ toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));tone(587,.07,.02)});
+ sound.addEventListener('click',()=>{prefs.sound=!prefs.sound;sound.textContent='♫ Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));localStorage.setItem(storeKey,JSON.stringify(prefs));if(prefs.sound)chime()});
+ function render(){count.textContent=prefs.earned.length;grid.innerHTML='';awards.forEach(a=>{const on=prefs.earned.includes(a.id),el=document.createElement('article');el.className='reward-badge'+(on?' unlocked':' locked');el.innerHTML='<span class="reward-icon">'+a.icon+'</span><strong></strong><small></small>';el.querySelector('strong').textContent=a.name;el.querySelector('small').textContent=on?a.desc:'Ещё впереди';grid.append(el)})}
+ function check(){if(!window.diaryState)return;let fresh=[];awards.forEach(a=>{if(!prefs.earned.includes(a.id)&&a.test(window.diaryState)){prefs.earned.push(a.id);fresh.push(a)}});if(fresh.length){localStorage.setItem(storeKey,JSON.stringify(prefs));render();chime();toast.textContent='Открыт значок: '+fresh[0].name;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3600)}}
+ sound.textContent='♫ Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));render();
+ document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')&&e.target.checked)tone(740,.08,.025)});
+ document.addEventListener('click',e=>{if(e.target.closest('button.primary-button'))tone(440,.07,.018)});
+ window.addEventListener('diary:saved',check);
+ const originalSave=window.saveDiaryState;
+ // state is exposed by the diary app below; poll only on explicit progress updates, not on a timer
+ document.addEventListener('diary:progress',check);
+ window.addEventListener('load',check);
+ window.diaryRewardsCheck=check;
+})();
