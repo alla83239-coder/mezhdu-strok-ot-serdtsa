@@ -209,7 +209,8 @@ function renderLifeChallenges(){
 }
 $('challengeDayPicker').value=String(state.day.index);
 $('challengeDayPicker').addEventListener('change',e=>{state.day.index=Math.max(0,Math.min(40,Number(e.target.value)||0));save();renderLifeChallenges()});
-document.querySelectorAll('[data-life-period]').forEach(b=>b.addEventListener('click',()=>{lifeChallengePeriod=b.dataset.lifePeriod;renderLifeChallenges()}));\n$('challengePrevDay')?.addEventListener('click',()=>{state.day.index=Math.max(0,state.day.index-1);save();renderLifeChallenges()});$('challengeNextDay')?.addEventListener('click',()=>{state.day.index=Math.min(40,state.day.index+1);save();renderLifeChallenges()});
+document.querySelectorAll('[data-life-period]').forEach(b=>b.addEventListener('click',()=>{lifeChallengePeriod=b.dataset.lifePeriod;renderLifeChallenges()}));
+$('challengePrevDay')?.addEventListener('click',()=>{state.day.index=Math.max(0,state.day.index-1);save();renderLifeChallenges()});$('challengeNextDay')?.addEventListener('click',()=>{state.day.index=Math.min(40,state.day.index+1);save();renderLifeChallenges()});
 
 // Editable daily routine, meals and Tarot work windows
 const defaultBlocks=[['07:00','Подъём, вода, утренний уход'],['07:30','Завтрак'],['08:00','Сборы и дорога / подготовка к работе'],['09:00','Основной рабочий блок'],['11:00','Перерыв и перекус'],['13:00','Обед'],['14:00','Работа / проекты / профессиональные задачи'],['17:00','Прогулка или движение'],['18:00','Время с дочерью / семейные дела'],['19:00','Ужин'],['20:00','Личное время / расклады по плану'],['21:30','Вечерний уход и подготовка ко сну'],['22:30','Отдых и сон']];
