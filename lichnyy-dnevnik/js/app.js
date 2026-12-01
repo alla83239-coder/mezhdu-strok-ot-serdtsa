@@ -72,7 +72,7 @@ updateProgress();
 
  }
  document.getElementById('wizardPrev').addEventListener('click',()=>show(current-1));
- document.getElementById('wizardNext').addEventListener('click',()=>{if(current<questions.length-1)show(current+1);else{document.getElementById('wizardSection').textContent='ВСЕ ГЛАВЫ ПРОЙДЕНЫ';document.getElementById('wizardCount').textContent='Ответы сохранены';document.getElementById('wizardBar').style.width='100%';document.getElementById('wizardNext').textContent='Вернуться к первой главе';document.getElementById('wizardNext').onclick=()=>show(0);document.getElementById('wizardNext').removeEventListener('click',arguments.callee);}});
+ document.getElementById('wizardNext').addEventListener('click',()=>{if(current<questions.length-1)show(current+1);else show(0);});
  show(0);
 })();
 
