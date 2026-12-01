@@ -101,6 +101,43 @@ function isoWeekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate
 document.querySelectorAll('[data-challenge-tab]').forEach(b=>b.addEventListener('click',()=>{challengeType=b.dataset.challengeTab;challengeIndex=0;document.querySelectorAll('[data-challenge-tab]').forEach(x=>x.classList.toggle('active',x===b));renderChallenge()}));
 $('newChallenge').addEventListener('click',()=>{challengeIndex=(challengeIndex+1)%challengeBank[challengeType].length;renderChallenge()});renderChallenge();
 
+
+const lifeChallengeBank={
+day:[
+['Внешность и тело','Выбрать один небольшой ритуал ухода и уделить ему 10 минут.','Отметить, что помогло почувствовать себя ухоженнее.'],
+['Внутренняя опора','Самостоятельно решить один небольшой бытовой или организационный вопрос.','Зафиксировать, что получилось сделать самой.'],
+['Профессиональная реализация','Выделить 20 минут на один свой цифровой или образовательный проект.','Записать конкретный результат этого рабочего отрезка.'],
+['Дочь','Провести 10–20 минут вместе без телефонов и спешки.','Сохранить одну деталь нашего общего момента.'],
+['Мама и папа','Выбрать комфортную форму контакта или осознанную паузу, не нарушая собственных границ.','Отметить, что помогло сохранить спокойствие.'],
+['Финансовая самостоятельность','Записать все расходы и доходы за день.','Посмотреть на остаток без самооценки.'],
+['Личная жизнь и отношения','Отделить один факт от одного предположения о чьём-то поведении.','Вернуть внимание к своему плану на день.'],
+['Пространство и режим','Освободить одну небольшую поверхность или подготовить вещи на завтра.','Зафиксировать одно видимое изменение.']
+],
+week:[
+['Внешность и тело','Собрать 5 дней бережного ухода или посильного движения.','Отметить, что стало регулярнее.'],
+['Внутренняя опора','Освоить один знакомый маршрут или самостоятельно решить одну практическую задачу.','Записать, какая самостоятельность стала доступнее.'],
+['Профессиональная реализация','Доработать один элемент портфолио или показать фрагмент проекта.','Сохранить ссылку или короткое описание результата.'],
+['Дочь','Выбрать и провести одно совместное занятие, которое предложила дочь.','Сохранить фото, рисунок или заметку о впечатлении.'],
+['Мама и папа','Определить одну границу и спокойно придерживаться её в течение недели.','Отметить, что получилось без конфликта и давления.'],
+['Финансовая самостоятельность','Подвести итоги доходов и расходов и определить одну реальную возможность экономии.','Записать сумму и назначение возможного накопления.'],
+['Личная жизнь и отношения','Наблюдать за взаимностью, не инициируя контакт из тревоги и не откладывая собственные планы.','Записать только реальные действия и собственные ощущения.'],
+['Пространство и режим','Завершить одну зону дома и выстроить 3 опорные точки режима.','Отметить, что стало проще в повседневности.']
+],
+month:[
+['Внешность и тело','Собрать личную систему ухода и движения, которую реально поддерживать.','Сравнить самочувствие и фотографии без критики к себе.'],
+['Внутренняя опора','Закрепить несколько самостоятельных маршрутов и бытовых решений.','Составить список того, что теперь получается без помощи.'],
+['Профессиональная реализация','Подготовить демонстрацию трёх проектов и следующий шаг по развитию платформы СДО.','Сохранить готовое портфолио и план на 90 дней.'],
+['Дочь','Создать одну новую семейную традицию и вместе продвинуться в планировании летнего путешествия по городам России.','Сохранить общую карту или список мест.'],
+['Мама и папа','Сформулировать устойчивые правила общения с каждым родителем.','Отметить, какие контакты дают тепло, а какие требуют дистанции.'],
+['Финансовая самостоятельность','Составить реалистичный план накоплений на ремонт, путешествие и резерв.','Сверить план с фактическими доходами и расходами.'],
+['Личная жизнь и отношения','Определить условия взаимных отношений и закрепить собственную жизнь вне ожидания чужих решений.','Сформулировать, что я выбираю и что больше не поддерживаю.'],
+['Пространство и режим','Завершить выбранные зоны расхламления и настроить устойчивый недельный ритм.','Сделать фото результата и выбрать следующий этап.']
+]};
+let lifeChallengePeriod='day';
+function lifeChallengeKey(){const d=new Date();if(lifeChallengePeriod==='day')return 'day:'+isoToday();if(lifeChallengePeriod==='week')return 'week:'+isoWeekKey();return 'month:'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function renderLifeChallenges(){const items=lifeChallengeBank[lifeChallengePeriod],key=lifeChallengeKey(),saved=state.lifeChallenges?.[key]||{};$('lifeChallengeKicker').textContent=lifeChallengePeriod==='day'?'ЧЕЛЛЕНДЖ НА СЕГОДНЯ':lifeChallengePeriod==='week'?'ФОКУС ЭТОЙ НЕДЕЛИ':'БОЛЬШАЯ ЦЕЛЬ МЕСЯЦА';$('lifeChallengeTitle').textContent=lifeChallengePeriod==='day'?'Восемь направлений — восемь маленьких шагов':lifeChallengePeriod==='week'?'Небольшая система действий на семь дней':'Один заметный результат в каждой сфере';const grid=$('lifeChallengeGrid');grid.innerHTML='';items.forEach((item,i)=>{const card=document.createElement('article');card.className='life-challenge-card'+(saved[i]?' completed':'');const head=document.createElement('div');head.className='life-challenge-card-head';const no=document.createElement('span');no.textContent=String(i+1).padStart(2,'0');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!saved[i];cb.setAttribute('aria-label','Отметить: '+item[0]);cb.addEventListener('change',()=>{state.lifeChallenges ||= {};state.lifeChallenges[key] ||= {};state.lifeChallenges[key][i]=cb.checked;save();renderLifeChallenges()});head.append(no,cb);const h=document.createElement('h4');h.textContent=item[0];const p=document.createElement('p');p.textContent=item[1];const note=document.createElement('small');note.textContent=item[2];card.append(head,h,p,note);grid.append(card)});const count=Object.values(saved).filter(Boolean).length;$('lifeChallengeCount').textContent=count+' / 8';document.querySelectorAll('[data-life-period]').forEach(b=>b.classList.toggle('active',b.dataset.lifePeriod===lifeChallengePeriod))}
+document.querySelectorAll('[data-life-period]').forEach(b=>b.addEventListener('click',()=>{lifeChallengePeriod=b.dataset.lifePeriod;renderLifeChallenges()}));
+
 // Cultural programme
 const cultureLabels={daughter:'С Алькой',mother:'С мамой',friends:'С друзьями / знакомыми',art:'Рисование и творчество',dance:'Танцы и движение',film:'Кино',books:'Книги',culture:'Театр, выставки, концерты',tarotSelf:'Таро — для себя',tarotClient:'Таро — на заказ',other:'Другое'};
 const monthInput=$('cultureMonth'),cultureDate=$('cultureDate');
@@ -108,5 +145,5 @@ function renderCulture(){const month=monthInput.value,events=(state.culture.even
 $('addCultureEvent').addEventListener('click',()=>{const title=$('cultureTitle').value.trim(),date=cultureDate.value;if(!title||!date){alert('Укажи название события и дату.');return}state.culture.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,type:$('cultureType').value,place:$('culturePlace').value.trim(),done:false});monthInput.value=date.slice(0,7);$('cultureTitle').value='';$('culturePlace').value='';cultureDate.value='';save();renderCulture()});
 monthInput.addEventListener('change',renderCulture);renderCulture();
 
-renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();updateProgress();
+renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();updateProgress();
 })();
