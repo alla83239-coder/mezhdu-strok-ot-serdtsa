@@ -10,3 +10,8 @@
 /* Vova's approved personal photo will occupy this frame when the original asset is attached to the deployable project */
 .vova-dream{background-size:cover;background-position:center 43%;background-color:#4b3528}
 .plan-date{display:block;margin-top:5px;font-size:8px;font-weight:600;letter-spacing:0;color:#9a8978}
+
+.route-start{display:grid;grid-template-columns:1fr minmax(170px,220px);align-items:center;gap:12px;margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,249,.88)}
+.route-start label{font-size:10px;line-height:1.5;color:var(--muted);font-weight:700}
+.route-start input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fffefa;color:var(--coffee);font:11px Montserrat,Arial,sans-serif}
+@media(max-width:620px){.route-start{grid-template-columns:1fr}}
