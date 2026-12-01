@@ -100,3 +100,20 @@ routeFromHash();
 document.querySelector('[data-route-save]')?.addEventListener('click',()=>{save();const b=document.querySelector('[data-route-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
 document.querySelector('[data-route-word]')?.addEventListener('click',()=>$('exportPlan').click());
 document.querySelector('[data-route-print]')?.addEventListener('click',()=>window.print());
+
+
+// Previous/next navigation between all relationship screens
+(function(){
+ const order=['overview','nikolay','slava','vova','family','outcome'];
+ const nav=document.createElement('nav');nav.className='route-screen-nav';nav.setAttribute('aria-label','Переход между экранами отношений');
+ nav.innerHTML='<button type="button" data-route-prev>← Предыдущий экран</button><span data-route-count></span><button type="button" data-route-next>Следующий экран →</button>';
+ document.body.append(nav);
+ const prev=nav.querySelector('[data-route-prev]'),next=nav.querySelector('[data-route-next]'),count=nav.querySelector('[data-route-count]');
+ function index(){const hash=location.hash.slice(1);const active=document.querySelector('[data-route-screen].active')?.dataset.routeScreen;return Math.max(0,order.indexOf(active||hash||'overview'))}
+ function sync(){const i=index();count.textContent=(i+1)+' / '+order.length+' · '+({overview:'Обзор',nikolay:'Коля',slava:'Слава',vova:'Вова',family:'Семейная модель',outcome:'Мой ориентир'}[order[i]]);prev.disabled=i===0;next.disabled=i===order.length-1}
+ prev.addEventListener('click',()=>{const i=index();if(i>0){showRouteScreen(order[i-1],true);sync()}});
+ next.addEventListener('click',()=>{const i=index();if(i<order.length-1){showRouteScreen(order[i+1],true);sync()}});
+ document.querySelectorAll('[data-route-screen],.relationship-choice').forEach(el=>el.addEventListener('click',()=>requestAnimationFrame(sync)));
+ window.addEventListener('hashchange',()=>requestAnimationFrame(sync));
+ sync();
+})();
