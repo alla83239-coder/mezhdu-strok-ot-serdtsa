@@ -237,3 +237,37 @@ body .footer{display:none}
 .home-pill-row span{border:1px solid #e8d8bd55;border-radius:30px;padding:8px 12px;font-size:9px;color:#f0dfc7}
 @media(max-height:700px){body .hero{display:none}}
 @media(max-width:700px){body .page{padding:8px}body .screen-nav{gap:3px}body .screen-nav button{font-size:8px;padding:8px 4px;min-width:0}.home-launch{padding:24px}}
+
+/* Screen wizard controls and responsive panels */
+[hidden]{display:none!important}
+.relationships-page{height:100%;max-height:100%;overflow:hidden;display:flex;flex-direction:column;gap:8px;margin-top:0}
+.relationships-page .relationship-banner{margin:8px 0;flex:1;justify-content:center}
+.relationship-grid{display:block;min-height:0;flex:1}
+.relationship-card{height:100%;display:flex;flex-direction:column;justify-content:center;max-width:900px;margin:0 auto;padding:clamp(16px,3vw,30px)}
+.relationship-card textarea{min-height:clamp(55px,9vh,95px);resize:none}
+.relationship-practice{margin:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.relationship-practice textarea{min-height:55px;resize:none}
+.section-wizard-track{height:6px;border-radius:20px;background:#e8ded2;overflow:hidden;flex:none;margin-top:10px}
+.section-wizard-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a4e,#c2a16d);transition:width .2s}
+.section-wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:8px}
+.section-wizard-nav span{font-size:9px;color:var(--muted)}
+.section-wizard-nav button{padding:10px 16px}
+.goal-tracker{height:100%;max-height:100%;overflow:hidden;display:flex;flex-direction:column;gap:10px;margin-top:0}
+.goal-wizard-step{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.goal-wizard-step h2{margin:8px 0}
+.goal-wizard-step .goal-main-input{min-height:130px;resize:none}
+.goal-wizard-step .goal-steps{max-height:55vh;overflow:hidden}
+.goal-wizard-step .goal-step textarea{min-height:54px;resize:none}
+.goal-wizard-step .hundred-head{margin:0 0 12px}
+.legacy-day-panel{background:#f7f1e8;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);display:flex;flex-direction:column;gap:12px;max-width:760px}
+.legacy-day-panel>div:first-child{display:flex;justify-content:space-between;align-items:center;color:var(--coffee)}
+.legacy-day-panel>div:first-child strong{font-size:18px}.legacy-day-panel>div:first-child span{font-size:10px;color:var(--muted)}
+.legacy-day-panel label{font-size:11px;font-weight:700;color:var(--coffee);display:flex;gap:8px;align-items:center}
+.legacy-day-panel textarea{height:90px;resize:none;border:1px solid var(--line);border-radius:10px;padding:12px;font:11px/1.5 'Montserrat',sans-serif}
+.legacy-day-panel>div:last-child{display:flex;justify-content:space-between;gap:10px}
+.legacy-day-panel button:disabled{opacity:.35}
+.reflection-journal{height:100%;max-height:100%;overflow:hidden;display:flex;flex-direction:column;margin-top:0}
+.reflection-journal.wizard-mode .question-item{min-height:0;flex:1}
+.reflection-journal.wizard-mode .question-item textarea{resize:none;max-height:34vh}
+.reflection-journal.wizard-mode .questions{min-height:0}
+@media(max-width:700px){.relationships-page{padding:12px}.relationship-card{padding:14px}.relationship-card textarea{min-height:48px}.section-wizard-nav button{padding:9px 12px;font-size:9px}.legacy-day-panel textarea{height:65px}}
