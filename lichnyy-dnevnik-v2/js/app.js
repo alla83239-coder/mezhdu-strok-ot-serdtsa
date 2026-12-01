@@ -262,26 +262,40 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  let prefs={sound:true,earned:[]};
  try{prefs={...prefs,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){}
  const awards=[
-  {id:'first',icon:'🌱',name:'Первый росток',desc:'Первый завершённый день',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=1},
-  {id:'week',icon:'🌿',name:'Неделя заботы',desc:'Семь завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=7},
-  {id:'two',icon:'🪷',name:'Устойчивый ритм',desc:'Четырнадцать завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=14},
-  {id:'half',icon:'✨',name:'Половина пути',desc:'Двадцать один завершённый день',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=21},
-  {id:'month',icon:'🌙',name:'Месяц перемен',desc:'Тридцать завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=30},
-  {id:'finish',icon:'🏆',name:'Новый этап',desc:'Все 41 день отмечены',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=41},
-  {id:'daughter',icon:'💞',name:'Время вдвоём',desc:'Первая запись о совместном времени с дочерью',test:s=>(s.daughter?.entries||[]).length>=1},
-  {id:'creator',icon:'🎨',name:'Создательница',desc:'Первый шаг в профессиональном проекте',test:s=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':2')&&s.dailyActions[k]?.done)},
-  {id:'home',icon:'🕯️',name:'Свободное пространство',desc:'Первый завершённый шаг по дому',test:s=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':7')&&s.dailyActions[k]?.done)},
-  {id:'allround',icon:'🌟',name:'Восемь сторон жизни',desc:'Выполнено хотя бы по одному шагу во всех направлениях',test:s=>[0,1,2,3,4,5,6,7].every(n=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':'+n)&&s.dailyActions[k]?.done))}
+  {id:'first',icon:'sprout',name:'Первый росток',desc:'Первый завершённый день',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=1},
+  {id:'week',icon:'calendar-check',name:'Неделя заботы',desc:'Семь завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=7},
+  {id:'two',icon:'rhythm',name:'Устойчивый ритм',desc:'Четырнадцать завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=14},
+  {id:'half',icon:'milestone',name:'Половина пути',desc:'Двадцать один завершённый день',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=21},
+  {id:'month',icon:'moon',name:'Месяц перемен',desc:'Тридцать завершённых дней',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=30},
+  {id:'finish',icon:'trophy',name:'Новый этап',desc:'Все 41 день отмечены',test:s=>Object.values(s.day?.done||{}).filter(Boolean).length>=41},
+  {id:'daughter',icon:'heart',name:'Время вдвоём',desc:'Первая запись о совместном времени с дочерью',test:s=>(s.daughter?.entries||[]).length>=1},
+  {id:'creator',icon:'palette',name:'Создательница',desc:'Первый шаг в профессиональном проекте',test:s=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':2')&&s.dailyActions[k]?.done)},
+  {id:'home',icon:'home',name:'Свободное пространство',desc:'Первый завершённый шаг по дому',test:s=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':7')&&s.dailyActions[k]?.done)},
+  {id:'allround',icon:'compass',name:'Восемь сторон жизни',desc:'Выполнено хотя бы по одному шагу во всех направлениях',test:s=>[0,1,2,3,4,5,6,7].every(n=>Object.keys(s.dailyActions||{}).some(k=>k.endsWith(':'+n)&&s.dailyActions[k]?.done))}
  ];
+
+ const iconSvg={
+ sprout:'<svg viewBox="0 0 32 32"><path d="M16 27V14M16 18C8 18 5 13 5 7c7 0 11 3 11 11ZM16 15c0-7 4-11 11-11 0 7-4 11-11 11Z"/></svg>',
+ 'calendar-check':'<svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="21" rx="3"/><path d="M10 4v6M22 4v6M5 13h22M11 20l3 3 7-7"/></svg>',
+ rhythm:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3M5 16h3M24 16h3"/></svg>',
+ milestone:'<svg viewBox="0 0 32 32"><path d="M5 26h22M8 26V7h16v19M12 12h8M12 17h8M12 22h4"/></svg>',
+ moon:'<svg viewBox="0 0 32 32"><path d="M24 22A12 12 0 0 1 10 5a12 12 0 1 0 14 17Z"/></svg>',
+ trophy:'<svg viewBox="0 0 32 32"><path d="M10 5h12v8a6 6 0 0 1-12 0V5ZM10 8H5v4a5 5 0 0 0 6 5M22 8h5v4a5 5 0 0 1-6 5M16 19v6M11 27h10"/></svg>',
+ heart:'<svg viewBox="0 0 32 32"><path d="M16 27S4 20 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 16-12 16Z"/></svg>',
+ palette:'<svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 1 0 0 24h2a3 3 0 0 0 2-5c-1-2 0-4 3-4h1a4 4 0 0 0 4-4C28 9 23 4 16 4Z"/><circle cx="10" cy="13" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="22" cy="12" r="1"/></svg>',
+ home:'<svg viewBox="0 0 32 32"><path d="m4 15 12-10 12 10M8 13v14h16V13M13 27v-8h6v8"/></svg>',
+ compass:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="m20 12-3 7-5 2 3-7 5-2Z"/></svg>',
+ sparkle:'<svg viewBox="0 0 32 32"><path d="m16 3 2.5 9.5L28 16l-9.5 2.5L16 28l-2.5-9.5L4 16l9.5-3L16 3Z"/></svg>'
+ };
  let audio=null;
  function tone(freq=660,duration=.11,volume=.035){if(!prefs.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
  function chime(){tone(523,.12);setTimeout(()=>tone(659,.14),100);setTimeout(()=>tone(784,.2),210)}
- const host=document.createElement('aside');host.className='reward-dock';host.innerHTML='<button class="reward-toggle" type="button" aria-expanded="false"><span>✦</span> Мои достижения <b class="reward-count">0</b></button><div class="reward-panel" hidden><div class="reward-panel-head"><div><small>МОЙ ПУТЬ</small><h3>Коллекция значков</h3></div><button type="button" class="sound-toggle" aria-pressed="true">♫ Звук: вкл.</button></div><p class="reward-caption">Значки открываются за реальные шаги. Здесь нет штрафов за паузы — только отметки того, что уже получилось.</p><div class="reward-grid"></div></div><div class="reward-toast" aria-live="polite"></div>';
+ const host=document.createElement('aside');host.className='reward-dock';host.innerHTML='<button class="reward-toggle" type="button" aria-expanded="false"><span class="reward-toggle-icon">'+iconSvg.sparkle+'</span> Мои достижения <b class="reward-count">0</b></button><div class="reward-panel" hidden><div class="reward-panel-head"><div><small>МОЙ ПУТЬ</small><h3>Коллекция значков</h3></div><button type="button" class="sound-toggle" aria-pressed="true">♫ Звук: вкл.</button></div><p class="reward-caption">Значки открываются за реальные шаги. Здесь нет штрафов за паузы — только отметки того, что уже получилось.</p><div class="reward-grid"></div></div><div class="reward-toast" aria-live="polite"></div>';
  document.querySelector('.app-shell')?.append(host);
  const toggle=host.querySelector('.reward-toggle'),panel=host.querySelector('.reward-panel'),sound=host.querySelector('.sound-toggle'),grid=host.querySelector('.reward-grid'),count=host.querySelector('.reward-count'),toast=host.querySelector('.reward-toast');
  toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));tone(587,.07,.02)});
  sound.addEventListener('click',()=>{prefs.sound=!prefs.sound;sound.textContent='♫ Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));localStorage.setItem(storeKey,JSON.stringify(prefs));if(prefs.sound)chime()});
- function render(){count.textContent=prefs.earned.length;grid.innerHTML='';awards.forEach(a=>{const on=prefs.earned.includes(a.id),el=document.createElement('article');el.className='reward-badge'+(on?' unlocked':' locked');el.innerHTML='<span class="reward-icon">'+a.icon+'</span><strong></strong><small></small>';el.querySelector('strong').textContent=a.name;el.querySelector('small').textContent=on?a.desc:'Ещё впереди';grid.append(el)})}
+ function render(){count.textContent=prefs.earned.length;grid.innerHTML='';awards.forEach(a=>{const on=prefs.earned.includes(a.id),el=document.createElement('article');el.className='reward-badge'+(on?' unlocked':' locked');el.innerHTML='<span class="reward-icon">'+(iconSvg[a.icon]||iconSvg.sparkle)+'</span><strong></strong><small></small>';el.querySelector('strong').textContent=a.name;el.querySelector('small').textContent=on?a.desc:'Ещё впереди';grid.append(el)})}
  function check(){if(!window.diaryState)return;let fresh=[];awards.forEach(a=>{if(!prefs.earned.includes(a.id)&&a.test(window.diaryState)){prefs.earned.push(a.id);fresh.push(a)}});if(fresh.length){localStorage.setItem(storeKey,JSON.stringify(prefs));render();chime();toast.textContent='Открыт значок: '+fresh[0].name;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3600)}}
  sound.textContent='♫ Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));render();
  document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')&&e.target.checked)tone(740,.08,.025)});
