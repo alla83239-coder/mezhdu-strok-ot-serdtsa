@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const book=$('printbook');
+const book=$('extendedPages')||$('printbook');
 const days=window.DIARY_DAYS||[];
 const stages=window.DIARY_STAGES||[];
 const personal=location.pathname.indexOf('lichnyy-dnevnik-v2')!==-1;
