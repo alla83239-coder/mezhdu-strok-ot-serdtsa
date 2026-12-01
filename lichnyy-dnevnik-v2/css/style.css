@@ -51,3 +51,34 @@
 .finance-balance strong{margin:5px 0 2px;color:var(--coffee);font-size:18px;overflow-wrap:anywhere}
 .finance-balance small{color:var(--muted);font-size:9px;line-height:1.4}
 @media(max-width:680px){.finance-day-card{padding:15px}.finance-fields{grid-template-columns:1fr 1fr}.finance-balance{grid-column:1/-1}.finance-day-heading h4{font-size:14px}}
+
+/* Three independent 14-day relationship plans */
+.person-progress{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;margin:18px 0 12px;color:var(--coffee);font-size:11px;font-weight:800}
+.person-progress .progress-track{margin:0}
+.plan-day{background:#fffdf9}
+.plan-day-content{min-width:0}
+.plan-note-label{display:block;margin-top:12px;color:var(--muted);font-size:9px;font-weight:700}
+.plan-note-label textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fffefa;font:10px/1.5 Montserrat,Arial,sans-serif;resize:vertical}
+.plan-done-label{display:flex;align-items:flex-start;gap:6px;white-space:nowrap;font-size:9px;color:var(--muted)}
+.plan-done-label input{accent-color:var(--gold)}
+@media(max-width:680px){.plan-day{grid-template-columns:28px 1fr}.plan-done-label{grid-column:2}.person-progress{grid-template-columns:60px 1fr}}
+/* Life challenges across all eight directions */
+.life-challenge-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.life-challenge-tabs .challenge-tab{border:1px solid var(--line);border-radius:999px;background:#fffdf9;color:var(--muted);padding:10px 16px;font:600 10px Montserrat,Arial,sans-serif}
+.life-challenge-tabs .challenge-tab.active{background:var(--coffee);border-color:var(--coffee);color:#fff8ef}
+.life-challenge-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 14px;padding:18px 20px;border-radius:16px;background:linear-gradient(120deg,#f6eee3,#fffdf9);border:1px solid var(--line)}
+.life-challenge-heading h3{margin:6px 0 0;color:var(--coffee);font-size:18px}
+.life-challenge-progress{text-align:right;white-space:nowrap}
+.life-challenge-progress strong{display:block;font-size:24px;color:var(--coffee)}
+.life-challenge-progress span{font-size:9px;color:var(--muted)}
+.life-challenge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.life-challenge-card{padding:17px;border:1px solid var(--line);border-radius:15px;background:#fffdf9;box-shadow:0 6px 20px rgba(48,35,25,.045);transition:.2s}
+.life-challenge-card.completed{border-color:#bca27b;background:#f8f2e8}
+.life-challenge-card-head{display:flex;align-items:center;justify-content:space-between}
+.life-challenge-card-head span{font-size:10px;font-weight:800;color:var(--gold)}
+.life-challenge-card-head input{width:17px;height:17px;accent-color:var(--gold)}
+.life-challenge-card h4{margin:12px 0 7px;color:var(--coffee);font-size:13px}
+.life-challenge-card p{margin:0;color:#62564d;font-size:10px;line-height:1.65}
+.life-challenge-card small{display:block;margin-top:10px;color:var(--muted);font-size:9px;line-height:1.5}
+.life-challenge-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:16px}
+@media(max-width:650px){.life-challenge-grid{grid-template-columns:1fr}.life-challenge-heading{align-items:flex-start;flex-direction:column}.life-challenge-progress{text-align:left}}
