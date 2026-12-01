@@ -307,13 +307,13 @@ main{grid-column:2;grid-row:2;min-width:0}
 @media(max-width:600px){.reward-dock{right:12px;bottom:72px}.reward-toggle{padding:10px 13px}.reward-panel{right:-2px}.reward-grid{gap:7px}}
 
 /* Personal imagery from the diary's visual archive */
-.home-relationship-block{background-image:linear-gradient(135deg,rgba(247,237,221,.94),rgba(233,215,189,.86)),url('../assets/relationship-goals.jpg');background-size:cover;background-position:center}
+.home-relationship-block{background:linear-gradient(135deg,#3b2a20,#654832)}
 .daughter-photo-banner img{object-fit:cover;object-position:center;width:100%;height:100%;min-height:210px;border-radius:14px}
 
 /* Verified local photo assets — avoid remote placeholder imagery */
 .home-person-card.person-kolya{background-image:linear-gradient(0deg,rgba(25,16,12,.82),rgba(25,16,12,.05)),url('../assets/kolya-card.jpg');background-size:cover;background-position:center}
 .home-person-card.person-vova{background-image:linear-gradient(0deg,rgba(25,16,12,.82),rgba(25,16,12,.05)),url('../assets/vova-card.jpg');background-size:cover;background-position:center}
-.home-relationship-block{background-image:linear-gradient(90deg,rgba(39,27,20,.82),rgba(39,27,20,.42)),url('../assets/relationship-goals.jpg');background-size:cover;background-position:center}
+.home-relationship-block{background:linear-gradient(135deg,#3b2a20,#654832)}
 
 /* Internal task-by-task navigation */
 .inner-step-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 22px;padding:12px 14px;border:1px solid #d6c1a4;border-radius:14px;background:rgba(255,251,244,.96);color:#5a4432;box-shadow:0 8px 22px rgba(48,32,20,.08)}
@@ -347,3 +347,16 @@ body{padding-bottom:82px}
 .budget-income-hint{font-weight:600}
 @media(max-width:850px){.budget-summary-grid-seven{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.budget-summary-grid-seven{grid-template-columns:1fr}.budget-type-select{max-width:none;flex:1 1 100%}}
+
+/* Individual portrait images: no shared relationship-section background photo */
+.home-person-card{background-image:none!important;isolation:isolate}
+.home-person-card:before{z-index:1}
+.home-person-card .home-person-photo{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block}
+.home-person-card.person-kolya .home-person-photo{object-position:center 25%}
+.home-person-card.person-vova .home-person-photo{object-position:center 42%}
+.home-person-card.person-slava .home-person-photo{object-position:center 35%}
+.home-person-card>*:not(.home-person-photo){z-index:2}
+.reward-icon{display:flex;align-items:center;justify-content:center;filter:grayscale(1);opacity:.35}
+.reward-badge.unlocked .reward-icon{filter:none;opacity:1}
+.reward-icon svg{width:29px;height:29px;display:block;stroke:#9b8058;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reward-toggle-icon svg{width:14px;height:14px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8}
