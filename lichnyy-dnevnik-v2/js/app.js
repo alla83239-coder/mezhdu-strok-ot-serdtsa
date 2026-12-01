@@ -247,8 +247,7 @@ monthInput.addEventListener('change',renderCulture);renderCulture();
 
 renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();renderRoutine();updateProgress();
 })();
-// Единая поэкранная навигация между разделами дневника
-(function(){const order=[...document.querySelectorAll('.main-nav [data-view]')].map(b=>b.dataset.view);const bar=document.createElement('div');bar.className='global-screen-nav';bar.innerHTML='<button type="button" data-screen-prev>← Предыдущий экран</button><span data-screen-label></span><button type="button" data-screen-next>Следующий экран →</button>';document.querySelector('.app-shell').append(bar);function sync(){const current=document.querySelector('.view.active')?.id.replace('view-','')||'home';const i=Math.max(0,order.indexOf(current));bar.querySelector('[data-screen-label]').textContent=(i+1)+' / '+order.length+' · '+(document.querySelector('.nav-btn.active')?.textContent||'Раздел');bar.querySelector('[data-screen-prev]').disabled=i===0;bar.querySelector('[data-screen-next]').disabled=i===order.length-1}bar.addEventListener('click',e=>{const current=document.querySelector('.view.active')?.id.replace('view-','')||'home',i=order.indexOf(current);if(e.target.closest('[data-screen-prev]')&&i>0)showView(order[i-1]);if(e.target.closest('[data-screen-next]')&&i<order.length-1)showView(order[i+1]);sync()});document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));const original=showView;window.showView= function(name){original(name);sync()};sync()})();
+;
 
 // Достижения, коллекция значков и ненавязчивые звуковые отклики
 (function(){
@@ -324,5 +323,37 @@ renderStages();renderDirections('homeDirections');renderDirections('directionGri
   const host=document.querySelector(selector);if(!host)return;
   mount(selector,label);
   new MutationObserver(()=>{const nav=host.parentElement.querySelector(':scope > .inner-step-nav');if(nav)nav.dataset.index='0';mount(selector,label)}).observe(host,{childList:true});
+ });
+})();
+
+
+// Надёжная нижняя навигация по основным разделам
+(function(){
+ const order=[...document.querySelectorAll('.main-nav [data-view]')].map(b=>b.dataset.view);
+ const bar=document.createElement('nav');bar.className='global-screen-nav';bar.setAttribute('aria-label','Переход между разделами');
+ bar.innerHTML='<button type="button" data-screen-prev>← Предыдущий экран</button><span data-screen-label></span><button type="button" data-screen-next>Следующий экран →</button>';
+ document.body.append(bar);
+ const prev=bar.querySelector('[data-screen-prev]'),next=bar.querySelector('[data-screen-next]'),label=bar.querySelector('[data-screen-label]');
+ function currentIndex(){const id=document.querySelector('.view.active')?.id||'view-home';return Math.max(0,order.indexOf(id.replace('view-','')))}
+ function sync(){const i=currentIndex();label.textContent=(i+1)+' / '+order.length+' · '+(document.querySelector('.nav-btn.active')?.textContent||'Раздел');prev.disabled=i<=0;next.disabled=i>=order.length-1}
+ prev.addEventListener('click',()=>{const i=currentIndex();if(i>0){showView(order[i-1]);sync()}});
+ next.addEventListener('click',()=>{const i=currentIndex();if(i<order.length-1){showView(order[i+1]);sync()}});
+ document.querySelectorAll('.main-nav [data-view]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
+ document.querySelectorAll('[data-action="continue"]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
+ const original=showView;
+ window.showDiaryView=(name)=>{original(name);sync()};
+ const observer=new MutationObserver(sync);document.querySelectorAll('.view').forEach(v=>observer.observe(v,{attributes:true,attributeFilter:['class']}));
+ sync();
+})();
+
+// Единые действия доступны на каждом экране дневника
+(function(){
+ document.querySelectorAll('.view').forEach((view,index)=>{
+  const tools=document.createElement('div');tools.className='screen-tools';tools.setAttribute('aria-label','Действия с дневником');
+  tools.innerHTML='<button type="button" data-screen-save>Сохранить</button><button type="button" data-screen-word>Скачать Word</button><button type="button" data-screen-print>Распечатать</button>';
+  view.insertBefore(tools,view.firstChild);
+  tools.querySelector('[data-screen-save]').addEventListener('click',()=>{save();const b=tools.querySelector('[data-screen-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
+  tools.querySelector('[data-screen-word]').addEventListener('click',()=>exportDiaryWord());
+  tools.querySelector('[data-screen-print]').addEventListener('click',()=>window.print());
  });
 })();
