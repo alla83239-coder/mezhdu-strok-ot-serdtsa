@@ -193,3 +193,18 @@ body{background:radial-gradient(ellipse at 12% 88%,rgba(154,118,85,.17),transpar
 .daughter-photo-banner p{max-width:600px}
 @media(max-width:850px){.direction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-relationship-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.home-relationship-grid{grid-template-columns:1fr}.home-person-card{min-height:230px}.daughter-photo-banner{grid-template-columns:1fr}.daughter-photo-banner img{max-height:300px;object-position:center 40%}}
+
+/* Desktop composition based on the supplied dashboard screenshot */
+@media(min-width:1050px){
+ .app-shell{display:grid;grid-template-columns:232px minmax(0,1fr);column-gap:22px;align-items:start;max-width:1720px;padding:20px 24px 42px}
+ .hero{grid-column:2;grid-row:1;min-height:290px;padding:34px 40px 26px}
+ .main-nav{grid-column:1;grid-row:1 / span 30;position:sticky;top:14px;align-self:start;display:flex;flex-direction:column;max-height:calc(100vh - 28px);overflow-y:auto;overflow-x:hidden;margin:0;padding:16px 10px;border-radius:20px}
+ .main-nav .nav-btn{text-align:left;white-space:normal;border-radius:12px;padding:12px 13px;font-size:10px}
+ .view{grid-column:2}
+ .home-relationship-block{margin-top:24px}
+}
+@media(max-width:1049px){
+ .app-shell{display:block}
+ .main-nav{display:flex;flex-direction:row}
+}
+@media(min-width:1050px) and (max-width:1250px){.app-shell{grid-template-columns:205px minmax(0,1fr);gap:18px}.direction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
