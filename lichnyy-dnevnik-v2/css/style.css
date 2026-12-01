@@ -281,4 +281,4 @@ main{grid-column:2;grid-row:2;min-width:0}
 .home-person-card.person-vova{background-image:linear-gradient(0deg,rgba(30,20,15,.82),rgba(30,20,15,.05)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80')}
 .home-relationship-block{background-image:linear-gradient(90deg,rgba(35,23,16,.88),rgba(35,23,16,.64)),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=80')}
 .daughter-photo-banner{background:linear-gradient(90deg,rgba(45,29,20,.86),rgba(45,29,20,.28)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=80') center/cover}
-.daughter-photo-banner img{display:none}
+.daughter-photo-banner{display:grid;grid-template-columns:minmax(180px,38%) 1fr;align-items:center;gap:22px;padding:22px}.daughter-photo-banner img{display:block;width:100%;height:280px;object-fit:cover;object-position:center;border-radius:16px;box-shadow:0 12px 30px rgba(20,12,8,.35)}.daughter-photo-banner>div{position:relative;z-index:1}@media(max-width:650px){.daughter-photo-banner{grid-template-columns:1fr}.daughter-photo-banner img{height:240px}}
