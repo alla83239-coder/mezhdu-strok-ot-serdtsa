@@ -314,3 +314,12 @@ main{grid-column:2;grid-row:2;min-width:0}
 .home-person-card.person-kolya{background-image:linear-gradient(0deg,rgba(25,16,12,.82),rgba(25,16,12,.05)),url('../assets/kolya-card.jpg');background-size:cover;background-position:center}
 .home-person-card.person-vova{background-image:linear-gradient(0deg,rgba(25,16,12,.82),rgba(25,16,12,.05)),url('../assets/vova-card.jpg');background-size:cover;background-position:center}
 .home-relationship-block{background-image:linear-gradient(90deg,rgba(39,27,20,.82),rgba(39,27,20,.42)),url('../assets/relationship-goals.jpg');background-size:cover;background-position:center}
+
+/* Internal task-by-task navigation */
+.inner-step-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 22px;padding:12px 14px;border:1px solid #d6c1a4;border-radius:14px;background:rgba(255,251,244,.96);color:#5a4432;box-shadow:0 8px 22px rgba(48,32,20,.08)}
+.inner-step-nav span{font-size:11px;font-weight:700;letter-spacing:.04em;text-align:center}
+.inner-step-nav button{min-height:40px;padding:9px 16px;border:1px solid #b99668;border-radius:999px;background:#4b3528;color:#fff7eb;font:600 11px Montserrat,Arial,sans-serif;cursor:pointer}
+.inner-step-nav button:disabled{opacity:.35;cursor:not-allowed}
+.inner-step-nav button:not(:disabled):hover{background:#9a7449}
+.inner-step-current{animation:stepFade .18s ease-out}
+@keyframes stepFade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
