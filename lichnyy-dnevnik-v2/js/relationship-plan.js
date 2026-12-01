@@ -1,68 +1,68 @@
 (()=>{'use strict';
-const KEY='diary_relationship_calendar_v2';
+const KEY='diary_relationship_14day_v2';
+const FAMILY_KEY='diary_family_model_reflection_v1';
 const plans={
-nikolay:{title:'Николай',intro:'14 дней спокойной смены формата. Фокус — уважительное родительское общение и личные границы.',conditional:false,days:[
-['Честная точка отсчёта','Записать, почему прежний интимно-неопределённый формат больше не подходит. Без обвинений и поиска виноватого.'],
-['Мои новые границы','Определить, какой формат общения я сохраняю: уважительный контакт и вопросы дочери — отдельно от интимной близости.'],
-['Не поддерживать прежний сценарий','Не инициировать интимные встречи и не создавать поводы для прежней близости. Не отменять свои планы ради внезапных предложений.'],
-['Спокойная доступность','Отвечать доброжелательно, но в удобное для себя время. Не поддерживать двусмысленность, если она возвращает прежний формат.'],
-['Внутренняя опора','Подготовить спокойную фразу: «Я хочу оставить уважительное общение, но прежний формат близости мне больше не подходит».'],
-['Театр и наблюдение за собой','Если совместный поход остаётся желанным — воспринимать его как культурное событие, а не обещание интимного продолжения.'],
-['Без тяжёлого разговора','Не устраивать конфронтацию по расписанию. Если тема возникнет естественно — спокойно обозначить границу.'],
-['Разделить роли','Поддерживать общение по вопросам дочери отдельно от личной и интимной темы. Не использовать дочь как посредника.'],
-['Не возвращаться из чувства вины','Если хочется уступить ради спокойствия — сделать паузу и вспомнить собственное решение.'],
-['Устойчивый формат','Сохранять нейтральный, уважительный тон. Не провоцировать ревность и не демонстрировать холодность специально.'],
-['Проверить границы на практике','Отследить ситуации, возвращающие неопределённость. Подготовить короткий ответ и придерживаться выбранного формата.'],
-['Вернуть внимание себе','Запланировать личное дело, отдых или встречу, не оставляя свободное время в ожидании его инициативы.'],
-['Оценить изменения','Что стало спокойнее? Где границы ещё размываются? Что стоит скорректировать без резких шагов?'],
-['Закрепить новый формат','Записать, какой контакт я выбираю дальше: уважительный, предсказуемый и без прежней интимной неопределённости.']]},
-vova:{title:'Вова',intro:'Маршрут включается только при его собственном выходе из дистанции. Шаг навстречу возможен при встречном движении.',conditional:true,days:[
-['Ответить тепло и спокойно','Если Вова сам пишет или звонит — ответить открыто, без упрёков и без необходимости сразу выяснять всё.'],
-['Восстановить естественный диалог','Поддержать разговор, спросить о том, что ему важно сейчас. Не компенсировать за один вечер всё время тишины.'],
-['Узнать друг друга заново','Обратить внимание на его нынешнюю жизнь, привычки и потребности, а не только на прошлое представление.'],
-['Проверить встречное движение','Есть ли инициатива с его стороны? Возвращается ли он к разговору, предлагает ли созвониться или увидеться?'],
-['Небольшой шаг навстречу','Если контакт тёплый и взаимный, можно отправить одно уместное сообщение или предложить короткий созвон.'],
-['Обсудить комфортный ритм','Когда общение восстановится, выяснить, какой формат и частота контакта комфортны каждому.'],
-['Договориться о встрече','Если оба этого хотят, договориться о конкретном времени. После отметить, совпадают ли слова, ощущения и поступки.'],
-['Подготовить серьёзный разговор','Сформулировать свои позиции, желания и ожидания. Выбрать спокойный момент, когда оба готовы говорить.'],
-['Сказать о важном и услышать его','Обозначить потребности во взаимности, ясности и контакте. Спросить, чего хочет он и что готов вкладывать.'],
-['Сверить ожидания','Обсудить статус, границы, верность, частоту общения и способы говорить о сложностях.'],
-['Смотреть на поступки','Проверить, появляются ли после разговора последовательность, инициатива и согласованные шаги.'],
-['Поддерживать естественный контакт','Если общение продолжается взаимно, сохранять живой интерес без проверок и искусственных поводов.'],
-['Найти общее время','Если оба проявляют желание, предложить или принять совместное занятие, прогулку либо встречу.'],
-['Обсудить сложные моменты','Спокойно проговорить, как каждый предпочитает решать недопонимания и что помогает сохранять доверие.'],
+ nikolay:{title:'Николай · спокойное завершение прежнего формата',conditional:false,steps:[
+ ['Зафиксировать своё решение','Честно записать, почему прежний формат отношений больше не подходит и что хочется сохранить: уважение, спокойное общение и нормальные отношения.'],
+ ['Разделить прошлое и настоящее','Отделить привычку, близость и совместную историю от решения о том, как общаться дальше. Не обесценивать хорошее и не возвращаться автоматически к прежнему.'],
+ ['Определить личные границы','Сформулировать для себя, какой контакт комфортен, а какой уже нет. Не нужно превращать это в список претензий.'],
+ ['Не поддерживать старый сценарий','Не инициировать интимную близость и не соглашаться на неё только из привычки, чувства вины или страха испортить отношения.'],
+ ['Сохранить спокойный тон','Общаться доброжелательно и по делу. Не провоцировать конфликт, не демонстрировать холодность и не использовать молчание как наказание.'],
+ ['Театр — если это по-прежнему комфортно','Если совместный поход в театр 6 декабря остаётся желанным, воспринимать его как отдельное культурное событие, а не обещание возвращения прежнего формата.'],
+ ['Не устраивать обязательный разговор','7 декабря не превращать в назначенную конфронтацию. Если тема возникнет естественно — спокойно сказать о своих границах; если нет — продолжать подтверждать решение поступками.'],
+ ['Разделить родительское и личное','Сохранять нормальное взаимодействие по вопросам дочери, не вовлекая её в личные отношения взрослых.'],
+ ['Не объясняться бесконечно','Не доказывать, что имеешь право изменить формат. Короткого спокойного объяснения достаточно, если оно вообще потребуется.'],
+ ['Поддерживать предсказуемость','Не менять решение под влиянием внезапного предложения, одиночества или эмоционального момента. Давать себе время на ответ.'],
+ ['Замечать собственные реакции','Записать, что помогает сохранять спокойствие, а что возвращает в прежнюю неопределённость. Выбрать один практический способ поддержки себя.'],
+ ['Вернуть время себе','Запланировать личное занятие, отдых или встречу, не оставляя свободное время в ожидании его инициативы.'],
+ ['Проверить новый формат','Оценить, стало ли общение спокойнее и понятнее. При необходимости уточнить границы без обвинений.'],
+ ['Закрепить уважительные отношения','Зафиксировать, какой формат общения с Николаем подходит дальше: нормальный, уважительный, без прежней интимной неопределённости.']
  ]},
-slava:{title:'Слава',intro:'Ничего не инициирую сама. Маршрут используется только если Слава сам возобновляет общение.',conditional:true,days:[
-['Спокойно ответить','Если он сам пишет или звонит, ответить тогда, когда удобно. Не изображать безразличие и не бросаться восстанавливать всю близость.'],
-['Узнать сегодняшнего человека','Поддержать естественный разговор и интересоваться его нынешней жизнью, не сводя всё к прошлому.'],
-['Не заполнять паузы за него','Оставить пространство для его инициативы. Не отправлять дополнительные сообщения из тревоги.'],
-['Наблюдать за взаимностью','Замечать, задаёт ли он вопросы, поддерживает ли разговор и предлагает ли продолжить общение.'],
-['Уважать его свободу и свою','Не требовать немедленных определений, но не соглашаться на формат постоянной неопределённости.'],
-['Постепенно говорить о желаниях','Когда контакт устойчивее, спокойно обозначить интерес узнавать друг друга и понять, совпадают ли желания.'],
-['Договориться о следующем шаге','Если желание взаимно, выбрать конкретный шаг — звонок, встречу или продолжение общения. Если нет — не тянуть контакт одной.'],
-['Проверить устойчивость контакта','Есть ли продолжение общения не только в ответ на твои реплики? Сохраняется ли инициатива с его стороны?'],
-['Обозначить комфортные границы','Определить, какой ритм общения тебе подходит и какие паузы или неопределённость для тебя уже некомфортны.'],
-['Обсудить возможность встречи','Если оба готовы, спокойно обсудить встречу и выбрать конкретный вариант без давления.'],
-['Подвести итог двух недель','Отметить реальные действия, взаимность и собственные ощущения. Решить, какой формат общения поддерживать дальше, не форсируя события.'],
-['Сохранить лёгкость','Не превращать каждое сообщение в проверку отношений. Оставить место для юмора, интереса и обычных разговоров.'],
-['Не торопить определённость','Если ясность ещё не появилась, признать это честно и решить, сколько неопределённости для меня приемлемо.'],
-['Выбрать дальнейший формат','На основании реальных поступков решить, продолжать ли сближение, оставить дружеский контакт или отойти.']]}
+ slava:{title:'Слава · душевная связь и естественное восстановление контакта',conditional:true,steps:[
+ ['Оставить пространство для его инициативы','Не писать первой ради проверки, не подталкивать и не создавать искусственных поводов. Этот маршрут начинается только если Слава сам выходит на связь.'],
+ ['Ответить естественно','Если он позвонил или написал, ответить в удобное время — тепло и спокойно, без демонстративного безразличия и без спешки.'],
+ ['Услышать сегодняшнего человека','Поддержать разговор о том, как он живёт сейчас. Не пытаться сразу восстановить всю историю за один разговор.'],
+ ['Сохранить душевную открытость','Не отрицать значимость вашей связи, но и не требовать немедленных определений или обещаний.'],
+ ['Не заполнять паузы за двоих','Если после разговора наступила тишина, не отправлять дополнительные сообщения из тревоги. Оставить пространство для его собственного шага.'],
+ ['Замечать взаимный интерес','Обратить внимание, задаёт ли он вопросы, помнит ли детали, возвращается ли к разговору и проявляет ли инициативу.'],
+ ['Говорить о важном без давления','Если общение становится устойчивым, можно спокойно поделиться тем, что эта душевная связь для тебя значима.'],
+ ['Узнавать друг друга заново','Обсуждать нынешние интересы, планы и обстоятельства, не строя отношения только на воспоминаниях о прошлом.'],
+ ['Обозначить комфортный ритм','Если контакт развивается, обсудить, какой формат общения удобен обоим. Не требовать постоянной доступности.'],
+ ['Дать место живой встрече','Если оба этого хотят, обсудить конкретный звонок или встречу. Не превращать предложение в проверку чувств.'],
+ ['Сверить ожидания','Мягко понять, одинаково ли вы воспринимаете эту связь и чего каждый ждёт от дальнейшего общения.'],
+ ['Сохранить собственную жизнь','Продолжать свои планы, работу, творчество и общение независимо от частоты его сообщений.'],
+ ['Оценить поступки и ощущения','Отметить, приносит ли контакт тепло и ясность, есть ли взаимность и уважение к границам.'],
+ ['Выбрать дальнейший формат','Оставить в жизни тот формат душевной связи, который действительно складывается между вами, без попыток удерживать его одной.']
+ ]},
+ vova:{title:'Вова · взаимные отношения и совместный выбор',conditional:true,steps:[
+ ['Открыться контакту, если он проявился','Маршрут начинается, если Вова сам выходит из дистанции. Ответить тепло и спокойно, не скрывая радости, но не пытаясь за один разговор решить всё.'],
+ ['Восстановить естественный диалог','Поддержать разговор о настоящем: самочувствии, делах, поездках и том, что важно каждому сейчас.'],
+ ['Не торопить развитие','Дать общению развиваться постепенно. Не требовать немедленных объяснений за всё время тишины.'],
+ ['Узнавать друг друга сегодняшних','Интересоваться нынешними обстоятельствами и взглядами, а не только опираться на прошлые представления.'],
+ ['Замечать встречную инициативу','Отмечать, возвращается ли Вова к разговору, звонит ли сам, интересуется ли тобой и предлагает ли продолжить общение.'],
+ ['Позволить себе тепло','Не изображать равнодушие. Если хочется, можно искренне показать, что разговор был приятен и контакт важен.'],
+ ['Дать место конкретной встрече','Если общение взаимное, обсудить удобное время для звонка или встречи. Не отменять ради этого собственные обязательства.'],
+ ['Говорить о чувствах постепенно','Когда появится спокойный контакт, поделиться тем, что чувствуешь, без требования немедленного ответа.'],
+ ['Обсудить желания каждого','Выяснить, чего каждый хочет от общения и насколько совпадают ваши ожидания.'],
+ ['Обозначить основу отношений','Обсудить взаимность, уважение, доверие, личную свободу и возможность говорить о сложном, не уходя в молчание.'],
+ ['Согласовать комфортный ритм','Договориться о понятном обоим формате связи и не превращать частоту сообщений в контроль.'],
+ ['Подтвердить слова поступками','Посмотреть, становятся ли договорённости реальными: есть ли последовательность, забота и участие с обеих сторон.'],
+ ['Создавать общие моменты','Если оба выбирают продолжение отношений, постепенно находить место совместным планам, встречам и тёплым повседневным моментам.'],
+ ['Зафиксировать взаимный выбор','Записать, что уже складывается между вами и какие следующие шаги вы выбираете вместе. Не подменять взаимность односторонним ожиданием.']
+ ]}
 };
-let state={person:'nikolay',selected:{nikolay:0,vova:0,slava:0},entries:{},outcome:''};
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state={...state,...saved,selected:{...state.selected,...saved.selected},entries:saved.entries||{}}}catch(e){}
+let state={people:{},outcome:''};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');state={...state,...saved};}catch(e){}
+try{const old=JSON.parse(localStorage.getItem('diary_relationship_14day_v1')||'{}');if(old.done){['nikolay','slava','vova'].forEach(person=>{state.people[person] ||= {done:{},notes:{}};Object.keys(old.done).forEach(k=>{if(k.startsWith(person+':'))state.people[person].done[k.split(':')[1]]=!!old.done[k]})});if(old.outcome&&!state.outcome)state.outcome=old.outcome}}catch(e){}
 const $=id=>document.getElementById(id);
-function entry(person,index){const key=person+':'+index;return state.entries[key]||(state.entries[key]={done:false,note:''})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Не удалось сохранить изменения. Скачай резервную копию JSON.')}renderProgress()}
-function renderProgress(){const person=state.person,p=plans[person],done=p.days.filter((_,i)=>entry(person,i).done).length;$('trackerDone').textContent=done;$('trackerTotal').textContent='/ '+p.days.length+' выполнено';$('trackerBar').style.width=(done/p.days.length*100)+'%'}
-function choosePerson(person){state.person=person;document.querySelectorAll('.person-tab').forEach(b=>b.classList.toggle('active',b.dataset.person===person));document.querySelectorAll('.person-screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+person));$('trackerTitle').textContent='Мой маршрут: '+plans[person].title;$('trackerIntro').textContent=plans[person].intro;$('conditionalReminder').hidden=!plans[person].conditional;renderTracker();save()}
-function renderTracker(){const person=state.person,p=plans[person],selected=Math.min(state.selected[person]||0,p.days.length-1),cal=$('trackerCalendar');cal.innerHTML='';for(let i=0;i<p.days.length;i++){const e=entry(person,i),b=document.createElement('button');b.type='button';b.className='tracker-date'+(e.done?' done':'')+(i===selected?' selected':'');b.textContent=String(i+1).padStart(2,'0');b.title=p.days[i][0];b.setAttribute('aria-pressed',String(i===selected));b.addEventListener('click',()=>{state.selected[person]=i;renderTracker()});cal.append(b)}const e=entry(person,selected),day=p.days[selected];$('selectedDayLabel').textContent='ДЕКАБРЬ '+String(selected+1).padStart(2,'0')+' · 2026';$('selectedDayIndex').textContent='ШАГ '+(selected+1)+' ИЗ '+p.days.length;$('selectedDayTitle').textContent=day[0];$('selectedDayAction').textContent=day[1];$('selectedDayDone').checked=!!e.done;$('selectedDayNote').value=e.note||'';$('prevTrackerDay').disabled=selected===0;$('nextTrackerDay').disabled=selected===p.days.length-1;renderProgress()}
-$('selectedDayDone').addEventListener('change',e=>{entry(state.person,state.selected[state.person]).done=e.target.checked;save();renderTracker()});
-$('selectedDayNote').addEventListener('input',e=>{entry(state.person,state.selected[state.person]).note=e.target.value;save()});
-$('prevTrackerDay').addEventListener('click',()=>{state.selected[state.person]=Math.max(0,state.selected[state.person]-1);renderTracker()});
-$('nextTrackerDay').addEventListener('click',()=>{state.selected[state.person]=Math.min(plans[state.person].days.length-1,state.selected[state.person]+1);renderTracker()});
-document.querySelectorAll('.person-tab').forEach(b=>b.addEventListener('click',()=>choosePerson(b.dataset.person)));
-function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function exportWord(people){let rows='';people.forEach(person=>{const p=plans[person];p.days.forEach((d,i)=>{const e=entry(person,i);rows+='<tr><td>'+esc(p.title)+'</td><td>'+(i+1)+'</td><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td><td>'+(e.done?'Выполнено':'Не отмечено')+'</td><td>'+esc(e.note).replace(/\n/g,'<br>')+'</td></tr>'})});const doc='<html><head><meta charset="utf-8"><style>body{font-family:Arial}h1{color:#594234}table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9aa98;padding:7px;vertical-align:top;font-size:10pt}th{background:#eee5d9}</style></head><body><h1>Мои отношения — календарь действий</h1><p>Экспортировано: '+new Date().toLocaleDateString('ru-RU')+'</p><table><tr><th>Маршрут</th><th>День</th><th>Действие</th><th>Предлагаемый шаг</th><th>Статус</th><th>Мои заметки</th></tr>'+rows+'</table></body></html>';const blob=new Blob(['\ufeff',doc],{type:'application/msword'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=people.length===1?'Маршрут_'+people[0]+'_отношения.doc':'Все_маршруты_отношений.doc';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('exportPersonWord').addEventListener('click',()=>exportWord([state.person]));$('exportAllWord').addEventListener('click',()=>exportWord(['nikolay','vova','slava']));
-$('exportJson').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='relationship-calendar-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-renderTracker();})();
+function personState(person){if(!state.people[person])state.people[person]={done:{},notes:{}};return state.people[person]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Не удалось сохранить. Скачай резервную копию маршрутов.')}renderProgress()}
+function renderProgress(){let total=0,done=0;Object.keys(plans).forEach(person=>{const p=personState(person);const n=plans[person].steps.length;const d=Object.values(p.done).filter(Boolean).length;total+=n;done+=d;const count=$('count-'+person),bar=$('bar-'+person);if(count)count.textContent=d+' / '+n;if(bar)bar.style.width=(d/n*100)+'%'});$('planDone').textContent=done;$('planTotal').textContent=total;$('planBar').style.width=(done/total*100)+'%'}
+function build(person,containerId){const root=$(containerId);root.innerHTML='';const p=personState(person);plans[person].steps.forEach((item,i)=>{const key=String(i);const card=document.createElement('article');card.className='plan-day';const no=document.createElement('span');no.className='day-no';no.textContent=String(i+1).padStart(2,'0');const date=document.createElement('small');date.className='plan-date';date.textContent=new Date(2026,11,i+1).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});const body=document.createElement('div');body.className='plan-day-content';const h=document.createElement('h3');h.textContent=item[0];const desc=document.createElement('p');desc.textContent=item[1];const noteLabel=document.createElement('label');noteLabel.className='plan-note-label';noteLabel.textContent='Моя заметка';const note=document.createElement('textarea');note.rows=2;note.placeholder='Наблюдения, чувства, что произошло…';note.value=p.notes[key]||'';note.addEventListener('input',()=>{p.notes[key]=note.value;save()});noteLabel.append(note);body.append(h,desc,noteLabel);const label=document.createElement('label');label.className='plan-done-label';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!p.done[key];cb.addEventListener('change',()=>{p.done[key]=cb.checked;save()});label.append(cb,document.createTextNode(' Отметить шаг'));card.append(no,body,label);no.append(date);root.append(card)})}
+build('nikolay','nikolayDays');build('slava','slavaSteps');build('vova','vovaSteps');
+$('myOutcome').value=state.outcome||'';$('myOutcome').addEventListener('input',e=>{state.outcome=e.target.value;save()});
+$('exportPlan').addEventListener('click',()=>{const rows=[['Маршрут','Шаг','Действие','Отметка','Заметка']];Object.entries(plans).forEach(([person,plan])=>{const p=personState(person);plan.steps.forEach((s,i)=>rows.push([plan.title,String(i+1),s[0],p.done[i]?'Выполнено':'',p.notes[i]||'']))});const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const table='<html><head><meta charset="utf-8"><style>body{font-family:Arial}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:7px;vertical-align:top}th{background:#eee}</style></head><body><h1>Мои маршруты отношений — 14 дней</h1><table><tr>'+rows[0].map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+rows.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></body></html>';const blob=new Blob(['\\ufeff',table],{type:'application/msword'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Маршруты-отношений-14-дней.doc';a.click();URL.revokeObjectURL(url)});
+$('resetPlan').addEventListener('click',()=>{if(confirm('Сбросить отметки и заметки всех трёх маршрутов?')){state={people:{},outcome:''};save();$('myOutcome').value='';build('nikolay','nikolayDays');build('slava','slavaSteps');build('vova','vovaSteps')}});
+try{const savedFamily=JSON.parse(localStorage.getItem(FAMILY_KEY)||'{}');document.querySelectorAll('[data-family-question]').forEach(el=>{el.value=savedFamily[el.dataset.familyQuestion]||'';el.addEventListener('input',()=>{const all={};document.querySelectorAll('[data-family-question]').forEach(x=>all[x.dataset.familyQuestion]=x.value);localStorage.setItem(FAMILY_KEY,JSON.stringify(all))})})}catch(e){console.warn('Не удалось загрузить записи семейной модели',e)}
+renderProgress();
+})();
