@@ -49,11 +49,11 @@
 /* Relationship route — editorial gallery with warm paper workbench */
 body:has(.relationship-shell){background:radial-gradient(ellipse at 50% 0%,#795533 0,transparent 40%),linear-gradient(135deg,#1d140f,#38251a 58%,#1d1510);color:#f6ead7}
 .relationship-shell{max-width:1500px;padding:20px 24px 48px}
-.relationship-hero{min-height:210px;border:1px solid #b78a51;background:linear-gradient(90deg,rgba(30,20,14,.91),rgba(30,20,14,.48)),url('../assets/slava.webp') center 34%/cover}
+.relationship-hero{min-height:210px;border:1px solid #b78a51;background:linear-gradient(90deg,rgba(30,20,14,.91),rgba(30,20,14,.48)),url('../assets/slava.jpg') center 34%/cover}
 .relationship-choice{min-height:280px;border:1px solid #b98e58;box-shadow:0 14px 28px #130d0988}
-.slava-choice{background-image:linear-gradient(0deg,rgba(25,16,12,.85),rgba(25,16,12,.12)),url('../assets/slava.webp');background-size:cover;background-position:center 36%}
+.slava-choice{background-image:linear-gradient(0deg,rgba(25,16,12,.85),rgba(25,16,12,.12)),url('../assets/slava.jpg');background-size:cover;background-position:center 36%}
 .person-section{border:1px solid #b58b58;background:linear-gradient(135deg,#fff8eb,#ead8bb);box-shadow:0 18px 40px #100a0766}
-.slava-photo{background-image:linear-gradient(0deg,rgba(32,22,17,.22),rgba(32,22,17,.05)),url('../assets/slava.webp')}
+.slava-photo{background-image:linear-gradient(0deg,rgba(32,22,17,.22),rgba(32,22,17,.05)),url('../assets/slava.jpg')}
 @media(max-width:720px){.relationship-shell{padding:12px}}
 
 /* Screen-based navigation: only one relationship chapter is visible at a time */
@@ -66,7 +66,7 @@ body:has(.relationship-shell){background:radial-gradient(ellipse at 50% 0%,#7955
 .relationship-choice-grid{scroll-margin-top:90px}
 .person-photo{height:clamp(230px,32vw,420px);background-size:cover;background-position:center 35%;border:1px solid #d6bd98}
 .kolya-photo{background-image:linear-gradient(0deg,rgba(30,20,15,.16),transparent 55%),url('../assets/kolya-card.webp')}
-.slava-photo{background-image:linear-gradient(0deg,rgba(30,20,15,.12),transparent 55%),url('../assets/slava.webp'),url('../assets/relationship-goals.webp')}
+.slava-photo{background-image:linear-gradient(0deg,rgba(30,20,15,.12),transparent 55%),url('../assets/slava.jpg'),url('../assets/relationship-goals.webp')}
 .vova-dream{min-height:360px}
 @media(max-width:680px){.relationship-screen-nav{position:relative;top:auto}.relationship-screen-nav button{flex:1 1 30%;padding:10px 8px}.person-photo{height:240px}}
 
