@@ -103,5 +103,17 @@ routineDateInput.value='2026-12-01';routineDateInput.addEventListener('change',r
 $('tarotSelfSlots').value=state.routine.tarotSelfSlots;$('tarotClientSlots').value=state.routine.tarotClientSlots;
 $('tarotSelfSlots').addEventListener('change',e=>{state.routine.tarotSelfSlots=e.target.value;save()});$('tarotClientSlots').addEventListener('change',e=>{state.routine.tarotClientSlots=e.target.value;save()});$('tarotNotes').addEventListener('input',e=>{dayRoutine().tarotNotes=e.target.value;save()});
 renderRoutine();
+
+// Word-compatible tabular export of the complete diary
+function exportDiaryWord(){const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let rows='';
+window.DIARY_DAYS.forEach((d,i)=>{rows+='<tr><td>41-дневная программа</td><td>'+(i+1)+'</td><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td><td>'+(state.day.done[i]?'Выполнено':'Не отмечено')+'</td><td>'+esc(state.day.notes[i]||'')+'</td></tr>'});
+Object.keys(state.chapterTrackers||{}).forEach(key=>{const t=state.chapterTrackers[key];for(let i=0;i<41;i++){if(t.done?.[i]||t.notes?.[i])rows+='<tr><td>'+esc(key)+'</td><td>'+(i+1)+'</td><td>Ежедневный шаг по главе</td><td></td><td>'+(t.done?.[i]?'Выполнено':'Не отмечено')+'</td><td>'+esc(t.notes?.[i]||'')+'</td></tr>'}});
+Object.keys(state.dailyActions||{}).forEach(key=>{const x=state.dailyActions[key],parts=key.split(':');rows+='<tr><td>'+esc(dailyDirectionNames[Number(parts[1])]||'Направление')+'</td><td>'+(Number(parts[0])+1)+'</td><td>'+esc(actionFor(Number(parts[1]),Number(parts[0])))+'</td><td></td><td>'+(x.done?'Выполнено':'Не отмечено')+'</td><td>'+esc(x.note||'')+'</td></tr>'});
+(state.culture.events||[]).forEach(e=>rows+='<tr><td>Культурная программа</td><td>'+esc(e.date)+'</td><td>'+esc(e.title)+'</td><td>'+esc(e.place||'')+'</td><td>'+(e.done?'Состоялось':'Запланировано')+'</td><td>'+esc(e.type||'')+'</td></tr>');
+(state.walks||[]).forEach(e=>rows+='<tr><td>Прогулки</td><td>'+esc(e.date)+'</td><td>Прогулка · '+esc(e.minutes||'')+' мин.</td><td></td><td>'+(e.done?'Выполнено':'')+'</td><td>'+esc(e.note||'')+'</td></tr>');
+(state.health||[]).forEach(e=>rows+='<tr><td>Дневник здоровья</td><td>'+esc(e.date)+'</td><td>Вес: '+esc(e.weight||'—')+'</td><td>Давление: '+esc((e.systolic||'—')+'/'+(e.diastolic||'—'))+' · Пульс: '+esc(e.pulse||'—')+'</td><td>Запись</td><td>'+esc(e.note||'')+'</td></tr>');
+(state.culture.events||[]).filter(e=>e.type==='tarotSelf'||e.type==='tarotClient').forEach(e=>{});
+const doc='<html><head><meta charset="utf-8"><style>body{font-family:Arial}h1{color:#594234}table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9aa98;padding:6px;vertical-align:top;font-size:9pt}th{background:#eee5d9}</style></head><body><h1>Освободить место для нового — результаты дневника</h1><p>Экспортировано: '+new Date().toLocaleDateString('ru-RU')+'</p><table><tr><th>Раздел</th><th>День / дата</th><th>Действие / событие</th><th>Подробности</th><th>Статус</th><th>Заметки</th></tr>'+rows+'</table></body></html>';const blob=new Blob(['\\ufeff',doc],{type:'application/msword'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Dnevnik_41_den_rezultaty.doc';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportWord').addEventListener('click',exportDiaryWord);
 renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();updateProgress();
 })();
