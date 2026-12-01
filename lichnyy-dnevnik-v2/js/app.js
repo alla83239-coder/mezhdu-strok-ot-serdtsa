@@ -164,9 +164,9 @@ const dailyProcedureBanks=[
 ];
 function renderLifeChallenges(){
  const grid=$('lifeChallengeGrid');grid.innerHTML='';
- const dayIndex=state.day.index,dayKey='day:'+dayIndex,weekKey='week:'+Math.floor(dayIndex/7),monthKey='month:'+Math.floor(dayIndex/30);
+ const dayIndex=state.day.index,selectedDate=new Date(2026,11,1+dayIndex),dayStamp=isoFor(selectedDate),weekStart=new Date(selectedDate);weekStart.setDate(weekStart.getDate()-(weekStart.getDay()+6)%7);const dayKey='day:'+dayStamp,weekKey='week:'+isoFor(weekStart),monthKey='month:'+selectedDate.getFullYear()+'-'+String(selectedDate.getMonth()+1).padStart(2,'0');
  const key=lifeChallengePeriod==='day'?dayKey:lifeChallengePeriod==='week'?weekKey:monthKey;
- const saved=state.lifeChallenges?.[key]||{};
+ const rawSaved=state.lifeChallenges?.[key]||{};const saved={};Object.entries(rawSaved).forEach(([idx,value])=>{saved[idx]=typeof value==='boolean'?{done:value,steps:value?{0:true,1:true,2:true}:{} }:value||{}});
  const items=lifeChallengePeriod==='day'?dailyDirectionNames.map((name,n)=>[name,actionFor(n,dayIndex),'Пошаговый чек-лист на этот день']):lifeChallengeBank[lifeChallengePeriod];
  $('lifeChallengeKicker').textContent=lifeChallengePeriod==='day'?'ДЕНЬ '+String(dayIndex+1).padStart(2,'0')+' · '+new Date(2026,11,1+dayIndex).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):lifeChallengePeriod==='week'?'ФОКУС НЕДЕЛИ '+(Math.floor(dayIndex/7)+1):'ЦЕЛЬ МЕСЯЦА';
  $('lifeChallengeTitle').textContent=lifeChallengePeriod==='day'?'Восемь направлений — подробные шаги на сегодня':lifeChallengePeriod==='week'?'Практический фокус и проверяемый результат недели':'Большая цель и критерий результата месяца';
