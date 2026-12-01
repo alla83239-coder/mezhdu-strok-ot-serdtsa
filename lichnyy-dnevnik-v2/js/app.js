@@ -292,10 +292,18 @@ renderStages();renderDirections('homeDirections');renderDirections('directionGri
 // Внутренняя поэкранная навигация: один блок задания за раз
 (function(){
  const configs=[
-  ['#lifeChallengeGrid','Челленджи'],
-  ['#dailyActionsGrid','План на день'],
+  ['#lifeChallengeGrid','Челленджи · направление'],
+  ['#dailyActionsGrid','План на день · направление'],
   ['.routine-columns','Режим дня'],
-  ['.goals-grid','Мои цели']
+  ['.goals-grid','Мои цели'],
+  ['.culture-layout','Культурная программа'],
+  ['.culture-rhythm-grid','Ритм месяца'],
+  ['.dashboard-kpis','Показатели здоровья'],
+  ['.dashboard-grid','Обзор здоровья'],
+  ['.daughter-layout','Время с дочерью'],
+  ['.daughter-week-grid','Идеи на неделю'],
+  ['.daughter-prompts','Вопросы для разговора'],
+  ['.daughter-challenges','Совместные челленджи']
  ];
  function mount(selector,label){
   const host=document.querySelector(selector);if(!host)return;
