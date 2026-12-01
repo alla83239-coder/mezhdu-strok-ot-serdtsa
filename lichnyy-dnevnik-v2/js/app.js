@@ -246,6 +246,7 @@ $('addCultureEvent').addEventListener('click',()=>{const title=$('cultureTitle')
 monthInput.addEventListener('change',renderCulture);renderCulture();
 
 renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();renderRoutine();updateProgress();
+window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShowView=showView;
 })();
 ;
 
@@ -336,12 +337,11 @@ renderStages();renderDirections('homeDirections');renderDirections('directionGri
  const prev=bar.querySelector('[data-screen-prev]'),next=bar.querySelector('[data-screen-next]'),label=bar.querySelector('[data-screen-label]');
  function currentIndex(){const id=document.querySelector('.view.active')?.id||'view-home';return Math.max(0,order.indexOf(id.replace('view-','')))}
  function sync(){const i=currentIndex();label.textContent=(i+1)+' / '+order.length+' · '+(document.querySelector('.nav-btn.active')?.textContent||'Раздел');prev.disabled=i<=0;next.disabled=i>=order.length-1}
- prev.addEventListener('click',()=>{const i=currentIndex();if(i>0){showView(order[i-1]);sync()}});
- next.addEventListener('click',()=>{const i=currentIndex();if(i<order.length-1){showView(order[i+1]);sync()}});
+ prev.addEventListener('click',()=>{const i=currentIndex();if(i>0){window.diaryShowView(order[i-1]);sync()}});
+ next.addEventListener('click',()=>{const i=currentIndex();if(i<order.length-1){window.diaryShowView(order[i+1]);sync()}});
  document.querySelectorAll('.main-nav [data-view]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
  document.querySelectorAll('[data-action="continue"]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
- const original=showView;
- window.showDiaryView=(name)=>{original(name);sync()};
+ window.showDiaryView=(name)=>{window.diaryShowView(name);sync()};
  const observer=new MutationObserver(sync);document.querySelectorAll('.view').forEach(v=>observer.observe(v,{attributes:true,attributeFilter:['class']}));
  sync();
 })();
@@ -352,8 +352,8 @@ renderStages();renderDirections('homeDirections');renderDirections('directionGri
   const tools=document.createElement('div');tools.className='screen-tools';tools.setAttribute('aria-label','Действия с дневником');
   tools.innerHTML='<button type="button" data-screen-save>Сохранить</button><button type="button" data-screen-word>Скачать Word</button><button type="button" data-screen-print>Распечатать</button>';
   view.insertBefore(tools,view.firstChild);
-  tools.querySelector('[data-screen-save]').addEventListener('click',()=>{save();const b=tools.querySelector('[data-screen-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
-  tools.querySelector('[data-screen-word]').addEventListener('click',()=>exportDiaryWord());
+  tools.querySelector('[data-screen-save]').addEventListener('click',()=>{window.diarySaveNow();const b=tools.querySelector('[data-screen-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
+  tools.querySelector('[data-screen-word]').addEventListener('click',()=>window.diaryExportWord());
   tools.querySelector('[data-screen-print]').addEventListener('click',()=>window.print());
  });
 })();
