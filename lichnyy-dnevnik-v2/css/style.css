@@ -327,3 +327,12 @@ main{grid-column:2;grid-row:2;min-width:0}
 /* Correct distinct portraits and face-safe crops for the relationship cards */
 .home-person-card.person-kolya{background-image:linear-gradient(0deg,rgba(25,16,12,.78),rgba(25,16,12,.02)),url('../assets/kolya-card.jpg')!important;background-position:center 20%!important;background-size:cover!important}
 .home-person-card.person-vova{background-image:linear-gradient(0deg,rgba(25,16,12,.78),rgba(25,16,12,.02)),url('../assets/vova-card-banner.webp')!important;background-position:center!important;background-size:cover!important}
+
+/* Always-visible screen controls and fixed, clickable section navigation */
+.screen-tools{position:sticky;top:8px;z-index:60;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:10px 12px;border:1px solid #d3bd9d;border-radius:14px;background:rgba(255,250,242,.97);box-shadow:0 8px 24px rgba(40,26,17,.12);backdrop-filter:blur(12px)}
+.screen-tools button,.route-tools button{min-height:38px;padding:9px 14px;border:1px solid #b99668;border-radius:999px;background:#4b3528;color:#fff7eb;font:600 10px Montserrat,Arial,sans-serif;cursor:pointer}
+.screen-tools button:hover,.route-tools button:hover{background:#9a7449}
+.global-screen-nav{position:fixed!important;left:50%!important;bottom:10px!important;transform:translateX(-50%);width:min(900px,calc(100vw - 24px));margin:0!important;z-index:1000!important;border:1px solid #b99869;border-radius:16px;box-shadow:0 12px 35px rgba(20,12,8,.35);padding:10px 14px!important}
+body{padding-bottom:82px}
+@media(max-width:620px){.screen-tools{justify-content:center}.screen-tools button{flex:1 1 28%;padding:8px 6px;font-size:9px}.global-screen-nav{gap:6px;padding:8px!important}.global-screen-nav button{flex:1 1 36%;padding:9px 6px!important;font-size:9px!important}.global-screen-nav span{flex:1 1 100%;order:-1}}
+@media print{.screen-tools,.global-screen-nav,.reward-dock,.main-nav,.hero-bottom button{display:none!important}.view{display:block!important}.view:not(.active){display:none!important}body{padding:0!important;background:#fff!important;color:#222!important}}
