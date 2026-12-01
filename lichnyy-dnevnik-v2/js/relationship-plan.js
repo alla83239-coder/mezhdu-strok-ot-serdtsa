@@ -97,3 +97,6 @@ function routeFromHash(){const name=location.hash.slice(1);showRouteScreen(['nik
 window.addEventListener('hashchange',routeFromHash);
 routeFromHash();
 })();
+document.querySelector('[data-route-save]')?.addEventListener('click',()=>{save();const b=document.querySelector('[data-route-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
+document.querySelector('[data-route-word]')?.addEventListener('click',()=>$('exportPlan').click());
+document.querySelector('[data-route-print]')?.addEventListener('click',()=>window.print());
