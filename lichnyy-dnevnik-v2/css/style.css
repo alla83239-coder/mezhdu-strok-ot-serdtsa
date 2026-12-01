@@ -62,3 +62,7 @@
 .routine-habit{display:flex;align-items:center;gap:8px;padding:10px;background:#f6f0e8;border-radius:9px;font-size:10px;color:var(--coffee)}
 .routine-habit input{accent-color:var(--sage)}
 @media(max-width:760px){.daily-actions-grid,.routine-columns{grid-template-columns:1fr}.routine-top{align-items:flex-start;flex-direction:column}.tarot-slots,.meal-grid{grid-template-columns:1fr}}
+
+/* Background photography */
+.hero{background-image:linear-gradient(100deg,rgba(43,31,24,.9),rgba(43,31,24,.55)),url('assets/hero-home.webp');background-size:cover;background-position:center}
+#view-daughter-time{background-image:linear-gradient(rgba(249,245,239,.91),rgba(249,245,239,.96)),url('assets/daughter.webp');background-size:cover;background-position:center;background-attachment:local}
