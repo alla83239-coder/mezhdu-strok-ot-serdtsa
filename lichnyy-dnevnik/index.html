@@ -109,6 +109,43 @@ input[type=checkbox]{accent-color:#92704e;width:13px;height:13px;margin:0;flex:n
 .wizard-head{margin:20px 0 12px}.wizard-kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}.wizard-question-count{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;margin:12px 0 7px}.wizard-track{height:7px;background:#e9dfd3;border-radius:20px;overflow:hidden}.wizard-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a4e,#c2a16d);transition:width .2s}.wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.wizard-nav .right{display:flex;gap:8px}.wizard-nav button{font-size:11px;padding:12px 18px}.wizard-nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}.wizard-tip{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
 @media(max-width:600px){.reflection-journal.wizard-mode .question-item{padding:18px;min-height:300px}.reflection-journal.wizard-mode .question-item textarea{min-height:170px}.wizard-nav button{padding:11px 13px}}
 
+
+/* Goal tracker */
+.goal-tracker{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.goal-tracker h2{font-size:23px;color:var(--coffee);margin:7px 0}
+.goal-intro,.goal-steps-head p,.hundred-head p{font-size:11px;line-height:1.7;color:var(--muted)}
+.goal-label{display:block;font-size:11px;font-weight:700;color:var(--coffee);margin:18px 0 7px}
+.goal-main-input{width:100%;min-height:78px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffefa;font:12px/1.6 'Montserrat',sans-serif;resize:vertical;outline-color:var(--gold)}
+.goal-steps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}
+.goal-steps-head h3,.hundred-head h3{margin:0;color:var(--coffee);font-size:15px}
+.goal-steps-head p{margin:5px 0 0}
+.goal-steps{display:grid;gap:9px}
+.goal-step{display:grid;grid-template-columns:34px minmax(0,1fr) 30px;align-items:start;gap:9px}
+.step-number{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#f4ecdf;color:var(--gold);font-size:10px;font-weight:800}
+.goal-step textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffefa;font:10px/1.6 'Montserrat',sans-serif;resize:vertical;outline-color:var(--gold)}
+.remove-step{border:0;background:transparent;color:#a87978;font-size:19px;padding:3px}
+.hundred-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:28px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+.hundred-head h3{margin:6px 0}
+.hundred-head p{max-width:680px;margin:0}
+.hundred-stat{flex:0 0 145px;background:#f7f1e8;border-radius:13px;padding:12px}
+.hundred-stat strong{font-size:25px;color:var(--coffee);display:block}
+.hundred-stat span{font-size:9px;color:var(--muted)}
+.hundred-progress{height:6px;background:#e4d8ca;border-radius:20px;overflow:hidden;margin-top:8px}
+.hundred-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a4e,#c2a16d);transition:width .2s}
+.hundred-calendar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.hundred-day{min-width:0;border:1px solid var(--line);border-radius:11px;background:#fffefa;padding:8px 7px;display:flex;flex-direction:column;gap:6px}
+.hundred-day.done{border-color:#b9a17c;background:#f8f2e9}
+.hundred-day-top{display:flex;justify-content:space-between;align-items:center;gap:3px}
+.hundred-day-top strong{font-size:10px;color:var(--coffee)}
+.hundred-day-top input{accent-color:#92704e}
+.hundred-day small{font-size:8px;color:var(--muted)}
+.hundred-day textarea{width:100%;min-height:48px;border:0;border-top:1px dashed #ded2c4;background:transparent;padding:5px 0 0;font:8px/1.45 'Montserrat',sans-serif;resize:vertical;outline-color:var(--gold);color:var(--ink)}
+.hundred-day textarea::placeholder{color:#b0a397}
+.goal-privacy{font-size:9px;color:var(--muted);line-height:1.6;margin:14px 0 0}
+@media(max-width:850px){.hundred-calendar{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.goal-tracker{padding:16px}.hundred-head{align-items:stretch;flex-direction:column}.hundred-stat{flex-basis:auto}.hundred-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.goal-steps-head{align-items:flex-start;flex-direction:column}}
+@media print{.goal-tracker{box-shadow:none;break-before:page}.hundred-calendar{grid-template-columns:repeat(5,1fr)}.hundred-day{break-inside:avoid}.goal-steps-head button,.remove-step{display:none}}
+
 </style>
 </head>
 <body>
@@ -335,6 +372,32 @@ input[type=checkbox]{accent-color:#92704e;width:13px;height:13px;margin:0;flex:n
     <div class="privacy-note">Не нужно принимать окончательное решение после одного ответа. Возвращайся к записям, отмечай, что изменилось, и отделяй свои желания от ожиданий и предположений о других людях.</div>
   </section>
 
+
+  <section class="goal-tracker" id="goalTracker">
+    <div class="section-kicker">Новая глава · последовательные действия</div>
+    <h2>Моя цель</h2>
+    <p class="goal-intro">Сформулируй то, к чему хочешь прийти. Большая цель становится ближе, когда у неё появляются понятные шаги и ежедневные действия.</p>
+    <label class="goal-label" for="mainGoal">Моя цель</label>
+    <textarea id="mainGoal" class="goal-main-input" placeholder="Я хочу… Какой результат будет для меня значимым?"></textarea>
+    <div class="goal-steps-head">
+      <div><h3>Шаги к моей цели</h3><p>Начни с трёх шагов. При необходимости добавляй новые.</p></div>
+      <button type="button" class="primary" id="addGoalStep">＋ Добавить шаг</button>
+    </div>
+    <div id="goalSteps" class="goal-steps">
+      <div class="goal-step"><span class="step-number">01</span><textarea placeholder="Шаг 1 — что я сделаю?"></textarea><button type="button" class="remove-step" aria-label="Удалить шаг" title="Удалить шаг">×</button></div>
+      <div class="goal-step"><span class="step-number">02</span><textarea placeholder="Шаг 2 — что мне понадобится?"></textarea><button type="button" class="remove-step" aria-label="Удалить шаг" title="Удалить шаг">×</button></div>
+      <div class="goal-step"><span class="step-number">03</span><textarea placeholder="Шаг 3 — с чего начну?"></textarea><button type="button" class="remove-step" aria-label="Удалить шаг" title="Удалить шаг">×</button></div>
+    </div>
+    <div class="hundred-head">
+      <div><div class="section-kicker">100 дней последовательности</div><h3>100 дней до появления новой цели</h3>
+        <p>Отмечай каждый день, когда ты сделала что-то для своей цели. Записывай действие — даже небольшое. Пропущенный день не обнуляет путь: просто продолжай.</p>
+      </div>
+      <div class="hundred-stat"><strong id="hundredDone">0</strong><span>из 100 дней</span><div class="hundred-progress"><span id="hundredBar"></span></div></div>
+    </div>
+    <div class="hundred-calendar" id="hundredCalendar" aria-label="Календарь 100 дней"></div>
+    <p class="goal-privacy">Данные сохраняются автоматически в локальном хранилище этого браузера на этом устройстве. Для резервной копии используй экспорт ответов в дневнике.</p>
+  </section>
+
   <div class="footer">Личный план на 14 дней · бережно к себе, честно с собой, с вниманием к своим целям</div>
 </div>
 <script>
@@ -353,7 +416,7 @@ function resetChecks(){
   checks.forEach(c=>c.checked=false);updateProgress();saveLocal();
 }
 function collectJournal(){
-  const data={calendar:[],ritual:[],answers:{},action:document.getElementById('actionNote')?.value||'',gratitude:document.getElementById('gratitudeNote')?.value||''};
+  const data={calendar:[],ritual:[],answers:{},goalTracker:{goal:document.getElementById('mainGoal')?.value||'',steps:[...document.querySelectorAll('#goalSteps .goal-step textarea')].map(t=>t.value),days:[...document.querySelectorAll('.hundred-day')].map(d=>({done:d.querySelector('input').checked,action:d.querySelector('textarea').value}))},action:document.getElementById('actionNote')?.value||'',gratitude:document.getElementById('gratitudeNote')?.value||''};
   document.querySelectorAll('.day').forEach(day=>data.calendar.push({date:day.querySelector('.date')?.textContent||'',title:day.querySelector('h3')?.textContent||'',checks:[...day.querySelectorAll('input[type=checkbox]')].map(c=>c.checked),note:day.querySelector('textarea')?.value||''}));
   document.querySelectorAll('.reflection-journal textarea[data-journal]').forEach(t=>data.answers[t.dataset.journal]=t.value);
   document.querySelectorAll('.ritual-list input[type=checkbox]').forEach((c,i)=>data.ritual[i]=c.checked);
@@ -366,6 +429,7 @@ function restoreLocal(){try{const d=JSON.parse(localStorage.getItem('alla_person
   (d.ritual||[]).forEach((v,i)=>{const c=document.querySelectorAll('.ritual-list input[type=checkbox]')[i];if(c)c.checked=v;});
   if(document.getElementById('actionNote'))document.getElementById('actionNote').value=d.action||'';
   if(document.getElementById('gratitudeNote'))document.getElementById('gratitudeNote').value=d.gratitude||'';
+  if(d.goalTracker){const goal=document.getElementById('mainGoal');if(goal)goal.value=d.goalTracker.goal||'';if(Array.isArray(d.goalTracker.steps))setGoalSteps(d.goalTracker.steps);if(Array.isArray(d.goalTracker.days))d.goalTracker.days.forEach((v,i)=>{const day=document.querySelectorAll('.hundred-day')[i];if(day){day.querySelector('input').checked=!!v.done;day.querySelector('textarea').value=v.action||'';day.classList.toggle('done',!!v.done);}});updateHundredProgress();}
 }catch(e){}}
 function exportJournal(){
   const data=collectJournal();
@@ -373,9 +437,10 @@ function exportJournal(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lichnyy-dnevnik-otvety.json';a.click();URL.revokeObjectURL(a.href);
 }
 function exportNotes(){exportJournal();}
-function clearJournal(){if(!confirm('Удалить все сохранённые ответы, заметки и отметки в этом браузере?'))return;localStorage.removeItem('alla_personal_14day_journal_v1');document.querySelectorAll('.day input[type=checkbox],.ritual-list input[type=checkbox]').forEach(c=>c.checked=false);document.querySelectorAll('textarea').forEach(t=>t.value='');updateProgress();}
+function clearJournal(){if(!confirm('Удалить все сохранённые ответы, заметки и отметки в этом браузере?'))return;localStorage.removeItem('alla_personal_14day_journal_v1');document.querySelectorAll('.day input[type=checkbox],.ritual-list input[type=checkbox]').forEach(c=>c.checked=false);document.querySelectorAll('textarea').forEach(t=>t.value='');setGoalSteps(['','','']);document.querySelectorAll('.hundred-day input').forEach(c=>c.checked=false);document.querySelectorAll('.hundred-day textarea').forEach(t=>t.value='');document.querySelectorAll('.hundred-day').forEach(d=>d.classList.remove('done'));updateHundredProgress();updateProgress();}
 document.addEventListener('input',e=>{if(e.target.matches('textarea'))saveLocal();});
 document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]'))saveLocal();});
+buildHundredCalendar();
 restoreLocal();
 updateProgress();
 
@@ -408,6 +473,18 @@ updateProgress();
  document.getElementById('wizardNext').addEventListener('click',()=>{if(current<questions.length-1)show(current+1);else{journal.classList.remove('wizard-mode');journal.querySelectorAll('.question-group').forEach(g=>{g.style.display='block';g.open=true;});head.style.display='none';nav.style.display='none';tip.style.display='none';journal.scrollIntoView({behavior:'smooth'});}});
  show(0);
 })();
+
+
+// 100-day goal tracker
+function renumberGoalSteps(){document.querySelectorAll('#goalSteps .goal-step').forEach((row,i)=>{row.querySelector('.step-number').textContent=String(i+1).padStart(2,'0');row.querySelector('textarea').placeholder=`Шаг ${i+1} — мой следующий конкретный шаг`;});}
+function addGoalStep(value=''){const row=document.createElement('div');row.className='goal-step';row.innerHTML='<span class="step-number"></span><textarea></textarea><button type="button" class="remove-step" aria-label="Удалить шаг" title="Удалить шаг">×</button>';row.querySelector('textarea').value=value;document.getElementById('goalSteps').appendChild(row);renumberGoalSteps();}
+function setGoalSteps(values){const wrap=document.getElementById('goalSteps');if(!wrap)return;wrap.innerHTML='';(values.length?values:['','','']).forEach(v=>addGoalStep(v));renumberGoalSteps();}
+function updateHundredProgress(){const days=[...document.querySelectorAll('.hundred-day input')];const done=days.filter(c=>c.checked).length;document.getElementById('hundredDone').textContent=done;document.getElementById('hundredBar').style.width=(done/100*100)+'%';}
+function buildHundredCalendar(){const wrap=document.getElementById('hundredCalendar');if(!wrap||wrap.children.length)return;const start=new Date();start.setHours(0,0,0,0);for(let i=0;i<100;i++){const date=new Date(start);date.setDate(start.getDate()+i);const day=document.createElement('div');day.className='hundred-day';day.innerHTML=`<div class="hundred-day-top"><strong>День ${i+1}</strong><input type="checkbox" aria-label="Отметить день ${i+1}"></div><small>${date.toLocaleDateString('ru-RU',{day:'2-digit',month:'short'})}</small><textarea placeholder="Моё действие…"></textarea>`;wrap.appendChild(day);}}
+document.getElementById('addGoalStep')?.addEventListener('click',()=>addGoalStep());
+document.getElementById('goalSteps')?.addEventListener('click',e=>{const btn=e.target.closest('.remove-step');if(!btn)return;const rows=document.querySelectorAll('#goalSteps .goal-step');if(rows.length<=1)return;btn.closest('.goal-step').remove();renumberGoalSteps();saveLocal();});
+document.getElementById('goalTracker')?.addEventListener('input',e=>{if(e.target.matches('textarea'))saveLocal();});
+document.getElementById('goalTracker')?.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){e.target.closest('.hundred-day')?.classList.toggle('done',e.target.checked);updateHundredProgress();saveLocal();}});
 
 </script>
 </body>
