@@ -14,16 +14,16 @@ function resetChecks(){
   checks.forEach(c=>c.checked=false);updateProgress();saveLocal();
 }
 function collectJournal(){
-  const data={calendar:[],ritual:[],answers:{},goalTracker:{goal:document.getElementById('mainGoal')?.value||'',steps:[...document.querySelectorAll('#goalSteps .goal-step textarea')].map(t=>t.value),days:[...document.querySelectorAll('.hundred-day')].map(d=>({done:d.querySelector('input').checked,action:d.querySelector('textarea').value}))},action:document.getElementById('actionNote')?.value||'',gratitude:document.getElementById('gratitudeNote')?.value||''};
+  const data={calendar:[],ritual:[],answers:{},relationships:{fields:{},checks:{}},goalTracker:{goal:document.getElementById('mainGoal')?.value||'',steps:[...document.querySelectorAll('#goalSteps .goal-step textarea')].map(t=>t.value),days:[...document.querySelectorAll('.hundred-day')].map(d=>({done:d.querySelector('input').checked,action:d.querySelector('textarea').value}))},action:document.getElementById('actionNote')?.value||'',gratitude:document.getElementById('gratitudeNote')?.value||''};
   document.querySelectorAll('.day').forEach(day=>data.calendar.push({date:day.querySelector('.date')?.textContent||'',title:day.querySelector('h3')?.textContent||'',checks:[...day.querySelectorAll('input[type=checkbox]')].map(c=>c.checked),note:day.querySelector('textarea')?.value||''}));
-  document.querySelectorAll('.reflection-journal textarea[data-journal]').forEach(t=>data.answers[t.dataset.journal]=t.value);
+  document.querySelectorAll('.reflection-journal textarea[data-journal]').forEach(t=>data.answers[t.dataset.journal]=t.value);\n  document.querySelectorAll('[data-relationship]').forEach(t=>data.relationships.fields[t.dataset.relationship]=t.value);\n  document.querySelectorAll('[data-relationship-check]').forEach(t=>data.relationships.checks[t.dataset.relationshipCheck]=t.checked);
   document.querySelectorAll('.ritual-list input[type=checkbox]').forEach((c,i)=>data.ritual[i]=c.checked);
   return data;
 }
 function saveLocal(){try{localStorage.setItem('alla_personal_14day_journal_v1',JSON.stringify(collectJournal()));}catch(e){}}
 function restoreLocal(){try{const d=JSON.parse(localStorage.getItem('alla_personal_14day_journal_v1')||'null');if(!d)return;
   (d.calendar||[]).forEach((x,i)=>{const day=document.querySelectorAll('.day')[i];if(!day)return;(x.checks||[]).forEach((v,j)=>{const c=day.querySelectorAll('input[type=checkbox]')[j];if(c)c.checked=v;});const n=day.querySelector('textarea');if(n)n.value=x.note||'';});
-  Object.entries(d.answers||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});
+  Object.entries(d.answers||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});\n  Object.entries(d.relationships?.fields||{}).forEach(([key,v])=>{const el=document.querySelector('[data-relationship="'+key+'"]');if(el)el.value=v;});\n  Object.entries(d.relationships?.checks||{}).forEach(([key,v])=>{const el=document.querySelector('[data-relationship-check="'+key+'"]');if(el)el.checked=!!v;});
   (d.ritual||[]).forEach((v,i)=>{const c=document.querySelectorAll('.ritual-list input[type=checkbox]')[i];if(c)c.checked=v;});
   if(document.getElementById('actionNote'))document.getElementById('actionNote').value=d.action||'';
   if(document.getElementById('gratitudeNote'))document.getElementById('gratitudeNote').value=d.gratitude||'';
