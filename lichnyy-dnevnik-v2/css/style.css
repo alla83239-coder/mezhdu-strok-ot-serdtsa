@@ -160,3 +160,6 @@ https://cs2.livemaster.ru/storage/11/67/3546ad3b9fa28dd7c04e2bee34kz--kartiny-i-
 #view-challenges:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;background:url('https://data.sashe.sk/photos/2022/12/09/285598/c/c-R15193414_285598_20221209_41241.jpg') center/cover no-repeat;pointer-events:none}
 #view-goals{position:relative;isolation:isolate}
 #view-goals:before{content:"";position:absolute;right:4%;top:5%;width:min(28vw,250px);height:min(28vw,250px);z-index:-1;opacity:.12;background:url('https://www.arcanum.ru/upload/medialibrary/7db/4yrn8xf3ge7d2maoz7t77kih15m9l74z.webp') center/contain no-repeat;pointer-events:none}
+
+/* Safe fallback while the original private family photo assets are being transferred */
+#view-daughter-time{background-image:linear-gradient(145deg,rgba(248,242,234,.96),rgba(255,253,249,.97));background-attachment:local}
