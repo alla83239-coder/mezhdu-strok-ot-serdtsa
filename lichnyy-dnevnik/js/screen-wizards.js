@@ -35,7 +35,7 @@ if(goal){
  const grid=goal.querySelector('#hundredCalendar');grid.hidden=true;
  const dayPanel=document.createElement('div');dayPanel.className='legacy-day-panel';
  dayPanel.innerHTML='<div><strong data-day>День 1 из 100</strong><span data-date></span></div><label><input type="checkbox" data-done> Отметить действие</label><textarea data-action placeholder="Какое действие я сегодня сделала для своей цели?"></textarea><div><button type="button" data-back>← День назад</button><button type="button" data-forward class="primary">Следующий день →</button></div>';
- calendar.append(dayPanel);
+ calendar.append(dayPanel,goal.querySelector('.goal-privacy'));
  const oldDays=[...grid.querySelectorAll('.hundred-day')];let dayIndex=0;
  const loadDay=()=>{const d=oldDays[dayIndex];dayPanel.querySelector('[data-day]').textContent='День '+(dayIndex+1)+' из 100';dayPanel.querySelector('[data-date]').textContent=d?.querySelector('small')?.textContent||'';dayPanel.querySelector('[data-done]').checked=!!d?.querySelector('input').checked;dayPanel.querySelector('[data-action]').value=d?.querySelector('textarea').value||'';dayPanel.querySelector('[data-back]').disabled=dayIndex===0;dayPanel.querySelector('[data-forward]').disabled=dayIndex===99};
  const saveDay=()=>{const d=oldDays[dayIndex];if(!d)return;d.querySelector('input').checked=dayPanel.querySelector('[data-done]').checked;d.querySelector('textarea').value=dayPanel.querySelector('[data-action]').value;d.classList.toggle('done',d.querySelector('input').checked);d.querySelector('input').dispatchEvent(new Event('change',{bubbles:true}))};
