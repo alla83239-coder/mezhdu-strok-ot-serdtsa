@@ -80,7 +80,8 @@ $('resetPlan').addEventListener('click',()=>{if(confirm('Сбросить отм
 try{const savedFamily=JSON.parse(localStorage.getItem(FAMILY_KEY)||'{}');document.querySelectorAll('[data-family-question]').forEach(el=>{el.value=savedFamily[el.dataset.familyQuestion]||'';el.addEventListener('input',()=>{const all={};document.querySelectorAll('[data-family-question]').forEach(x=>all[x.dataset.familyQuestion]=x.value);localStorage.setItem(FAMILY_KEY,JSON.stringify(all))})})}catch(e){console.warn('Не удалось загрузить записи семейной модели',e)}
 renderProgress();
 
-function showRouteScreen(name,updateHash=false){\n if(['nikolay','slava','vova'].includes(name)){const target={nikolay:'nikolayDays',slava:'slavaSteps',vova:'vovaSteps'}[name];build(name,target);}
+function showRouteScreen(name,updateHash=false){
+ if(['nikolay','slava','vova'].includes(name)){const target={nikolay:'nikolayDays',slava:'slavaSteps',vova:'vovaSteps'}[name];build(name,target);}
  const overview=name==='overview';
  const overviewEl=$('relationshipOverview'),intro=document.querySelector('.plan-intro');
  if(overviewEl)overviewEl.hidden=!overview;
