@@ -236,3 +236,7 @@ main{grid-column:2;grid-row:2;min-width:0}
 .challenge-expanded textarea{width:100%;margin-top:10px;border:1px solid #dfc9a8;border-radius:10px;background:#fffdf9;padding:10px;font:10px Montserrat,Arial,sans-serif}
 .macro-estimate{margin-top:14px;padding:16px;border:1px solid #d5bd98;border-radius:12px;background:linear-gradient(135deg,#fff9ee,#efe0c8);font-size:11px;line-height:1.8}
 @media(max-width:720px){.life-challenge-grid{grid-template-columns:1fr}}
+
+.challenge-day-select{display:flex;align-items:center;gap:12px;margin:18px 0 12px;padding:12px 15px;border:1px solid #d5bd98;border-radius:12px;background:linear-gradient(120deg,#fff9ee,#eddfca)}
+.challenge-day-select label{font-size:10px;font-weight:700;color:#594234}
+.challenge-day-select select{max-width:210px;padding:9px 12px;border:1px solid #c9ad84;border-radius:8px;background:#fffdf9;color:#3c2a1e;font:600 11px Montserrat,Arial,sans-serif}
