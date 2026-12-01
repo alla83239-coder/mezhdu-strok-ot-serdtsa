@@ -285,7 +285,8 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  palette:'<svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 1 0 0 24h2a3 3 0 0 0 2-5c-1-2 0-4 3-4h1a4 4 0 0 0 4-4C28 9 23 4 16 4Z"/><circle cx="10" cy="13" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="22" cy="12" r="1"/></svg>',
  home:'<svg viewBox="0 0 32 32"><path d="m4 15 12-10 12 10M8 13v14h16V13M13 27v-8h6v8"/></svg>',
  compass:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="m20 12-3 7-5 2 3-7 5-2Z"/></svg>',
- sparkle:'<svg viewBox="0 0 32 32"><path d="m16 3 2.5 9.5L28 16l-9.5 2.5L16 28l-2.5-9.5L4 16l9.5-3L16 3Z"/></svg>'
+ sparkle:'<svg viewBox="0 0 32 32"><path d="m16 3 2.5 9.5L28 16l-9.5 2.5L16 28l-2.5-9.5L4 16l9.5-3L16 3Z"/></svg>',
+ sound:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>'
  };
  let audio=null;
  function tone(freq=660,duration=.11,volume=.035){if(!prefs.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
@@ -294,10 +295,10 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  document.querySelector('.app-shell')?.append(host);
  const toggle=host.querySelector('.reward-toggle'),panel=host.querySelector('.reward-panel'),sound=host.querySelector('.sound-toggle'),grid=host.querySelector('.reward-grid'),count=host.querySelector('.reward-count'),toast=host.querySelector('.reward-toast');
  toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));tone(587,.07,.02)});
- sound.addEventListener('click',()=>{prefs.sound=!prefs.sound;sound.textContent='♫ Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));localStorage.setItem(storeKey,JSON.stringify(prefs));if(prefs.sound)chime()});
+ sound.addEventListener('click',()=>{prefs.sound=!prefs.sound;sound.innerHTML=iconSvg.sound+' Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));localStorage.setItem(storeKey,JSON.stringify(prefs));if(prefs.sound)chime()});
  function render(){count.textContent=prefs.earned.length;grid.innerHTML='';awards.forEach(a=>{const on=prefs.earned.includes(a.id),el=document.createElement('article');el.className='reward-badge'+(on?' unlocked':' locked');el.innerHTML='<span class="reward-icon">'+(iconSvg[a.icon]||iconSvg.sparkle)+'</span><strong></strong><small></small>';el.querySelector('strong').textContent=a.name;el.querySelector('small').textContent=on?a.desc:'Ещё впереди';grid.append(el)})}
  function check(){if(!window.diaryState)return;let fresh=[];awards.forEach(a=>{if(!prefs.earned.includes(a.id)&&a.test(window.diaryState)){prefs.earned.push(a.id);fresh.push(a)}});if(fresh.length){localStorage.setItem(storeKey,JSON.stringify(prefs));render();chime();toast.textContent='Открыт значок: '+fresh[0].name;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3600)}}
- sound.textContent='♫ Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));render();
+ sound.innerHTML=iconSvg.sound+' Звук: '+(prefs.sound?'вкл.':'выкл.');sound.setAttribute('aria-pressed',String(prefs.sound));render();
  document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')&&e.target.checked)tone(740,.08,.025)});
  document.addEventListener('click',e=>{if(e.target.closest('button.primary-button'))tone(440,.07,.018)});
  window.addEventListener('diary:saved',check);
