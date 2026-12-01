@@ -143,7 +143,7 @@ input[type=checkbox]{accent-color:#92704e;width:13px;height:13px;margin:0;flex:n
 .screen-nav button.active{background:var(--coffee);color:#fff8ee;box-shadow:0 5px 16px rgba(58,42,31,.16)}
 .app-screen{display:none;animation:screenIn .35s ease both}.app-screen.active{display:block}
 @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.hero{background-image:linear-gradient(110deg,rgba(30,23,22,.88),rgba(57,42,35,.76)),url('../assets/images/starry-woman.webp');background-size:cover;background-position:center 42%}
+.hero{background-image:radial-gradient(circle at 22% 24%,rgba(255,255,255,.9) 0 1px,transparent 1.8px),radial-gradient(circle at 76% 32%,rgba(232,216,189,.8) 0 1px,transparent 2px),radial-gradient(circle at 58% 72%,rgba(255,255,255,.65) 0 1px,transparent 2px),linear-gradient(110deg,rgba(18,16,19,.96),rgba(42,32,34,.88));background-size:73px 69px,97px 83px,131px 117px,cover;background-position:center}
 #screen-reflection{background:radial-gradient(circle at 8% 12%,rgba(189,150,93,.13),transparent 25%),radial-gradient(circle at 92% 78%,rgba(120,136,117,.12),transparent 24%)}
 #screen-goal{background:radial-gradient(circle at 90% 5%,rgba(189,150,93,.13),transparent 26%)}
 @media(max-width:600px){.screen-nav{top:4px}.screen-nav button{min-width:0;padding:10px 8px;font-size:10px}}
