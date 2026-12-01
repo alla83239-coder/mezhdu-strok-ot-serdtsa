@@ -66,4 +66,20 @@ $('exportPlan').addEventListener('click',()=>{const rows=[['Маршрут','Ш�
 $('resetPlan').addEventListener('click',()=>{if(confirm('Сбросить отметки и заметки всех трёх маршрутов?')){state={people:{},outcome:''};save();$('myOutcome').value='';build('nikolay','nikolayDays');build('slava','slavaSteps');build('vova','vovaSteps');['nikolay','slava','vova'].forEach(person=>{const input=$('start-'+person);if(input)input.value=personState(person).startDate||''})}});
 try{const savedFamily=JSON.parse(localStorage.getItem(FAMILY_KEY)||'{}');document.querySelectorAll('[data-family-question]').forEach(el=>{el.value=savedFamily[el.dataset.familyQuestion]||'';el.addEventListener('input',()=>{const all={};document.querySelectorAll('[data-family-question]').forEach(x=>all[x.dataset.familyQuestion]=x.value);localStorage.setItem(FAMILY_KEY,JSON.stringify(all))})})}catch(e){console.warn('Не удалось загрузить записи семейной модели',e)}
 renderProgress();
+
+function showRouteScreen(name,updateHash=false){
+ const overview=name==='overview';
+ const overviewEl=$('relationshipOverview'),intro=document.querySelector('.plan-intro');
+ if(overviewEl)overviewEl.hidden=!overview;
+ if(intro)intro.hidden=!overview;
+ document.querySelectorAll('[data-route-page]').forEach(el=>{el.hidden=el.dataset.routePage!==name});
+ document.querySelectorAll('[data-route-screen]').forEach(el=>el.classList.toggle('active',el.dataset.routeScreen===name));
+ if(updateHash){const next=overview?'':('#'+name);if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-route-screen]').forEach(btn=>btn.addEventListener('click',()=>showRouteScreen(btn.dataset.routeScreen,true)));
+document.querySelectorAll('.relationship-choice').forEach(card=>card.addEventListener('click',()=>{const name=(card.getAttribute('href')||'').slice(1);showRouteScreen(name)}));
+function routeFromHash(){const name=location.hash.slice(1);showRouteScreen(['nikolay','slava','vova','family','outcome'].includes(name)?name:'overview')}
+window.addEventListener('hashchange',routeFromHash);
+routeFromHash();
 })();
