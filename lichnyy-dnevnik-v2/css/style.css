@@ -167,7 +167,7 @@ https://cs2.livemaster.ru/storage/11/67/3546ad3b9fa28dd7c04e2bee34kz--kartiny-i-
 /* Diary visual reference: dark chocolate, warm gold, parchment and real family photos */
 body{background:radial-gradient(ellipse at 12% 88%,rgba(154,118,85,.17),transparent 30%),linear-gradient(135deg,#e9dfd3,#faf6ef 52%,#e7d9c8)}
 .app-shell{max-width:1480px;padding:22px clamp(14px,2.4vw,34px) 42px}
-.hero{min-height:320px;background-image:linear-gradient(90deg,rgba(36,25,19,.90),rgba(67,45,31,.54)),url('assets/starry-woman.webp');background-position:center 38%;background-size:cover}
+.hero{min-height:320px;background-image:linear-gradient(90deg,rgba(36,25,19,.90),rgba(67,45,31,.54)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85');background-position:center 38%;background-size:cover}
 .main-nav{background:linear-gradient(90deg,#30221b,#493326);border-radius:16px;padding:9px;margin:14px 0 22px;box-shadow:0 12px 30px rgba(39,26,18,.16)}
 .nav-btn{color:#eadbc6}
 .nav-btn.active,.nav-btn:hover{background:linear-gradient(135deg,#f4e3c3,#c49b62);color:#39291f;border-color:#e4c995}
@@ -181,9 +181,9 @@ body{background:radial-gradient(ellipse at 12% 88%,rgba(154,118,85,.17),transpar
 .home-person-card{position:relative;min-height:265px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:20px;border-radius:17px;overflow:hidden;text-decoration:none;color:#fff8ef;background-color:#493426;background-size:cover;background-position:center;box-shadow:0 10px 24px rgba(43,29,20,.18)}
 .home-person-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,19,14,.91),rgba(29,19,14,.04) 78%)}
 .home-person-card>*{position:relative}
-.home-person-card.person-kolya{background-image:url('assets/kolya-card.webp')}
-.home-person-card.person-vova{background-image:url('assets/vova-card.webp')}
-.home-person-card.person-slava{background-image:linear-gradient(0deg,rgba(30,20,15,.25),rgba(30,20,15,.15)),url('assets/relationship-goals.webp')}
+.home-person-card.person-kolya{background-image:url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85')}
+.home-person-card.person-vova{background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85')}
+.home-person-card.person-slava{background-image:linear-gradient(0deg,rgba(30,20,15,.25),rgba(30,20,15,.15)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85')}
 .home-person-title{font:italic 32px Georgia,serif;color:#f2d8a9}
 .home-person-card span:not(.home-person-title){font-size:11px;line-height:1.55;max-width:280px}
 .home-person-card small{font-size:9px;color:#ead6b9}
@@ -221,8 +221,8 @@ main{grid-column:2;grid-row:2;min-width:0}
 .view{border:1px solid #b48b59;border-radius:20px;background:linear-gradient(135deg,rgba(250,241,226,.98),rgba(239,222,197,.98));padding:24px;color:#30231b;box-shadow:0 16px 42px #120c0866}
 .home-person-card{min-height:220px;border:1px solid #d5b47f;box-shadow:0 12px 24px #24160e66}
 .home-person-card.person-slava{background-image:linear-gradient(0deg,rgba(30,20,15,.78),rgba(30,20,15,.08)),url('assets/slava.jpg');background-size:cover;background-position:center 36%}
-.home-person-card.person-kolya{background-image:linear-gradient(0deg,rgba(30,20,15,.72),rgba(30,20,15,.06)),url('assets/kolya-card.webp')}
-.home-person-card.person-vova{background-image:linear-gradient(0deg,rgba(30,20,15,.72),rgba(30,20,15,.06)),url('assets/vova-card.webp')}
+.home-person-card.person-kolya{background-image:linear-gradient(0deg,rgba(30,20,15,.72),rgba(30,20,15,.06)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85')}
+.home-person-card.person-vova{background-image:linear-gradient(0deg,rgba(30,20,15,.72),rgba(30,20,15,.06)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85')}
 .daughter-photo-banner{overflow:hidden}
 @media(max-width:850px){.app-shell{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;padding:10px}.hero{grid-column:1;grid-row:1;padding:26px 22px}.main-nav{grid-column:1;grid-row:2;position:relative;top:auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:10px}.nav-btn{padding:10px 9px;font-size:10px}main{grid-column:1;grid-row:3}.view{padding:16px}}
 
@@ -260,7 +260,7 @@ main{grid-column:2;grid-row:2;min-width:0}
 @media(max-width:760px){.life-challenge-grid{grid-template-columns:1fr}.challenge-screen-controls{flex-wrap:wrap}.challenge-screen-controls button{flex:1}.challenge-screen-controls span{width:100%;text-align:center;order:-1}}
 /* Direction cards and panels use photographic layers already supplied in the project asset pack */
 .direction-card{background-size:cover;background-position:center;border:1px solid #c9a878}
-.home-relationship-block{padding:24px;border:1px solid #b78a51;border-radius:20px;background:linear-gradient(120deg,rgba(43,29,20,.96),rgba(83,56,35,.92)),url('assets/relationship-goals.webp') center/cover;color:#fff4e2}
+.home-relationship-block{padding:24px;border:1px solid #b78a51;border-radius:20px;background:linear-gradient(120deg,rgba(43,29,20,.96),rgba(83,56,35,.92)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85') center/cover;color:#fff4e2}
 
 /* Editorial photography layers for every life direction */
 .hero{background-image:linear-gradient(90deg,rgba(32,21,15,.34),rgba(32,21,15,.72)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center 48%}
