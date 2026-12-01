@@ -338,3 +338,12 @@ body{padding-bottom:82px}
 @media print{.screen-tools,.global-screen-nav,.reward-dock,.main-nav,.hero-bottom button{display:none!important}.view{display:block!important}.view:not(.active){display:none!important}body{padding:0!important;background:#fff!important;color:#222!important}}
 
 .budget-income-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);gap:14px;align-items:center;padding:20px;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fffdf9,#f4eadc)}.budget-income-panel h3{margin:5px 0 7px;color:var(--coffee);font-size:17px}.budget-income-panel p,.budget-income-hint{font-size:11px;line-height:1.6;color:var(--muted)}.budget-income-panel label{display:grid;gap:7px;font-size:11px;font-weight:700;color:var(--coffee)}.budget-income-panel input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;font:13px Montserrat}.budget-income-hint{grid-column:1/-1;margin-top:-5px}.budget-summary-grid-five{grid-template-columns:repeat(5,minmax(0,1fr))}.budget-forecast{margin:0 0 16px;padding:13px 16px;border-radius:12px;background:#efe6d9;color:var(--coffee);font-size:12px;font-weight:700}.budget-row-closed{opacity:.78}.budget-row-closed .budget-row-head strong:after{content:' · лимит исчерпан';font-size:9px;color:#a84e42;font-weight:600}@media(max-width:850px){.budget-summary-grid-five{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.budget-income-panel{grid-template-columns:1fr}.budget-income-hint{grid-column:auto}.budget-summary-grid-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Priority-based monthly budget: fixed obligations first, variable spending adjustable */
+.budget-summary-grid-seven{grid-template-columns:repeat(4,minmax(0,1fr))}
+.budget-row-controls{flex-wrap:wrap}
+.budget-type-select{max-width:145px;min-width:118px;padding:8px 7px;border:1px solid var(--line);border-radius:8px;background:#f8f2e9;color:var(--coffee);font:10px Montserrat}
+.budget-row-controls input{flex:1 1 115px;min-width:95px}
+.budget-income-hint{font-weight:600}
+@media(max-width:850px){.budget-summary-grid-seven{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.budget-summary-grid-seven{grid-template-columns:1fr}.budget-type-select{max-width:none;flex:1 1 100%}}
