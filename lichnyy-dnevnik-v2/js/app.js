@@ -287,3 +287,34 @@ renderStages();renderDirections('homeDirections');renderDirections('directionGri
  window.addEventListener('load',check);
  window.diaryRewardsCheck=check;
 })();
+
+
+// Внутренняя поэкранная навигация: один блок задания за раз
+(function(){
+ const configs=[
+  ['#lifeChallengeGrid','Челленджи'],
+  ['#dailyActionsGrid','План на день'],
+  ['.routine-columns','Режим дня'],
+  ['.goals-grid','Мои цели']
+ ];
+ function mount(selector,label){
+  const host=document.querySelector(selector);if(!host)return;
+  let nav=host.parentElement.querySelector(':scope > .inner-step-nav');
+  if(!nav){nav=document.createElement('div');nav.className='inner-step-nav';nav.innerHTML='<button type="button" data-step-prev>← Назад</button><span data-step-count></span><button type="button" data-step-next>Далее →</button>';host.insertAdjacentElement('afterend',nav)}
+  let index=Number(nav.dataset.index||0);
+  const items=[...host.children].filter(el=>!el.matches('.inner-step-nav'));
+  if(!items.length){nav.hidden=true;return}
+  index=Math.max(0,Math.min(index,items.length-1));nav.dataset.index=String(index);nav.hidden=items.length<2;
+  items.forEach((el,i)=>{el.hidden=i!==index;el.classList.toggle('inner-step-current',i===index)});
+  nav.querySelector('[data-step-count]').textContent=label+' · '+(index+1)+' / '+items.length;
+  nav.querySelector('[data-step-prev]').disabled=index===0;
+  nav.querySelector('[data-step-next]').disabled=index===items.length-1;
+  nav.querySelector('[data-step-prev]').onclick=()=>{nav.dataset.index=String(Math.max(0,index-1));mount(selector,label)};
+  nav.querySelector('[data-step-next]').onclick=()=>{nav.dataset.index=String(Math.min(items.length-1,index+1));mount(selector,label)};
+ }
+ configs.forEach(([selector,label])=>{
+  const host=document.querySelector(selector);if(!host)return;
+  mount(selector,label);
+  new MutationObserver(()=>{const nav=host.parentElement.querySelector(':scope > .inner-step-nav');if(nav)nav.dataset.index='0';mount(selector,label)}).observe(host,{childList:true});
+ });
+})();
