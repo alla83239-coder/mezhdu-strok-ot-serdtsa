@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111014">
+<meta name="description" content="Титульная страница проекта «Книга Пути» — психологические сказки в двух томах.">
+<title>Книга Пути · Психологические сказки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#111014;color:#f5ead4;font-family:Montserrat,Arial,sans-serif}
+.page{min-height:100vh;position:relative;overflow:hidden;padding:32px clamp(20px,5vw,76px) 40px;background:radial-gradient(ellipse at 50% 45%,#48351f 0,#211b1b 38%,#111014 78%)}
+.page:before{content:"";position:absolute;inset:0;opacity:.23;background:radial-gradient(circle at 16% 18%,#9c793b 0 1px,transparent 2px),radial-gradient(circle at 76% 32%,#dec27a 0 1px,transparent 2px),radial-gradient(circle at 58% 82%,#c9a65a 0 1px,transparent 2px);background-size:120px 120px,170px 170px,220px 220px}
+header,.main,footer{position:relative;z-index:1;max-width:1180px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #c5a45e55;color:#d9c293;font-size:10px;font-weight:700;letter-spacing:.22em}
+header .mark{font-family:"Cormorant Garamond",serif;font-size:22px;color:#e3c77e;letter-spacing:.12em}
+.main{min-height:calc(100vh - 130px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 0}
+.kicker{font-size:10px;letter-spacing:.28em;color:#d6bd83;font-weight:700}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(54px,8vw,104px);font-weight:500;line-height:.95;margin:18px 0 12px;color:#f6e5bb;text-shadow:0 6px 26px #000}
+h1 em{font-weight:400;color:#d1ad63}
+.rule{width:180px;height:1px;background:linear-gradient(90deg,transparent,#d4b46a,transparent);margin:18px auto 22px}
+.lead{max-width:680px;color:#d4c7b5;font-size:13px;line-height:1.9;margin:0 auto 34px}
+.book{width:min(320px,64vw);height:205px;margin:0 auto 34px;position:relative;transform:perspective(900px) rotateY(-7deg);border:1px solid #caaa65;border-radius:8px 18px 18px 8px;background:linear-gradient(135deg,#3b211d,#171316 55%,#5b4025);box-shadow:0 24px 70px #000b,inset 8px 0 12px #c9a15b22,inset 0 0 0 5px #1a1111}
+.book:before{content:"";position:absolute;inset:10px;border:1px solid #d5b66d99;border-radius:4px 12px 12px 4px}
+.book:after{content:"✦";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-family:Georgia,serif;font-size:68px;color:#d4b46a;text-shadow:0 0 34px #d4b46a77}
+.book-title{position:absolute;top:24px;left:0;right:0;font:600 16px "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;color:#f2dfb6}
+.book-sub{position:absolute;bottom:22px;left:0;right:0;font-size:8px;letter-spacing:.25em;color:#d6bd83}
+.volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(760px,100%);text-align:left}
+.volume{min-height:135px;padding:20px;border:1px solid #c5a45e66;border-radius:12px;background:linear-gradient(145deg,#261d1eeb,#171317eb);box-shadow:0 12px 30px #0005}
+.volume small{font-size:9px;letter-spacing:.2em;color:#c9a866;font-weight:700}
+.volume h2{font:500 27px "Cormorant Garamond",Georgia,serif;line-height:1.05;margin:10px 0;color:#f1dfba}
+.volume p{margin:0;color:#c3b6a4;font-size:10px;line-height:1.65}
+footer{text-align:center;border-top:1px solid #c5a45e44;padding-top:18px;color:#a89c8d;font-size:9px;letter-spacing:.16em}
+@media(max-width:640px){header{font-size:8px}.main{padding:42px 0}.volumes{grid-template-columns:1fr}.book{height:185px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><span class="mark">✦ КНИГА ПУТИ</span><span>ДВЕ ИСТОРИИ · ОДНА КНИГА ПАМЯТИ</span></header>
+<main class="main">
+<div class="kicker">АВТОРСКИЙ ПРОЕКТ · ПСИХОЛОГИЧЕСКИЕ СКАЗКИ</div>
+<h1>Книга <em>пути</em></h1>
+<div class="rule"></div>
+<p class="lead">Две истории, рассказанные разными языками.<br>Один человек — и взгляд, который однажды захотел сохранить увиденное.</p>
+<div class="book" aria-label="Символическая обложка Книги Пути"><div class="book-title">КНИГА ПУТИ</div><div class="book-sub">ПСИХОЛОГИЧЕСКИЕ СКАЗКИ</div></div>
+<div class="volumes">
+<article class="volume"><small>ТОМ I</small><h2>Таким я тебя увидела</h2><p>Матрицы души · воспоминания · интерактивная карта «Город мечты»</p></article>
+<article class="volume"><small>ТОМ II</small><h2>Тот, кто подаёт патроны</h2><p>Сказка · Таро · путь к взаимности</p></article>
+</div>
+</main>
+<footer>МЕЖДУ СТРОК · АВТОРСКИЕ ИСТОРИИ</footer>
+</div>
+</body></html>
