@@ -158,7 +158,7 @@ function setupBooking(){
    "ЗАЯВКА · МЕЖДУ СТРОК",
    "Услуга: "+types[select.value],
    ...(selected?["Расклад: "+selected.name,"Стоимость по прайсу: "+selected.price]:[]),
-   ...(select.value==="matrix"?["Дата рождения: "+$("#birthDate").value,"Формат: аудио — 2 500 ₽ / интерактивная книга — 3 500 ₽","Комментарий: "+($("#matrixComment").value.trim()||"не указан")]:[]),
+   ...(select.value==="matrix"?["Дата рождения: "+$("#birthDate").value,"Формат: "+$("#matrixFormat").value,"Комментарий: "+($("#matrixComment").value.trim()||"не указан")]:[]),
    ...(select.value==="spread"||select.value==="custom-spread"?["Вопрос / ситуация: "+($("#spreadQuestions").value.trim()||"не указано")]:[]),
    ...(select.value==="book"?["Тема книги: "+($("#bookRequest").value.trim()||"не указана"),"Объём: "+($("#bookCount").value||"обсудить")]:[]),
    ...(select.value==="diary"?["Личный запрос: "+($("#diaryRequest").value.trim()||"не указан"),"Стоимость: 2 000 ₽"]:[]),
