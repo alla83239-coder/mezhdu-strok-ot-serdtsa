@@ -356,10 +356,11 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
 (function(){
  document.querySelectorAll('.view').forEach((view,index)=>{
   const tools=document.createElement('div');tools.className='screen-tools';tools.setAttribute('aria-label','Действия с дневником');
-  tools.innerHTML='<button type="button" data-screen-save>Сохранить</button><button type="button" data-screen-word>Скачать Word</button><button type="button" data-screen-print>Распечатать</button>';
+  tools.innerHTML='<button type="button" data-screen-save>Сохранить</button><button type="button" data-screen-word>Скачать Word</button><button type="button" data-screen-print>Распечатать</button><button type="button" data-screen-pdf>Сохранить PDF</button>';
   view.insertBefore(tools,view.firstChild);
   tools.querySelector('[data-screen-save]').addEventListener('click',()=>{window.diarySaveNow();const b=tools.querySelector('[data-screen-save]');b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить',1600)});
-  tools.querySelector('[data-screen-word]').addEventListener('click',()=>window.diaryExportWord());
-  tools.querySelector('[data-screen-print]').addEventListener('click',()=>window.print());
+  tools.querySelector('[data-screen-word]').addEventListener('click',()=>window.open('print.html?download=word','_blank','noopener'));
+  tools.querySelector('[data-screen-print]').addEventListener('click',()=>window.open('print.html?print=1','_blank','noopener'));
+  tools.querySelector('[data-screen-pdf]').addEventListener('click',()=>window.open('print.html?pdf=1','_blank','noopener'));
  });
 })();
