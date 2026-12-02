@@ -110,7 +110,7 @@ function setupBooking(){
  const requested=params.get("service");
  if(requested==="matrix-full")select.value="matrix";
  else if(requested==="tarot-oracle")select.value="spread";
- const panels={matrix:$("#matrixFields"),spread:$("#spreadFields"),custom-spread:$("#spreadFields"),book:$("#bookFields"),diary:$("#diaryFields"),tale:$("#taleFields")};
+ const panels={matrix:$("#matrixFields"),spread:$("#spreadFields"),"custom-spread":$("#spreadFields"),book:$("#bookFields"),diary:$("#diaryFields"),tale:$("#taleFields")};
  function chosenSpread(){const g=groups[Number(category?.value)];return g?.items[Number(spread?.value)]||null}
  function updateSummary(){
   const value=select.value;
