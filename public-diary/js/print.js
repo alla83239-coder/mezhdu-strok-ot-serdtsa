@@ -139,9 +139,36 @@ add('ИТОГИ И ПЛАНИРОВАНИЕ','Еженедельные и мес
  if(wordButton)wordButton.addEventListener('click',downloadWorkbookWord);
  const params=new URLSearchParams(location.search);
  if(params.get('download')==='word')setTimeout(downloadWorkbookWord,350);
- if(params.has('print')||params.has('pdf'))setTimeout(()=>window.print(),500);
- const printButton=$('printNow'),pdfButton=$('savePdf');
+ if(params.has('print'))setTimeout(()=>window.print(),500);
+  const printButton=$('printNow'),pdfButton=$('savePdf');
  if(printButton)printButton.addEventListener('click',()=>window.print());
- if(pdfButton)pdfButton.addEventListener('click',()=>{document.title='Освободить место для нового — PDF';window.print()});
-
+ async function saveWorkbookPdf(){
+  const content=$('printbook');
+  if(!content)return;
+  if(typeof window.html2pdf!=='function'){
+   alert('Не удалось загрузить модуль создания PDF. Проверь подключение к интернету и обнови страницу.');
+   return;
+  }
+  const oldText=pdfButton?pdfButton.textContent:'';
+  if(pdfButton){pdfButton.disabled=true;pdfButton.textContent='Создаю PDF…';}
+  try{
+   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+   const options={
+    margin:[10,10,12,10],
+    filename:'Osvobodit_mesto_dlya_novogo_workbook.pdf',
+    image:{type:'jpeg',quality:0.94},
+    html2canvas:{scale:1.35,useCORS:true,backgroundColor:'#fffdf9',logging:false,windowWidth:document.documentElement.scrollWidth},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
+    pagebreak:{mode:['css','legacy'],avoid:['.prompt','.task-box','blockquote','tr']}
+   };
+   await window.html2pdf().set(options).from(content).save();
+  }catch(error){
+   console.error('PDF export failed:',error);
+   alert('Не удалось сформировать PDF. Попробуй обновить страницу и повторить скачивание.');
+  }finally{
+   if(pdfButton){pdfButton.disabled=false;pdfButton.textContent=oldText;}
+  }
+ }
+ if(pdfButton)pdfButton.addEventListener('click',saveWorkbookPdf);
+ 
 })();
