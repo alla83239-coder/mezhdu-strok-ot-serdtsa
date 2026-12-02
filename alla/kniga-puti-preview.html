@@ -2,35 +2,46 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100e12">
-<meta name="description" content="Титульная страница второго тома Книги Пути — «Тот, кто подаёт патроны».">
-<title>Книга Пути · Том II · Тот, кто подаёт патроны</title>
+<meta name="theme-color" content="#171314">
+<meta name="description" content="Титульный экран личной книги «Тот, кто подаёт патроны» из проекта «Книга Пути».">
+<title>Книга Пути · Тот, кто подаёт патроны</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--gold:#d6ad62;--gold2:#f1d99b;--muted:#bca98c}
 *{box-sizing:border-box}
-body{margin:0;background:#100e12;color:#eee7dc;font-family:Montserrat,Arial,sans-serif}
-.top{height:62px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c6a66a44;background:#110e13;font-size:9px;letter-spacing:.18em;color:#c5a66e}
-.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;letter-spacing:.12em;color:#e0c58e}
-.meta{color:#c5a66e}
-.cover{min-height:calc(100vh - 62px);display:flex;align-items:center;position:relative;overflow:hidden;background:url('assets/tom2-cover.jpg') center 43%/cover no-repeat}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,#100e12ed 0%,#100e12c9 43%,#100e1233 100%),linear-gradient(0deg,#100e1277,transparent)}
-.copy{position:relative;z-index:1;padding:clamp(36px,9vw,130px);max-width:780px}
-.kicker{font-size:10px;letter-spacing:.24em;color:#d0ad70}
-h1{font:500 clamp(58px,8vw,100px)/.9 "Cormorant Garamond",Georgia,serif;margin:24px 0;color:#eee7dc}
-h1 em{color:#e4c88f;font-weight:400}
-p{font:italic clamp(18px,2.1vw,24px)/1.5 "Cormorant Garamond",Georgia,serif;color:#d7cbca;max-width:540px}
-.rule{width:120px;height:1px;margin:26px 0;background:linear-gradient(90deg,#d0ad70,transparent)}
-footer{position:absolute;bottom:22px;right:clamp(18px,5vw,72px);font-size:9px;letter-spacing:.18em;color:#d0ad70}
-@media(max-width:640px){.top{height:56px;font-size:7px}.brand{font-size:18px}.cover{min-height:calc(100vh - 56px);background-position:58% center}.shade{background:linear-gradient(90deg,#100e12e8,#100e1288 75%,#100e1244)}.copy{padding:10vw 8vw}h1{font-size:clamp(52px,13vw,76px)}footer{font-size:8px}}
+html,body{margin:0;min-height:100%;font-family:Montserrat,Arial,sans-serif;background:#171314;color:#f3e7d2}
+.app{min-height:100vh;display:grid;grid-template-rows:94px minmax(640px,1fr) 70px;background:radial-gradient(ellipse at 52% 38%,rgba(131,91,59,.16),transparent 58%),linear-gradient(120deg,#21191a,#171314 60%,#21191b);position:relative;isolation:isolate}
+.topbar{display:flex;align-items:center;justify-content:center;padding:10px 28px;border-bottom:1px solid rgba(214,173,98,.35);background:linear-gradient(90deg,rgba(21,17,18,.9),rgba(44,32,30,.72),rgba(21,17,18,.9))}
+.brand{text-align:center}.brand-title{font-weight:400;font-size:clamp(18px,2.2vw,30px);letter-spacing:.16em;color:var(--gold2);text-shadow:0 0 14px rgba(214,173,98,.32)}.brand-sub{font-size:9px;letter-spacing:.36em;color:#d5c4a8;margin-top:7px;text-transform:uppercase}
+.main{min-height:0;display:grid;grid-template-columns:248px minmax(0,1fr);gap:14px;padding:14px 18px 12px}
+.sidebar{border:1px solid rgba(214,173,98,.42);border-radius:14px;background:linear-gradient(160deg,rgba(39,29,29,.94),rgba(22,18,19,.96));padding:20px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.side-mark{font-size:56px;color:var(--gold);opacity:.8}.side-title{text-align:center;font-size:11px;letter-spacing:.32em;color:var(--gold2)}.side-note{font-size:11px;line-height:1.75;color:var(--muted)}
+.reader{min-width:0;position:relative;border:1px solid rgba(214,173,98,.4);border-radius:14px;overflow:hidden;background:linear-gradient(110deg,rgba(37,29,29,.91),rgba(29,24,25,.82));box-shadow:0 18px 50px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:clamp(28px,6vw,80px)}
+.reader:before{content:"";position:absolute;inset:0;background-image:url("assets/pencil_story_background.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.30;filter:sepia(.35) brightness(.78)}
+.reader:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,22,23,.92) 0%,rgba(28,22,23,.83) 55%,rgba(28,22,23,.45) 100%)}
+.cover{position:relative;z-index:1;width:min(900px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:470px}
+.chapter-label{text-align:center;font-size:10px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin:0 0 16px}
+.screen-title{font-size:clamp(36px,5vw,68px);font-weight:400;letter-spacing:.12em;color:var(--gold2);margin:0;line-height:1.15;text-shadow:0 0 18px rgba(214,173,98,.2)}
+.gold-rule{height:1px;width:min(300px,55%);background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto 30px}
+.prose{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.prose p{font-size:clamp(13px,1.25vw,18px);line-height:1.68;color:#f0e4d1;margin:0;text-shadow:0 1px 3px #171111}
+.page-footer{position:absolute;left:28px;right:28px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d8bb82;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.musicbar{display:flex;align-items:center;gap:18px;padding:12px 28px;border-top:1px solid rgba(214,173,98,.42);background:linear-gradient(90deg,#1b1517,#2b2020,#1b1517);color:#e9d8b8}.disc{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:17px}.musicbar small{font-size:9px;color:var(--muted);letter-spacing:.16em}
+@media(max-width:760px){.app{grid-template-rows:68px minmax(600px,1fr) 58px}.brand-title{font-size:14px;letter-spacing:.08em}.brand-sub{font-size:6px;letter-spacing:.16em}.main{grid-template-columns:1fr;padding:8px;gap:8px}.sidebar{display:none}.reader{border-radius:10px;padding:24px}.screen-title{font-size:clamp(28px,8vw,46px);letter-spacing:.08em}.chapter-label{font-size:8px;letter-spacing:.2em}.prose p{font-size:13px;line-height:1.55}.page-footer{left:10px;right:10px;bottom:10px;font-size:8px}.musicbar{padding:7px 12px}.disc{width:34px;height:34px}}
 </style></head>
 <body>
-<header class="top"><span class="brand">КНИГА ПУТИ</span><span class="meta">ТОМ II · ТАРО И СКАЗКА</span></header>
-<main class="cover"><div class="shade"></div><section class="copy">
-<div class="kicker">КНИГА ПУТИ · ТОМ II</div>
-<h1>Тот, кто<br><em>подаёт патроны</em></h1>
-<p>Сказка о человеке, который привык идти впереди, и женщине, однажды решившей узнать, что происходит за его спиной.</p>
-<div class="rule"></div>
-<div class="kicker">АВТОРСКАЯ ПСИХОЛОГИЧЕСКАЯ СКАЗКА</div>
-</section><footer>МЕЖДУ СТРОК · ЛИЧНАЯ КНИГА</footer></main>
-</body></html>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="brand-title">ТОТ, КТО ПОДАЁТ ПАТРОНЫ</div><div class="brand-sub">история о возвращении, выборе и надежде</div></div></header>
+<main class="main">
+<aside class="sidebar"><div class="side-mark">✧</div><div class="side-title">ЛИЧНАЯ КНИГА</div><div class="side-note">Книга Пути<br>Титульная страница проекта.<br>Личное содержание остаётся закрытым.</div></aside>
+<section class="reader"><div class="cover">
+<div class="chapter-label">Сказка о двух дорогах</div>
+<h1 class="screen-title">Тот, кто<br>подаёт патроны</h1>
+<div class="gold-rule"></div>
+<div class="prose"><p>История о возвращении, доверии и человеке, которого однажды можно было встретить совсем иначе.</p><p>Открой первую страницу — и пройди эту дорогу вместе со мной.</p></div>
+<div class="page-footer"><span>КНИГА ПЕРВАЯ</span><span>2026</span></div>
+</div></section>
+</main>
+<footer class="musicbar"><span class="disc">♫</span><div><div>КНИГА ПУТИ</div><small>ТИТУЛЬНАЯ СТРАНИЦА · ПРЕВЬЮ</small></div></footer>
+</div></body></html>
