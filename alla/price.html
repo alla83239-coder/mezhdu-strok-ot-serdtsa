@@ -32,6 +32,25 @@
 .price-cta h2{margin:0 0 8px;color:var(--gold2)}.price-cta p{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.price-intro{grid-template-columns:1fr}.price-heading{display:block}.price-heading p{margin-top:8px}.question-rates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.price-table{grid-template-columns:1fr}.price-cta{display:block;padding:24px}.price-cta .button{margin-top:16px}.question-rates{grid-template-columns:1fr 1fr}}
+
+.format-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.format-price-card{padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#321b27,#1c1018);box-shadow:0 12px 28px #0002}
+.format-price-card h3{margin:8px 0 12px;color:var(--gold2);font-size:23px}
+.format-price-card>p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.85}
+.format-price-wide{grid-column:1/-1}
+.format-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.format-tiers>div{padding:14px 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08}
+.format-tiers span,.diary-price span{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.format-tiers b{display:block;margin-top:6px;color:var(--gold2);font-size:19px}
+.life-spheres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.life-spheres>div{padding:14px;border:1px solid var(--line);border-radius:10px;background:#ffffff08}
+.life-spheres b{display:block;color:var(--gold2);font-size:12px;margin-bottom:6px}
+.life-spheres span{display:block;color:var(--muted);font-size:11px;line-height:1.7}
+.diary-includes{padding:18px;border-left:3px solid var(--gold);background:#ffffff08}
+.diary-includes strong{color:var(--cream)}
+.diary-price{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;margin-top:18px;border-top:1px solid var(--line)}
+.diary-price b{font-size:26px;color:var(--gold2);white-space:nowrap}
+@media(max-width:700px){.format-price-grid{grid-template-columns:1fr}.format-price-wide{grid-column:auto}.life-spheres{grid-template-columns:1fr}.format-tiers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -46,22 +65,22 @@
 <section class="price-hero">
 <p class="eyebrow">ИНДИВИДУАЛЬНЫЕ РАСКЛАДЫ · ТАРО И ОРАКУЛЫ</p>
 <h1>Стоимость <em>разборов и раскладов</em></h1>
-<p>Выберите готовую тему или сформулируйте собственный вопрос. Если ситуация требует другого инструмента, я подберу подходящую колоду и формат — Таро, оракул, текстовый или аудиорассказ.</p>
+<p>Выберите готовую тему или сформулируйте собственный запрос. Помимо раскладов Таро и оракулов, здесь представлены авторские психологические сказки, интерактивные книги и индивидуальные дневники.</p>
 <div class="price-actions"><a class="button button-gold" href="booking.html">Записаться на разбор ↗</a><a class="button button-outline" href="services.html">Все направления</a></div>
 </section>
 <div class="price-intro">
 <div class="price-info"><strong>От 300 ₽</strong><span>Стоимость одного вопроса. Можно задать вопросы на любую тему.</span></div>
-<div class="price-info"><strong>Текст или аудио</strong><span>Формат выбирается в зависимости от запроса и объёма разбора.</span></div>
+<div class="price-info"><strong>Текст, аудио, книга</strong><span>Разборы, аудиосопровождение, интерактивные книги и индивидуальные дневники.</span></div>
 <div class="price-info"><strong>Таро и оракулы</strong><span>Инструмент подбирается под конкретную ситуацию.</span></div>
 </div>
 <section class="price-section" id="questions">
 <div class="price-heading"><div><p class="eyebrow">ВОПРОСЫ · ЛЮБАЯ СФЕРА</p><h2>Разбор по вашим вопросам</h2></div><p>Можно задать собственные вопросы. Количество вопросов и формат разбора согласуем заранее.</p></div>
 <div class="question-rates">
 <div class="rate-card featured"><strong>300 ₽</strong><span>1 вопрос</span></div>
-<div class="rate-card"><strong>400 ₽</strong><span>2 вопроса</span></div>
-<div class="rate-card"><strong>650 ₽</strong><span>3 вопроса</span></div>
-<div class="rate-card"><strong>800 ₽</strong><span>4 вопроса</span></div>
-<div class="rate-card"><strong>1 000 ₽</strong><span>5 вопросов</span></div>
+<div class="rate-card"><strong>300 ₽</strong><span>2 вопроса</span></div>
+<div class="rate-card"><strong>550 ₽</strong><span>3 вопроса</span></div>
+<div class="rate-card"><strong>700 ₽</strong><span>4 вопроса</span></div>
+<div class="rate-card"><strong>900 ₽</strong><span>5 вопросов</span></div>
 <div class="rate-card"><strong>+200 ₽</strong><span>Каждый последующий вопрос</span></div>
 </div>
 <div class="price-note"><strong>Аудиоформат:</strong> полноценный расклад по вашим вопросам — до 15 вопросов, до 30 минут — 1 500 ₽; половина расклада — до 8 вопросов, до 15 минут — 750 ₽. <strong>Видеоформат:</strong> +1 000 ₽ к стоимости расклада.</div>
@@ -91,6 +110,37 @@
 <section class="price-section" id="choice">
 <div class="price-heading"><div><p class="eyebrow">ВАРИАНТЫ · НАПРАВЛЕНИЯ · ПЕРЕМЕНЫ</p><h2>Расклады на выбор</h2></div></div>
 <div class="price-table"><div class="price-row"><span>Выбор сердца</span><b>1 000 ₽</b></div><div class="price-row"><span>Развилка</span><b>1 600 ₽</b></div><div class="price-row"><span>Скачок в сторону</span><b>800 ₽</b></div><div class="price-row"><span>Направо пойдёшь… налево пойдёшь…</span><b>2 400 ₽</b></div><div class="price-row"><span>Переезд</span><b>1 800 ₽</b></div></div>
+</section>
+<section class="price-section" id="author-formats">
+<div class="price-heading"><div><p class="eyebrow">АВТОРСКИЕ ПРОЕКТЫ · ИНДИВИДУАЛЬНАЯ РАБОТА</p><h2>Книги, сказки и дневники</h2></div><p>Формат и содержание создаются под ваш запрос. Объём работы определяется количеством вопросов и глубиной темы.</p></div>
+<div class="format-price-grid">
+<article class="format-price-card">
+<p class="eyebrow">АВТОРСКИЙ ЦИФРОВОЙ ПРОЕКТ</p><h3>Интерактивная книга</h3>
+<p>Персональная электронная книга по вашей истории или запросу: продуманная структура, главы, авторский текст, визуальное оформление, навигация и интерактивные элементы. По согласованию могут добавляться заметки, дополнительные разделы и аудиосопровождение.</p>
+<div class="format-tiers"><div><span>До 10 вопросов</span><b>2 500 ₽</b></div><div><span>До 20 вопросов</span><b>4 000 ₽</b></div><div><span>Более 20 вопросов</span><b>6 000 ₽</b></div></div>
+</article>
+<article class="format-price-card">
+<p class="eyebrow">ИСТОРИЯ ДЛЯ ОСМЫСЛЕНИЯ</p><h3>Психологическая сказка</h3>
+<p>Индивидуальная авторская история, созданная на основе вашего запроса. Через сюжет, героев и образы раскрываются переживания, внутренние противоречия, повторяющиеся сценарии, ресурсы и возможные направления дальнейшего движения. Включает авторский текст и оформление; формат подачи согласуется отдельно.</p>
+<div class="format-tiers"><div><span>До 10 вопросов</span><b>2 500 ₽</b></div><div><span>До 20 вопросов</span><b>4 000 ₽</b></div><div><span>Более 20 вопросов</span><b>6 000 ₽</b></div></div>
+</article>
+<article class="format-price-card format-price-wide">
+<p class="eyebrow">ПЕРСОНАЛЬНАЯ ПРОГРАММА · 41 ДЕНЬ</p><h3>Индивидуальный дневник «Перезагрузка за 41 день»</h3>
+<p>Дневник собирается под личный запрос и помогает не просто записывать планы, а последовательно менять привычки, состояние и повседневный сценарий. В программу входят 8 сфер жизни:</p>
+<div class="life-spheres">
+<div><b>01 · Тело и внешность</b><span>Уход за собой, внешний образ, питание, активность и повседневные привычки.</span></div>
+<div><b>02 · Внутренняя опора</b><span>Самоанализ, мысли и состояние, ожидания, границы, самостоятельность и поддерживающие практики.</span></div>
+<div><b>03 · Профессиональная реализация</b><span>Рабочие задачи, развитие, навыки, цели и измеримые шаги к результатам.</span></div>
+<div><b>04 · Семья и отношения</b><span>Близкие, семейное взаимодействие, общение, личные границы и наблюдения.</span></div>
+<div><b>05 · Финансовая самостоятельность</b><span>Бюджет, категории расходов, планирование, учёт фактических трат и финансовые цели.</span></div>
+<div><b>06 · Личная жизнь</b><span>Собственные желания и потребности, отношения с собой, эмоциональная независимость и личные правила.</span></div>
+<div><b>07 · Пространство и режим</b><span>Дом и окружение, порядок, распорядок дня, сон, вода, питание и организация повседневности.</span></div>
+<div><b>08 · Досуг, впечатления и творчество</b><span>Прогулки, культурные события, новые впечатления, интересы и творческие занятия.</span></div>
+</div>
+<p class="diary-includes"><strong>Внутри дневника:</strong> календарь на 41 день с пошаговыми заданиями; ежедневные и недельные планы; практики самоанализа; трекеры привычек, самочувствия и здоровья; питание и водный режим; прогулки и культурные впечатления; финансовый журнал с планом и фактом расходов; челленджи; «Четыре квадранта цели»; карта цели и 100-дневный трекер; ежедневные наблюдения, промежуточные итоги и страницы для заметок. Структура и акценты адаптируются под ваш запрос.</p>
+<div class="diary-price"><span>Стоимость индивидуального дневника</span><b>2 000 ₽</b></div>
+</article>
+</div>
 </section>
 <section class="price-cta">
 <div><h2>Не нашли подходящий расклад?</h2><p>Можно прийти со своим вопросом. Подберём тему, колоду и формат под вашу ситуацию.</p></div>
