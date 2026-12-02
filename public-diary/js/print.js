@@ -122,7 +122,7 @@ for(let m=0;m<2;m++){
 /* Final review, blank forms and notes */
 add('РЕЗУЛЬТАТЫ','Мои итоги за 41 день',prompt('Три изменения, которые я замечаю',4)+prompt('Что оказалось самым полезным?',3)+prompt('Что было сложным и чему это меня научило?',3)+prompt('Что я хочу продолжить?',3)+prompt('Мои три приоритета на следующие 90 дней',4));
 add('ИТОГИ И ПЛАНИРОВАНИЕ','Еженедельные и месячные итоги',table(['Период','Что получилось','Что не сработало','Что меняю'],Array.from({length:8},(_,i)=>['Неделя / месяц '+(i+1),'','','']),'compact-table')+prompt('Мой главный вывод',3));
-for(let i=0;i<8;i++)add('СВОБОДНЫЕ БЛАНКИ','Мои заметки · '+(i+1),'<div class="lines full"></div>','notes-page');
+// Two free notes pages are already included in print.html; do not duplicate them here.
  const wordButton=$('downloadWord');
  async function downloadWorkbookWord(){
   const content=$('printbook');
