@@ -48,7 +48,7 @@ let step=1;
 if(category){
  category.innerHTML='<option value="">Выберите категорию</option>'+groups.map((g,i)=>'<option value="'+i+'">'+g.label+'</option>').join("");
 }
-function selectedSpread(){const g=groups[Number(category&&category.value)];return g&&g.items[Number(spread&&spread.value)]||null;}
+function selectedSpread(){if(!category||!spread||category.value===""||spread.value==="")return null;const g=groups[Number(category.value)];return g&&g.items[Number(spread.value)]||null;}
 function fillSpreads(){
  const g=groups[Number(category.value)];
  spread.innerHTML='<option value="">Выберите расклад</option>';
@@ -69,6 +69,7 @@ function updateSummary(){
 }
 function refreshPanels(){
  panelIds.forEach(id=>{const el=$("#"+id);if(el)el.hidden=true;});
+ const matrixFormat=$("#matrixFormat");if(matrixFormat)matrixFormat.required=service.value==="matrix";
  const mapping={matrix:"matrixFields",spread:"spreadFields","custom-spread":"spreadFields",book:"bookFields",diary:"diaryFields",tale:"taleFields"};
  const active=$("#"+mapping[service.value]);if(active)active.hidden=false;
  $("#spreadPicker").hidden=service.value!=="spread";
@@ -78,9 +79,9 @@ function showStep(n){
  step=n;
  all(".booking-step").forEach(el=>el.classList.toggle("active",Number(el.dataset.step)===n));
  all("[data-step-indicator]").forEach(el=>el.classList.toggle("active",Number(el.dataset.stepIndicator)<=n));
- const shell=$(".booking-shell");if(shell)shell.scrollIntoView({behavior:"smooth",block:"start"});
+ // Не прокручиваем страницу при смене шага: оставляем форму на месте.
 }
-category&&category.addEventListener("change",fillSpreads);
+category&&category.addEventListener("change",function(){category.setCustomValidity("");fillSpreads();});
 spread&&spread.addEventListener("change",updateSummary);
 service.addEventListener("change",refreshPanels);
 const requested=new URLSearchParams(location.search).get("service");
