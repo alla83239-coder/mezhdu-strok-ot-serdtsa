@@ -91,70 +91,89 @@ renderService();
 function setupBooking(){
  const form=$("#bookingForm");if(!form)return;
  const select=$("#bookingService");
- const dateInput=$("#bookingDate");
- select.innerHTML='<option value="">Выберите услугу</option>'+
-  serviceList.map(service=>'<option value="'+esc(service.id)+'">'+esc(service.title)+' — '+esc(service.author)+'</option>').join("");
+ const category=$("#spreadCategory"),spread=$("#spreadName");
+ const groups=window.BOOKING_SPREAD_GROUPS||[];
+ const moneyText=(name,price)=>name+" · "+price;
+ if(category){
+  category.innerHTML='<option value="">Выберите категорию</option>'+groups.map((g,i)=>'<option value="'+i+'">'+esc(g.label)+'</option>').join("");
+ }
+ function fillSpreads(){
+  const group=groups[Number(category?.value)];
+  spread.innerHTML='<option value="">Выберите расклад</option>';
+  if(group)group.items.forEach((item,i)=>spread.add(new Option(moneyText(item.name,item.price),String(i))));
+  spread.disabled=!group;
+  updateSummary();
+ }
+ category?.addEventListener("change",fillSpreads);
+ spread?.addEventListener("change",updateSummary);
  const params=new URLSearchParams(location.search);
- if(params.has("service"))select.value=params.get("service");
-
- if(dateInput){
-  dateInput.min=localDateValue();
-  dateInput.addEventListener("focus",()=>{dateInput.min=localDateValue()});
-  dateInput.addEventListener("change",()=>{
-   dateInput.setCustomValidity(dateInput.value&&dateInput.value<dateInput.min?"Выберите сегодняшнюю или будущую дату.":"");
-  });
-  const calendarButton=$("#calendarTrigger");
-  if(calendarButton)calendarButton.addEventListener("click",()=>{
-   dateInput.min=localDateValue();
-   try{if(typeof dateInput.showPicker==="function")dateInput.showPicker();else{dateInput.focus();dateInput.click()}}
-   catch{dateInput.focus();dateInput.click()}
-  });
- }
+ const requested=params.get("service");
+ if(requested==="matrix-full")select.value="matrix";
+ else if(requested==="tarot-oracle")select.value="spread";
+ const panels={matrix:$("#matrixFields"),spread:$("#spreadFields"),custom-spread:$("#spreadFields"),book:$("#bookFields"),diary:$("#diaryFields"),tale:$("#taleFields")};
+ function chosenSpread(){const g=groups[Number(category?.value)];return g?.items[Number(spread?.value)]||null}
  function updateSummary(){
-  const service=serviceList.find(item=>item.id===select.value);
-  $("#bookingServiceInfo").textContent=service?
-   service.title+" · "+service.author+" · "+service.format:
-   "Выберите услугу, чтобы увидеть краткую информацию.";
+  const value=select.value;
+  const texts={
+   matrix:"Матрица души: аудиоразбор — 2 500 ₽; интерактивная книга с текстом, аудио, скачиванием и печатной версией — 3 500 ₽.",
+   spread:"Выберите категорию и готовый расклад из прайс-листа.",
+   "custom-spread":"Сформулируйте собственный вопрос. Стоимость зависит от количества вопросов: 1 — 300 ₽; 2 — 500 ₽; 3 — 800 ₽; 4 — 1 100 ₽; 5 — 1 400 ₽; далее +200 ₽ за вопрос.",
+   book:"Интерактивная книга: до 10 вопросов — 2 500 ₽; до 20 — 4 000 ₽; более 20 — 6 000 ₽.",
+   diary:"Индивидуальный дневник «Перезагрузка за 41 день» — 2 000 ₽. Включает 8 сфер жизни, задания, планы, практики самоанализа и трекеры.",
+   tale:"Психологическая сказка: до 10 вопросов — 2 500 ₽; до 20 — 4 000 ₽; более 20 — 6 000 ₽."
+  };
+  const selected=chosenSpread();
+  $("#bookingServiceInfo").textContent=value==="spread"&&selected?moneyText(selected.name,selected.price):texts[value]||"Выберите направление, чтобы увидеть условия и стоимость.";
  }
- select.addEventListener("change",updateSummary);updateSummary();
+ function showConditional(){
+  Object.entries(panels).forEach(([key,node])=>{if(node)node.hidden=key!==select.value});
+  if($("#spreadPicker"))$("#spreadPicker").hidden=select.value!=="spread";
+  updateSummary();
+ }
+ select.addEventListener("change",showConditional);showConditional();
  let step=1;
  function showStep(next){
   step=next;
-  $$(".booking-step").forEach(element=>element.classList.toggle("active",Number(element.dataset.step)===step));
-  $$("[data-step-indicator]").forEach(element=>element.classList.toggle("active",Number(element.dataset.stepIndicator)<=step));
-  const heading=$(".booking-step.active h2");if(heading)heading.focus?.();
+  $$(".booking-step").forEach(node=>node.classList.toggle("active",Number(node.dataset.step)===step));
+  $$("[data-step-indicator]").forEach(node=>node.classList.toggle("active",Number(node.dataset.stepIndicator)<=step));
+  const top=$(".booking-shell");if(top)top.scrollIntoView({behavior:"smooth",block:"start"});
  }
  $$("[data-next]").forEach(button=>button.addEventListener("click",()=>{
-  const required=$$(".booking-step.active [required]");
-  for(const field of required){if(!field.reportValidity())return}
-  if(step===2&&dateInput){
-   dateInput.min=localDateValue();
-   if(dateInput.value&&dateInput.value<dateInput.min){dateInput.setCustomValidity("Выберите сегодняшнюю или будущую дату.");dateInput.reportValidity();return}
+  if(step===1){
+   if(!select.value){select.reportValidity();return}
+   if(select.value==="spread"&&!chosenSpread()){spread?.setCustomValidity("Выберите расклад из списка.");spread?.reportValidity();return}
+   spread?.setCustomValidity("");
   }
-  if(step<3)showStep(step+1);
+  if(step===2&&select.value==="matrix"&&!$("#birthDate").value){$("#birthDate").setCustomValidity("Укажите дату рождения для расчёта матрицы души.");$("#birthDate").reportValidity();return}
+  $("#birthDate")?.setCustomValidity("");
+  showStep(Math.min(3,step+1));
  }));
  $$("[data-prev]").forEach(button=>button.addEventListener("click",()=>showStep(Math.max(1,step-1))));
  form.addEventListener("submit",event=>{
   event.preventDefault();
   if(!select.value||!$("#bookingName").value.trim()||!$("#bookingContact").value.trim())return;
-  if(dateInput){
-   dateInput.min=localDateValue();
-   if(dateInput.value&&dateInput.value<dateInput.min){dateInput.setCustomValidity("Выберите сегодняшнюю или будущую дату.");dateInput.reportValidity();showStep(2);return}
-  }
-  const service=serviceList.find(item=>item.id===select.value);
-  if(!service)return;
-  const owner=currentUsername();
-  const item={
-   id:Date.now(),serviceId:service.id,service:service.title,author:service.author,
-   date:dateInput?.value||"",time:$("#bookingTime").value,zone:$("#bookingZone").value,
-   name:$("#bookingName").value.trim(),contact:$("#bookingContact").value.trim(),
-   comment:$("#bookingComment").value.trim(),ownerUsername:owner||null,
-   status:"Новая заявка",createdAt:new Date().toISOString()
-  };
-  const items=getRequests();items.push(item);saveRequests(items);
+  const types={matrix:"Матрица души",spread:"Готовый расклад", "custom-spread":"Свой вопрос / индивидуальный расклад",book:"Интерактивная книга",diary:"Индивидуальный дневник «Перезагрузка за 41 день»",tale:"Психологическая сказка"};
+  const selected=chosenSpread();
+  const lines=[
+   "ЗАЯВКА · МЕЖДУ СТРОК",
+   "Услуга: "+types[select.value],
+   ...(selected?["Расклад: "+selected.name,"Стоимость по прайсу: "+selected.price]:[]),
+   ...(select.value==="matrix"?["Дата рождения: "+$("#birthDate").value,"Формат: аудио — 2 500 ₽ / интерактивная книга — 3 500 ₽","Комментарий: "+($("#matrixComment").value.trim()||"не указан")]:[]),
+   ...(select.value==="spread"||select.value==="custom-spread"?["Вопрос / ситуация: "+($("#spreadQuestions").value.trim()||"не указано")]:[]),
+   ...(select.value==="book"?["Тема книги: "+($("#bookRequest").value.trim()||"не указана"),"Объём: "+($("#bookCount").value||"обсудить")]:[]),
+   ...(select.value==="diary"?["Личный запрос: "+($("#diaryRequest").value.trim()||"не указан"),"Стоимость: 2 000 ₽"]:[]),
+   ...(select.value==="tale"?["Тема сказки: "+($("#taleRequest").value.trim()||"не указана"),"Объём: "+($("#taleCount").value||"обсудить")]:[]),
+   "Имя заказчика: "+$("#bookingName").value.trim(),
+   "Контактная информация: "+$("#bookingContact").value.trim(),
+   "Дополнительно: "+($("#bookingExtra").value.trim()||"нет")
+  ];
+  const url="https://t.me/allalina_16?text="+encodeURIComponent(lines.join("\n"));
+  const link=$("#telegramOpen");link.href=url;
   form.hidden=true;$("#bookingSuccess").hidden=false;
+  window.open(url,"_blank","noopener");
  });
 }
+
 setupBooking();
 
 function setupAccount(){
