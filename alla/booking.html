@@ -76,8 +76,8 @@ function refreshPanels(){
 }
 function showStep(n){
  step=n;
- $(".booking-step").forEach(el=>el.classList.toggle("active",Number(el.dataset.step)===n));
- $("[data-step-indicator]").forEach(el=>el.classList.toggle("active",Number(el.dataset.stepIndicator)<=n));
+ all(".booking-step").forEach(el=>el.classList.toggle("active",Number(el.dataset.step)===n));
+ all("[data-step-indicator]").forEach(el=>el.classList.toggle("active",Number(el.dataset.stepIndicator)<=n));
  const shell=$(".booking-shell");if(shell)shell.scrollIntoView({behavior:"smooth",block:"start"});
 }
 category&&category.addEventListener("change",fillSpreads);
@@ -87,7 +87,7 @@ const requested=new URLSearchParams(location.search).get("service");
 if(requested==="matrix-full")service.value="matrix";
 if(requested==="tarot-oracle")service.value="spread";
 refreshPanels();
-$("[data-next]").forEach(button=>button.addEventListener("click",function(){
+all("[data-next]").forEach(button=>button.addEventListener("click",function(){
  if(step===1){
   if(!service.value){service.focus();service.reportValidity();return;}
   if(service.value==="spread"&&!selectedSpread()){category.focus();category.setCustomValidity("Выберите категорию и расклад.");category.reportValidity();return;}
@@ -101,7 +101,7 @@ $("[data-next]").forEach(button=>button.addEventListener("click",function(){
  }
  showStep(Math.min(3,step+1));
 }));
-$("[data-prev]").forEach(button=>button.addEventListener("click",()=>showStep(Math.max(1,step-1))));
+all("[data-prev]").forEach(button=>button.addEventListener("click",()=>showStep(Math.max(1,step-1))));
 form.addEventListener("submit",function(event){
  event.preventDefault();
  const name=$("#bookingName").value.trim(),contact=$("#bookingContact").value.trim();
