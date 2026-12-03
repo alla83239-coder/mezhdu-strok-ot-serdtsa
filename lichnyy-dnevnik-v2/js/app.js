@@ -380,3 +380,58 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   tools.querySelector('[data-screen-pdf]').addEventListener('click',()=>window.open('print.html?pdf=1','_blank','noopener'));
  });
 })();
+
+/* V3: first-visit orientation, route progress and optional compact panels */
+(function(){
+ const personal=location.pathname.indexOf('lichnyy-dnevnik-v2')!==-1;
+ const tourKey='diaryV3TourSeen_'+(personal?'personal':'public');
+ const nav=document.querySelector('.main-nav');
+ if(!nav)return;
+ const progress=document.createElement('section');
+ progress.className='route-progress';
+ progress.setAttribute('aria-label','Общий прогресс маршрута');
+ progress.innerHTML='<div class="route-progress-copy"><strong>Мой маршрут</strong><span data-route-progress-text>0% · 0 из 41 дней</span></div><div class="route-progress-track" role="progressbar" aria-label="Прогресс 41-дневного маршрута" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>';
+ nav.insertAdjacentElement('afterend',progress);
+ function refreshProgress(){
+  const done=Object.values(window.diaryState?.day?.done||{}).filter(Boolean).length;
+  const percent=Math.round(done/41*100);
+  progress.querySelector('[data-route-progress-text]').textContent=percent+'% · '+done+' из 41 дней';
+  progress.querySelector('[role=progressbar]').setAttribute('aria-valuenow',String(percent));
+  progress.querySelector('i').style.width=percent+'%';
+ }
+ refreshProgress();window.addEventListener('diary:saved',refreshProgress);
+ const heroBottom=document.querySelector('.hero-bottom');
+ if(heroBottom&&!document.getElementById('openDiaryTour')){
+  const help=document.createElement('button');help.type='button';help.id='openDiaryTour';help.className='light-button tour-reopen';help.textContent='Как пользоваться дневником';
+  heroBottom.append(help);
+ }
+ const overlay=document.createElement('div');overlay.className='diary-tour-overlay';overlay.id='diaryTour';overlay.hidden=true;
+ overlay.innerHTML='<section class="diary-tour" role="dialog" aria-modal="true" aria-labelledby="diaryTourTitle"><button type="button" class="diary-tour-close" aria-label="Закрыть">×</button><span class="eyebrow">ТВОЙ ЛИЧНЫЙ МАРШРУТ</span><h2 id="diaryTourTitle">Начни с точки А</h2><p class="diary-tour-lead">Это пространство, чтобы спокойно увидеть свою жизнь целиком, выбрать важное и двигаться небольшими шагами. Здесь не нужно успевать всё сразу.</p><div class="diary-tour-steps"><article><b>01</b><strong>Зафиксируй исходную точку</strong><span>Начни с главной страницы и инвентаризации направлений.</span></article><article><b>02</b><strong>Выбирай один следующий шаг</strong><span>Открывай задания на 41 день, планируй дела и отмечай то, что получилось.</span></article><article><b>03</b><strong>Возвращайся к своим наблюдениям</strong><span>Ответы сохраняются на этом устройстве. В любой момент можно продолжить или сделать паузу.</span></article></div><div class="diary-tour-actions"><button type="button" class="outline-button" data-tour-close>Позже</button><button type="button" class="primary-button" data-tour-start>Начать с инвентаризации →</button></div><small>Это не экзамен и не гонка. Пропущенный день не обнуляет твой путь.</small></section>';
+ document.body.append(overlay);
+ function closeTour(){overlay.hidden=true;try{localStorage.setItem(tourKey,'1')}catch(e){}}
+ function openTour(){overlay.hidden=false;overlay.querySelector('.diary-tour-close').focus()}
+ overlay.querySelectorAll('.diary-tour-close,[data-tour-close]').forEach(b=>b.addEventListener('click',closeTour));
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeTour()});
+ overlay.querySelector('[data-tour-start]').addEventListener('click',()=>{closeTour();window.diaryShowView?.('directions')});
+ document.getElementById('openDiaryTour')?.addEventListener('click',openTour);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeTour()});
+ let seen=false;try{seen=localStorage.getItem(tourKey)==='1'}catch(e){}
+ if(!seen)setTimeout(openTour,450);
+ // Secondary, information-heavy panels can be folded without removing their data.
+ const foldTargets=[
+  ['.culture-rhythm','Ритм культурной программы'],
+  ['.daughter-prompts','Вопросы для разговора'],
+  ['.daughter-challenges','Совместные челленджи'],
+  ['.health-privacy','Пояснения о показателях здоровья'],
+  ['.health-trend','Динамика показателей']
+ ];
+ foldTargets.forEach(([selector,label])=>{
+  document.querySelectorAll(selector).forEach((panel,index)=>{
+   if(panel.dataset.foldReady)return;
+   panel.dataset.foldReady='1';
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='fold-toggle';toggle.textContent='Свернуть: '+label;toggle.setAttribute('aria-expanded','true');
+   panel.insertAdjacentElement('beforebegin',toggle);
+   toggle.addEventListener('click',()=>{const folded=panel.hidden;panel.hidden=!folded;toggle.textContent=(folded?'Свернуть: ':'Развернуть: ')+label;toggle.setAttribute('aria-expanded',String(folded))});
+  });
+ });
+})();
