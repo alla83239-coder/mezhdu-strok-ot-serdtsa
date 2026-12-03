@@ -74,6 +74,9 @@ function renderService(){
  host.textContent=service.title;
  $("#serviceBreadcrumb").textContent=service.title;
  $("#serviceIntro").textContent=service.intro;
+ document.title=service.title+" · Услуга · Между строк";
+ const description=document.querySelector("meta[name=description]");
+ if(description)description.content=service.short||service.intro;
  $("#serviceIncludes").innerHTML=service.includes.map(item=>"<li>"+esc(item)+"</li>").join("");
  $("#serviceFormat").textContent=service.format;
  $("#serviceDuration").textContent="Длительность: "+service.duration;
