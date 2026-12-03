@@ -368,3 +368,7 @@ body{padding-bottom:82px}
 
 /* V3 layout placement: keep the progress strip in the content column */
 .route-progress{grid-column:2;grid-row:2}main{grid-row:3}@media(max-width:850px){.route-progress{grid-column:1;grid-row:3}main{grid-row:4}}
+
+/* FIX: no stretched empty grid row between route progress and page content */
+@media(min-width:851px){.app-shell{grid-template-rows:auto auto 1fr}.main-nav{grid-row:1 / span 3} .route-progress{grid-column:2;grid-row:2}main{grid-column:2;grid-row:3}}
+@media(max-width:850px){.app-shell{grid-template-rows:auto auto auto 1fr}.hero{grid-column:1;grid-row:1}.main-nav{grid-column:1;grid-row:2}.route-progress{grid-column:1;grid-row:3}main{grid-column:1;grid-row:4}}
