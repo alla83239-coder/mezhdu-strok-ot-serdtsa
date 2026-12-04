@@ -420,3 +420,36 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   });
  });
 })();
+
+// Personal reflection: manifestation intentions and dream journal
+(function(){
+ const s=window.diaryState;if(!s)return;
+ s.manifestations=Array.isArray(s.manifestations)?s.manifestations:[];
+ s.dreams=Array.isArray(s.dreams)?s.dreams:[];
+ const $=id=>document.getElementById(id);
+ const val=id=>$(id)?.value?.trim()||'';
+ const esc=v=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const today=new Date().toISOString().slice(0,10);
+ if($('dreamDate')&&!$('dreamDate').value)$('dreamDate').value=today;
+ function render(){
+  const m=$('manifestationEntries'),d=$('dreamEntries');if(!m||!d)return;
+  m.innerHTML=s.manifestations.length?s.manifestations.slice().reverse().map((x,i)=>'<article class="journal-entry"><div class="journal-entry-head"><strong>'+esc(x.date)+'</strong><button class="text-button" data-delete-manifest="'+esc(x.id)+'">Удалить</button></div><p><b>Установка:</b> '+esc(x.label)+'</p><p><b>Факты:</b> '+esc(x.facts)+'</p><p><b>Новая формулировка:</b> '+esc(x.reframe)+'</p><p><b>Намерение:</b> '+esc(x.wish)+'</p><p><b>Состояние:</b> '+esc(x.state)+'</p><p><b>Ближайший шаг:</b> '+esc(x.action)+'</p></article>').join(''):'<p class="journal-empty">Записей пока нет. Можно начать с одной мысли, которую хочется пересмотреть.</p>';
+  d.innerHTML=s.dreams.length?s.dreams.slice().reverse().map(x=>'<article class="journal-entry"><div class="journal-entry-head"><strong>'+esc(x.date)+'</strong><button class="text-button" data-delete-dream="'+esc(x.id)+'">Удалить</button></div><p><b>Качество:</b> '+esc(x.quality||'не отмечено')+' · <b>Осознанность:</b> '+esc(x.lucidity||'не отмечено')+'</p><p><b>Сюжет:</b> '+esc(x.story)+'</p><p><b>Чувства:</b> '+esc(x.feelings)+'</p><p><b>Ассоциации:</b> '+esc(x.associations)+'</p></article>').join(''):'<p class="journal-empty">Здесь будут собираться записи о снах и личных ассоциациях.</p>';
+ }
+ $('saveManifestation')?.addEventListener('click',()=>{
+  const entry={id:Date.now().toString(36),date:today,label:val('manifestLabel'),facts:val('manifestFacts'),reframe:val('manifestReframe'),wish:val('manifestWish'),state:val('manifestState'),action:val('manifestAction')};
+  if(!Object.values(entry).some((v,i)=>i>1&&v)){ $('manifestSaveStatus').textContent='Добавь хотя бы одну запись.';return;}
+  s.manifestations.push(entry);window.diarySaveNow?.();render();['manifestLabel','manifestFacts','manifestReframe','manifestWish','manifestState','manifestAction'].forEach(id=>$(id).value='');$('manifestSaveStatus').textContent='Запись сохранена.';
+ });
+ $('saveDream')?.addEventListener('click',()=>{
+  const entry={id:Date.now().toString(36),date:val('dreamDate')||today,quality:val('dreamQuality'),story:val('dreamStory'),feelings:val('dreamFeelings'),associations:val('dreamAssociations'),lucidity:val('dreamLucidity')};
+  if(!entry.story&&!entry.feelings&&!entry.associations){$('dreamSaveStatus').textContent='Добавь хотя бы одну деталь сна.';return;}
+  s.dreams.push(entry);window.diarySaveNow?.();render();['dreamStory','dreamFeelings','dreamAssociations'].forEach(id=>$(id).value='');$('dreamQuality').value='';$('dreamLucidity').value='';$('dreamDate').value=today;$('dreamSaveStatus').textContent='Сон сохранён.';
+ });
+ document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-delete-manifest]'),d=e.target.closest('[data-delete-dream]');
+  if(m&&confirm('Удалить эту запись?')){s.manifestations=s.manifestations.filter(x=>x.id!==m.dataset.deleteManifest);window.diarySaveNow?.();render();}
+  if(d&&confirm('Удалить эту запись о сне?')){s.dreams=s.dreams.filter(x=>x.id!==d.dataset.deleteDream);window.diarySaveNow?.();render();}
+ });
+ render();window.addEventListener('diary:saved',render);
+})();
