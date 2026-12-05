@@ -522,3 +522,37 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   $('clearChat')?.addEventListener('click',()=>{if(confirm('Очистить историю этого диалога?')){s.aiChat.messages=[];window.diarySaveNow?.();render();}});
  render();
 })();
+
+/* Robust delegated handler for the persistent assistant launcher.
+   This deliberately does not depend on the messenger IIFE's local showView function. */
+document.addEventListener('click',function(event){
+ const launcher=event.target&&event.target.closest?event.target.closest('#openAssistantAnywhere'):null;
+ if(!launcher)return;
+ event.preventDefault();
+ event.stopPropagation();
+ const target=document.getElementById('view-ai-assistant');
+ if(!target){window.alert('Раздел помощника не найден. Обнови страницу; если ошибка повторится, сообщи нам.');return;}
+ const active=document.querySelector('.view.active');
+ const section=active?(active.querySelector('.view-heading h2, h2')?.textContent?.trim()||active.id.replace('view-','')):'Текущий раздел';
+ const entries=[];
+ if(active)active.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select').forEach(el=>{
+  if(!el.id||el.closest('.chat-shell'))return;
+  const value=String(el.value||'').trim();
+  if(value)entries.push({label:el.labels?.[0]?.textContent?.trim()||el.getAttribute('aria-label')||el.placeholder||el.id,value:value.slice(0,1200)});
+ });
+ if(window.diaryState){
+  window.diaryState.aiChat=window.diaryState.aiChat||{assistant:'psychologist',messages:[]};
+  window.diaryState.aiChat.context={section,entries:entries.slice(0,30)};
+  window.diarySaveNow?.();
+ }
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===target));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='ai-assistant'));
+ const strip=document.getElementById('chatContextStrip');
+ if(strip)strip.textContent='Раздел: '+section+'. Найдено заполненных полей: '+entries.length+'. Контекст будет добавлен к сообщению только после твоего согласия.';
+ const input=document.getElementById('chatInput');
+ if(input&&!input.value&&entries.length){
+  input.value='Помоги разобрать мои записи из раздела «'+section+'».\\n\\n'+entries.map(x=>x.label+': '+x.value).join('\\n');
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(input)input.focus({preventScroll:true});
+},true);
