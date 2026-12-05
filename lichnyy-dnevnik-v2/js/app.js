@@ -505,6 +505,12 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  $('chatForm')?.addEventListener('submit',e=>{
   e.preventDefault();const input=$('chatInput'),text=input?.value.trim();if(!text)return;
   add('user',text);input.value='';
+  const relationshipGoal=role==='business'&&/(отношен|партнёр|партнер|любов|близост|взаимност)/i.test(text);
+  if(relationshipGoal){
+   role='coach';s.aiChat.assistant=role;reset();add('user',text);
+   add('assistant','Похоже, сейчас речь не о бизнес-задаче, а о личной цели. Я переключу тебя на коуча: вместе сформулируем, каких отношений ты хочешь, какие условия для тебя важны и какие шаги зависят от тебя.');
+   render();window.diarySaveNow?.();return;
+  }
   if(role==='therapist'&&urgent(text)){
    add('assistant','В сообщении есть симптом, который может требовать срочной медицинской оценки. Не продолжай разбор в дневнике: обратись за экстренной медицинской помощью по местному номеру экстренных служб. Я не могу оценить срочность дистанционно.');
   }else if(!s.aiChat.started){
