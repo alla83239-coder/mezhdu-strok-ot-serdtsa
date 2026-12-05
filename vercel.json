@@ -3,5 +3,8 @@
     "api/chat.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "regions": [
+    "fra1"
+  ]
 }
