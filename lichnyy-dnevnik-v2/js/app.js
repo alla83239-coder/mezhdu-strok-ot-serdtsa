@@ -503,7 +503,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   if(role==='therapist')ending='\n\n**Краткая запись для врача**\nСобери из ответов дату начала, частоту, выраженность симптомов, сопутствующие признаки и принимаемые лекарства. Возьми эту запись на приём. Не меняй лечение самостоятельно.';
   return 'Мы завершили последовательный разбор. Ниже собраны твои ответы — это не оценка и не готовый диагноз, а удобная запись для дальнейшей работы.\n\n'+lines+ending;
  }
- $('chatForm')?.addEventListener('submit',e=>{
+ document.addEventListener('submit',e=>{if(e.target?.id!=='chatForm')return;
   e.preventDefault();const input=$('chatInput'),text=input?.value.trim();if(!text)return;
   add('user',text);input.value='';
   const relationshipGoal=role==='business'&&/(отношен|партнёр|партнер|любов|близост|взаимност)/i.test(text);
@@ -531,3 +531,14 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  $('clearChat')?.addEventListener('click',()=>{if(confirm('Начать новый диалог? Текущая переписка будет очищена.')){reset();window.diarySaveNow?.();render();}});
  render();
 })();
+
+
+/* Reliable delegated controls for the assistant: works after view switches too. */
+document.addEventListener('click',e=>{
+ const opener=e.target.closest('#openAssistantAnywhere');
+ if(!opener)return;
+ e.preventDefault();
+ if(typeof window.diaryShowView==='function')window.diaryShowView('ai-assistant');
+ else {document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-ai-assistant'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='ai-assistant'));window.scrollTo({top:0,behavior:'smooth'});}
+ setTimeout(()=>document.getElementById('chatInput')?.focus(),80);
+});
