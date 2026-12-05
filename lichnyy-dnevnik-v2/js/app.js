@@ -497,9 +497,9 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   const r=roles[role],answers=s.aiChat.answers||[];
   const labels=r.steps;
   const lines=answers.map((a,i)=>(i+1)+'. '+labels[i]+'\n'+a).join('\n\n');
-  let ending='\\n\\n**Итог разбора**\\nМы прошли основные вопросы. Посмотри на свои ответы: что в них кажется самым важным?\\n\\n**Следующий шаг**\\n'+(answers[answers.length-1]||'Выбери одно небольшое действие, которое зависит от тебя.');
-  if(role==='therapist')ending='\\n\\n**Краткая запись для врача**\\nСобери из ответов дату начала, частоту, выраженность симптомов, сопутствующие признаки и принимаемые лекарства. Возьми эту запись на приём. Не меняй лечение самостоятельно.';
-  return 'Мы завершили последовательный разбор. Ниже собраны твои ответы — это не оценка и не готовый диагноз, а удобная запись для дальнейшей работы.\\n\\n'+lines+ending;
+  let ending='\n\n**Итог разбора**\nМы прошли основные вопросы. Посмотри на свои ответы: что в них кажется самым важным?\n\n**Следующий шаг**\n'+(answers[answers.length-1]||'Выбери одно небольшое действие, которое зависит от тебя.');
+  if(role==='therapist')ending='\n\n**Краткая запись для врача**\nСобери из ответов дату начала, частоту, выраженность симптомов, сопутствующие признаки и принимаемые лекарства. Возьми эту запись на приём. Не меняй лечение самостоятельно.';
+  return 'Мы завершили последовательный разбор. Ниже собраны твои ответы — это не оценка и не готовый диагноз, а удобная запись для дальнейшей работы.\n\n'+lines+ending;
  }
  $('chatForm')?.addEventListener('submit',e=>{
   e.preventDefault();const input=$('chatInput'),text=input?.value.trim();if(!text)return;
@@ -515,7 +515,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
    const r=roles[role],idx=Number(s.aiChat.stage)||0;
    s.aiChat.answers=s.aiChat.answers||[];s.aiChat.answers[idx]=text;
    const next=idx+1;s.aiChat.stage=next;
-   if(next<r.steps.length)add('assistant','Спасибо, я учла ответ. Давай перейдём дальше.\\n\\n**Вопрос '+(next+1)+' из '+r.steps.length+'.** '+r.steps[next]);
+   if(next<r.steps.length)add('assistant','Спасибо, я учла ответ. Давай перейдём дальше.\n\n**Вопрос '+(next+1)+' из '+r.steps.length+'.** '+r.steps[next]);
    else add('assistant',makeSummary());
   }
   window.diarySaveNow?.();render();
