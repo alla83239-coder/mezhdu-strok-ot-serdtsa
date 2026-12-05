@@ -498,8 +498,9 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   $('chatConnectionNote').textContent='Помощник готовит ответ…';
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assistant:role,context:s.aiChat.context||null,messages:s.aiChat.messages.map(m=>({role:m.role,content:m.text}))})});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   const data=await response.json(),answer=data.reply||data.message||data.output_text;
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error((data.error||data.message||'HTTP '+response.status)+' (код '+response.status+')');
+   const answer=data.reply||data.message||data.output_text;
    if(!answer)throw new Error('Сервер не вернул текст ответа.');
    s.aiChat.messages.push({role:'assistant',text:String(answer),at:new Date().toISOString()});window.diarySaveNow?.();$('chatConnectionNote').textContent='Ответ получен. История сохранена в этом браузере.';render();
   }catch(err){$('chatConnectionNote').textContent='Не удалось получить ответ от AI-сервера: '+err.message+'. Твоё сообщение осталось в истории.';}
