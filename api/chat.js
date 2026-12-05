@@ -22,6 +22,12 @@ function send(res, status, data) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
+  if (req.method === "GET") {
+    if (origin && origin !== ALLOWED_ORIGIN) return send(res, 403, { error: "Origin not allowed." });
+    const provider = process.env.AI_PROVIDER || "deepseek";
+    const configured = provider === "deepseek" ? !!process.env.DEEPSEEK_API_KEY : provider === "qwen" ? !!(process.env.QWEN_API_KEY && process.env.QWEN_BASE_URL) : false;
+    return send(res, 200, { ok: true, provider, configured, model: process.env.AI_MODEL || (provider === "deepseek" ? "deepseek-flash" : "qwen-plus") });
+  }
   if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: "Origin not allowed." });
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
