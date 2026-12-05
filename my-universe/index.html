@@ -355,7 +355,7 @@ renderAll();
   controls.append(prev,count,next);
   panel.insertBefore(nav,head.nextSibling);panel.insertBefore(stage,nav.nextSibling);panel.appendChild(controls);
   let current=0;
-  function go(n){
+  function go(n,scroll=true){
    current=Math.max(0,Math.min(screens.length-1,n));
    screens.forEach((screen,i)=>{screen.hidden=i!==current;screen.setAttribute('aria-hidden',i===current?'false':'true')});
    [...nav.children].forEach((tab,i)=>{tab.classList.toggle('active',i===current);tab.setAttribute('aria-current',i===current?'step':'false')});
@@ -363,10 +363,10 @@ renderAll();
    prev.disabled=current===0;next.disabled=current===screens.length-1;
    prev.style.opacity=prev.disabled?'.4':'1';next.style.opacity=next.disabled?'.4':'1';
    nav.querySelector('.screen-tab.active')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
-   panel.scrollIntoView({block:'start',behavior:'smooth'});
+   if(scroll)panel.scrollIntoView({block:'start',behavior:'smooth'});
   }
   prev.addEventListener('click',()=>go(current-1));next.addEventListener('click',()=>go(current+1));
-  panel.dataset.screensReady='1';go(0);
+  panel.dataset.screensReady='1';go(0,false);
  });
 })();
 </script></body></html>
