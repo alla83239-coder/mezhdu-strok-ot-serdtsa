@@ -474,17 +474,18 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  const s=window.diaryState;if(!s)return;
  s.aiChat=s.aiChat||{assistant:'psychologist',messages:[]};
  const roles={
-  psychologist:{name:'Психолог',status:'Бережный разбор без диагнозов',intro:'Здравствуйте. Я помогу спокойно разобрать то, что сейчас занимает ваши мысли. Можете рассказать о ситуации или вставить запись из дневника.',avatar:'psych'},
-  business:{name:'Бизнес-тренер',status:'Стратегия, проекты и практические решения',intro:'Здравствуйте. Давайте посмотрим на задачу как на проект: цель, аудитория, ресурсы, ограничения и ближайшие проверяемые шаги.',avatar:'business'},
-  coach:{name:'Коуч',status:'Цели, выбор и движение вперёд',intro:'Здравствуйте. Я помогу прояснить, чего вы хотите, что сейчас мешает и какой следующий шаг будет действительно вашим.',avatar:'coach'}
+  psychologist:{name:'Психолог',status:'Бережный разбор без диагнозов',intro:'Здравствуйте. Я помогу спокойно разобрать то, что сейчас занимает ваши мысли. Можете рассказать о ситуации или вставить запись из дневника.',avatar:'psych',disclaimer:'Помогаю исследовать чувства, мысли и привычные реакции. Не ставлю диагнозы и не заменяю психотерапию или кризисную помощь.'},
+  business:{name:'Бизнес-тренер',status:'Стратегия, проекты и практические решения',intro:'Здравствуйте. Давайте посмотрим на задачу как на проект: цель, аудитория, ресурсы, ограничения и ближайшие проверяемые шаги.',avatar:'business',disclaimer:'Помогаю структурировать идеи, оценивать ресурсы и планировать действия. Финансовые и юридические решения требуют отдельной профессиональной проверки.'},
+  coach:{name:'Коуч',status:'Цели, выбор и движение вперёд',intro:'Здравствуйте. Я помогу прояснить, чего вы хотите, что сейчас мешает и какой следующий шаг будет действительно вашим.',avatar:'coach',disclaimer:'Помогаю прояснять цели и находить собственные решения. Не навязываю выбор и не обещаю гарантированных результатов.'},
+  therapist:{name:'Врач-терапевт',status:'Самочувствие и медицинская навигация',intro:'Здравствуйте. Опишите, что беспокоит, как давно это началось и что изменилось. Я помогу систематизировать симптомы, объяснить общую медицинскую информацию и подготовить вопросы для очного приёма.',avatar:'therapist',disclaimer:'Медицинский помощник для общей информации и подготовки к приёму. Не ставит диагноз, не назначает и не отменяет лекарства. При внезапной сильной боли в груди, выраженной одышке, потере сознания, признаках инсульта или другом угрожающем состоянии нужна срочная медицинская помощь.'}
  };
  const $=id=>document.getElementById(id),esc=v=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  let role=s.aiChat.assistant in roles?s.aiChat.assistant:'psychologist';
  function render(){
-  const r=roles[role],name=$('chatAssistantName'),status=$('chatAssistantStatus'),av=$('chatAvatar'),msgs=$('chatMessages');
-  if(name)name.textContent=r.name;if(status)status.textContent=r.status;
+  const r=roles[role],name=$('chatAssistantName'),status=$('chatAssistantStatus'),av=$('chatAvatar'),msgs=$('chatMessages'),disc=$('chatRoleDisclaimer');
+  if(name)name.textContent=r.name;if(status)status.textContent=r.status;if(disc)disc.innerHTML='<strong>Важно.</strong> '+esc(r.disclaimer);
   document.querySelectorAll('.assistant-choice').forEach(b=>b.classList.toggle('active',b.dataset.assistant===role));
-  if(av)av.className='chat-avatar-mini avatar-'+r.avatar;
+  if(av){av.className='chat-avatar-mini avatar-'+r.avatar;const choice=document.querySelector('[data-assistant="'+role+'"] .assistant-avatar');if(choice)av.innerHTML=choice.innerHTML;}
   if(msgs){const list=s.aiChat.messages||[];msgs.innerHTML=(list.length?list.map(m=>'<div class="chat-bubble '+(m.role==='user'?'user-bubble':'assistant-bubble')+'">'+esc(m.text)+'</div>').join(''):'<div class="chat-bubble assistant-bubble">'+esc(r.intro)+'</div>');msgs.scrollTop=msgs.scrollHeight;}
  }
  document.querySelectorAll('[data-assistant]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.assistant;s.aiChat.assistant=role;s.aiChat.messages=[];window.diarySaveNow?.();render();}));
@@ -496,13 +497,28 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   if(!endpoint){$('chatConnectionNote').textContent='Сообщение сохранено в истории этого браузера, но AI-сервер ещё не подключён. Ответ не сгенерирован. Следующий технический шаг — настроить защищённый серверный endpoint и ключ провайдера вне репозитория.';return;}
   $('chatConnectionNote').textContent='Помощник готовит ответ…';
   try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assistant:role,messages:s.aiChat.messages.map(m=>({role:m.role,content:m.text}))})});
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assistant:role,context:s.aiChat.context||null,messages:s.aiChat.messages.map(m=>({role:m.role,content:m.text}))})});
    if(!response.ok)throw new Error('HTTP '+response.status);
    const data=await response.json(),answer=data.reply||data.message||data.output_text;
    if(!answer)throw new Error('Сервер не вернул текст ответа.');
    s.aiChat.messages.push({role:'assistant',text:String(answer),at:new Date().toISOString()});window.diarySaveNow?.();$('chatConnectionNote').textContent='Ответ получен. История сохранена в этом браузере.';render();
   }catch(err){$('chatConnectionNote').textContent='Не удалось получить ответ от AI-сервера: '+err.message+'. Твоё сообщение осталось в истории.';}
  });
- $('clearChat')?.addEventListener('click',()=>{if(confirm('Очистить историю этого диалога?')){s.aiChat.messages=[];window.diarySaveNow?.();render();}});
+ function currentContext(){
+  const active=document.querySelector('.view.active');if(!active)return {section:'Не определён',entries:[]};
+  const heading=active.querySelector('.view-heading h2, h2'),section=heading?.textContent?.trim()||active.id.replace('view-','');
+  const entries=[];
+  active.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select').forEach(el=>{
+   if(!el.id||el.id==='chatInput'||el.closest('.chat-shell'))return;
+   const value=(el.value||'').trim();if(value)entries.push({label:el.labels?.[0]?.textContent?.trim()||el.getAttribute('aria-label')||el.placeholder||el.id,value:value.slice(0,1200)});
+  });
+  return {section,entries:entries.slice(0,30)};
+ }
+ $('openAssistantAnywhere')?.addEventListener('click',()=>{
+  const ctx=currentContext();s.aiChat.context=ctx;showView('ai-assistant');
+  const strip=$('chatContextStrip');if(strip)strip.textContent='Раздел: '+ctx.section+'. Найдено заполненных полей: '+ctx.entries.length+'. Контекст будет добавлен только к сообщению после твоего согласия.';
+  const input=$('chatInput');if(input&&!input.value){const summary=ctx.entries.map(x=>x.label+': '+x.value).join('\\n');input.value=summary?'Помоги разобрать мои записи из раздела «'+ctx.section+'».\\n\\n'+summary:'';input.focus();}
+ });
+  $('clearChat')?.addEventListener('click',()=>{if(confirm('Очистить историю этого диалога?')){s.aiChat.messages=[];window.diarySaveNow?.();render();}});
  render();
 })();
