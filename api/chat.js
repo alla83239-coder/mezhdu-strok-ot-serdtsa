@@ -29,6 +29,8 @@ module.exports = async function handler(req, res) {
     return send(res, 200, { ok: true, provider, configured, model: process.env.AI_MODEL || (provider === "deepseek" ? "deepseek-flash" : "qwen-plus") });
   }
   if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: "Origin not allowed." });
+  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
