@@ -469,102 +469,57 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  render();window.addEventListener('diary:saved',render);
 })();
 
-/* Private messenger UI. Offline guided assistant; no external model or API calls. */
+/* Private messenger UI. Offline, step-by-step guided workflows; no external model or API calls. */
 (function(){
  const s=window.diaryState;if(!s)return;
- s.aiChat=s.aiChat||{assistant:'psychologist',messages:[]};
+ s.aiChat=s.aiChat||{assistant:'psychologist',messages:[],stage:0,answers:[]};
  const roles={
-  psychologist:{name:'Психолог',status:'Бережный разбор без диагнозов',intro:'Здравствуйте. Я помогу спокойно разобрать то, что сейчас занимает ваши мысли. Можете рассказать о ситуации или вставить запись из дневника.',avatar:'psych',disclaimer:'Помогаю исследовать чувства, мысли и привычные реакции. Не ставлю диагнозы и не заменяю психотерапию или кризисную помощь.'},
-  business:{name:'Бизнес-тренер',status:'Стратегия, проекты и практические решения',intro:'Здравствуйте. Давайте посмотрим на задачу как на проект: цель, аудитория, ресурсы, ограничения и ближайшие проверяемые шаги.',avatar:'business',disclaimer:'Помогаю структурировать идеи, оценивать ресурсы и планировать действия. Финансовые и юридические решения требуют отдельной профессиональной проверки.'},
-  coach:{name:'Коуч',status:'Цели, выбор и движение вперёд',intro:'Здравствуйте. Я помогу прояснить, чего вы хотите, что сейчас мешает и какой следующий шаг будет действительно вашим.',avatar:'coach',disclaimer:'Помогаю прояснять цели и находить собственные решения. Не навязываю выбор и не обещаю гарантированных результатов.'},
-  therapist:{name:'Врач-терапевт',status:'Самочувствие и медицинская навигация',intro:'Здравствуйте. Опишите, что беспокоит, как давно это началось и что изменилось. Я помогу систематизировать симптомы, объяснить общую медицинскую информацию и подготовить вопросы для очного приёма.',avatar:'therapist',disclaimer:'Медицинский помощник для общей информации и подготовки к приёму. Не ставит диагноз, не назначает и не отменяет лекарства. При внезапной сильной боли в груди, выраженной одышке, потере сознания, признаках инсульта или другом угрожающем состоянии нужна срочная медицинская помощь.'}
+  psychologist:{name:'Психолог',status:'Бережный разбор чувств и отношений',avatar:'psych',disclaimer:'Помогаю исследовать чувства, мысли и привычные реакции. Не ставлю диагнозы и не заменяю психотерапию или кризисную помощь.',intro:'Давай спокойно разберём ситуацию. Здесь не нужно подбирать правильные слова — можно отвечать так, как получается.',steps:['Что произошло? Опиши ситуацию своими словами — только настолько подробно, насколько комфортно.','Что ты почувствовала в тот момент и что чувствуешь сейчас?','Что в этой ситуации является фактом, а что пока твоим предположением или опасением?','Что для тебя здесь особенно важно: потребность, ожидание или личная граница?','Какой небольшой шаг поможет тебе поддержать себя сейчас?']},
+  business:{name:'Бизнес-тренер',status:'Проекты, стратегия и практические решения',avatar:'business',disclaimer:'Помогаю структурировать идеи, оценивать ресурсы и планировать действия. Финансовые и юридические решения требуют отдельной профессиональной проверки.',intro:'Разложим идею на понятные части и найдём первый проверяемый шаг. Необязательно иметь готовый бизнес-план.',steps:['Какую идею или задачу ты хочешь проработать?','Для кого предназначен продукт или услуга? Чью проблему или потребность он решает?','Какой результат ты хочешь получить и как поймёшь, что он достигнут?','Какие ресурсы уже есть: время, навыки, команда, материалы, деньги? Чего не хватает?','Какой небольшой тест можно провести в ближайшую неделю без крупных затрат?']},
+  coach:{name:'Коуч',status:'Цели, выбор и движение вперёд',avatar:'coach',disclaimer:'Помогаю прояснять цели и находить собственные решения. Не навязываю выбор и не обещаю гарантированных результатов.',intro:'Начнём с того, что действительно важно тебе. Не будем торопиться с решениями и требовать от себя слишком многого.',steps:['Какой вопрос, цель или выбор ты хочешь сейчас прояснить?','Почему это важно именно сейчас? Что изменится, если ситуация сдвинется?','Что уже пробовала делать и что из этого сработало хотя бы немного?','Что мешает двигаться дальше и на что ты реально можешь повлиять?','Какое конкретное действие на 15–20 минут ты готова сделать следующим?']},
+  therapist:{name:'Врач-терапевт',status:'Самочувствие и медицинская навигация',avatar:'therapist',disclaimer:'Помогаю систематизировать симптомы и подготовить вопросы врачу. Не ставлю диагнозы, не назначаю и не отменяю лекарства. При угрожающем состоянии нужна срочная медицинская помощь.',intro:'Я помогу собрать информацию о самочувствии, чтобы её было проще оценить вместе с врачом. Это не заменяет медицинский осмотр.',steps:['Что именно тебя беспокоит? Опиши симптомы своими словами.','Когда это началось, как часто повторяется и меняется ли со временем?','Насколько выражено состояние и что усиливает или облегчает симптомы?','Есть ли другие симптомы, известные заболевания или лекарства, которые ты принимаешь?','Что важно уточнить у врача? Сформулируем краткую запись для приёма.']}
  };
  const $=id=>document.getElementById(id),esc=v=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  let role=s.aiChat.assistant in roles?s.aiChat.assistant:'psychologist';
+ function reset(){s.aiChat.messages=[];s.aiChat.stage=0;s.aiChat.answers=[];s.aiChat.started=false;}
+ function add(roleName,text){s.aiChat.messages.push({role:roleName,text,at:new Date().toISOString()});}
  function render(){
   const r=roles[role],name=$('chatAssistantName'),status=$('chatAssistantStatus'),av=$('chatAvatar'),msgs=$('chatMessages'),disc=$('chatRoleDisclaimer');
   if(name)name.textContent=r.name;if(status)status.textContent=r.status;if(disc)disc.innerHTML='<strong>Важно.</strong> '+esc(r.disclaimer);
   document.querySelectorAll('.assistant-choice').forEach(b=>b.classList.toggle('active',b.dataset.assistant===role));
   if(av){av.className='chat-avatar-mini avatar-'+r.avatar;const choice=document.querySelector('[data-assistant="'+role+'"] .assistant-avatar');if(choice)av.innerHTML=choice.innerHTML;}
-  if(msgs){const list=s.aiChat.messages||[];msgs.innerHTML=(list.length?list.map(m=>'<div class="chat-bubble '+(m.role==='user'?'user-bubble':'assistant-bubble')+'">'+esc(m.text)+'</div>').join(''):'<div class="chat-bubble assistant-bubble">'+esc(r.intro)+'</div>');msgs.scrollTop=msgs.scrollHeight;}
+  if(msgs){const list=s.aiChat.messages||[];msgs.innerHTML=(list.length?list.map(m=>'<div class="chat-bubble '+(m.role==='user'?'user-bubble':'assistant-bubble')+'">'+esc(m.text).replace(/\n/g,'<br>')+'</div>').join(''):'<div class="chat-bubble assistant-bubble">'+esc(r.intro)+'</div>');msgs.scrollTop=msgs.scrollHeight;}
+  const note=$('chatConnectionNote');if(note)note.textContent='Автономный пошаговый сценарий: ответы остаются в истории дневника на этом устройстве. Внешние AI-сервисы не используются.';
  }
- document.querySelectorAll('[data-assistant]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.assistant;s.aiChat.assistant=role;s.aiChat.messages=[];window.diarySaveNow?.();render();}));
- function localReply(role,text,context){
-  const intro={
-   psychologist:'Давай разберём это бережно, без поспешных выводов. Я не могу определить за тебя, что ты чувствуешь, но могу помочь заметить важное.',
-   business:'Давай посмотрим на это как на рабочую задачу: отделим идею от предположений и найдём ближайший проверяемый шаг.',
-   coach:'Давай не будем требовать от себя немедленного решения. Сначала проясним, чего ты хочешь и на что можешь повлиять.',
-   therapist:'Я помогу структурировать информацию о самочувствии и подготовить вопросы врачу. По переписке нельзя надёжно поставить диагноз или назначить лечение.'
-  };
-  const questions={
-   psychologist:['Что в этой ситуации задело тебя сильнее всего?','Какие чувства ты замечаешь — и что является фактом, а что предположением?','Какая твоя потребность сейчас остаётся неудовлетворённой?','Какой бережный шаг или граница могли бы поддержать тебя?'],
-   business:['Какой конкретный результат ты хочешь получить и к какому сроку?','Кто твой клиент или пользователь и какую его задачу решает идея?','Какие ресурсы уже есть, а чего пока не хватает?','Какой самый маленький тест можно провести без крупных затрат?'],
-   coach:['Чего ты хочешь на самом деле, если убрать ожидания окружающих?','Что сейчас находится под твоим контролем, а что нет?','Что мешает сделать первый шаг: нехватка ясности, ресурсов или страх?','Какое действие займёт не больше 15–20 минут?'],
-   therapist:['Когда началось состояние и как оно менялось?','Какие именно симптомы ты замечаешь, как часто и насколько они выражены?','Есть ли сопутствующие симптомы, хронические заболевания или принимаемые лекарства?','Что важно сообщить врачу и какие вопросы задать на приёме?']
-  };
-  if(role==='therapist'&&/(боль в груди|не могу дышать|сильная одышка|потеря сознания|обморок|перекосило лицо|нарушилась речь|слабость в одной стороне|сильное кровотечение)/i.test(text))
-   return 'В твоём сообщении есть признак, который может требовать срочной медицинской оценки. Не жди ответа в дневнике: обратись за экстренной медицинской помощью по местному номеру экстренных служб. Я не могу оценить срочность дистанционно.';
-  const list=questions[role]||questions.psychologist;
-  const entries=context&&context.entries||[];
-  const contextLine=entries.length?'\n\nКонтекст из раздела «'+(context.section||'дневник')+'»:\n'+entries.map(x=>x.label+': '+x.value).join('\n').slice(0,1800):'';
-  return intro[role]+'\n\nПредлагаю начать с вопросов:\n'+list.map((q,i)=>(i+1)+'. '+q).join('\n')+contextLine+'\n\nВыбери один вопрос и ответь на него своими словами. Мы будем двигаться постепенно. Это автономный сценарный помощник: он не генерирует новые ответы как языковая модель.';
+ document.querySelectorAll('[data-assistant]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.assistant===role)return;role=b.dataset.assistant;s.aiChat.assistant=role;reset();window.diarySaveNow?.();render();}));
+ function urgent(text){return /(боль в груди|не могу дышать|сильная одышка|потеря сознания|обморок|перекосило лицо|нарушилась речь|слабость в одной стороне|сильное кровотечение)/i.test(text);}
+ function makeSummary(){
+  const r=roles[role],answers=s.aiChat.answers||[];
+  const labels=r.steps;
+  const lines=answers.map((a,i)=>(i+1)+'. '+labels[i]+'\n'+a).join('\n\n');
+  let ending='\\n\\n**Итог разбора**\\nМы прошли основные вопросы. Посмотри на свои ответы: что в них кажется самым важным?\\n\\n**Следующий шаг**\\n'+(answers[answers.length-1]||'Выбери одно небольшое действие, которое зависит от тебя.');
+  if(role==='therapist')ending='\\n\\n**Краткая запись для врача**\\nСобери из ответов дату начала, частоту, выраженность симптомов, сопутствующие признаки и принимаемые лекарства. Возьми эту запись на приём. Не меняй лечение самостоятельно.';
+  return 'Мы завершили последовательный разбор. Ниже собраны твои ответы — это не оценка и не готовый диагноз, а удобная запись для дальнейшей работы.\\n\\n'+lines+ending;
  }
  $('chatForm')?.addEventListener('submit',e=>{
   e.preventDefault();const input=$('chatInput'),text=input?.value.trim();if(!text)return;
-  s.aiChat.messages.push({role:'user',text,at:new Date().toISOString()});input.value='';
-  const answer=localReply(role,text,s.aiChat.context||null);
-  s.aiChat.messages.push({role:'assistant',text:answer,at:new Date().toISOString()});
-  window.diarySaveNow?.();$('chatConnectionNote').textContent='Ответ сформирован автономно по сценарию выбранного помощника. Никакие внешние AI-сервисы не используются.';render();
+  add('user',text);input.value='';
+  if(role==='therapist'&&urgent(text)){
+   add('assistant','В сообщении есть симптом, который может требовать срочной медицинской оценки. Не продолжай разбор в дневнике: обратись за экстренной медицинской помощью по местному номеру экстренных служб. Я не могу оценить срочность дистанционно.');
+  }else if(!s.aiChat.started){
+   s.aiChat.started=true;s.aiChat.stage=0;s.aiChat.answers=[];
+   const ctx=s.aiChat.context,entries=ctx?.entries||[];
+   const contextText=entries.length?'\n\nЯ вижу, что ты открыла помощника из раздела «'+ctx.section+'». Учту эти записи как исходный контекст, но не буду делать за тебя выводы.':'';
+   add('assistant',roles[role].intro+contextText+'\n\n**Вопрос 1 из '+roles[role].steps.length+'.** '+roles[role].steps[0]);
+  }else{
+   const r=roles[role],idx=Number(s.aiChat.stage)||0;
+   s.aiChat.answers=s.aiChat.answers||[];s.aiChat.answers[idx]=text;
+   const next=idx+1;s.aiChat.stage=next;
+   if(next<r.steps.length)add('assistant','Спасибо, я учла ответ. Давай перейдём дальше.\\n\\n**Вопрос '+(next+1)+' из '+r.steps.length+'.** '+r.steps[next]);
+   else add('assistant',makeSummary());
+  }
+  window.diarySaveNow?.();render();
  });
- function currentContext(){
-  const active=document.querySelector('.view.active');if(!active)return {section:'Не определён',entries:[]};
-  const heading=active.querySelector('.view-heading h2, h2'),section=heading?.textContent?.trim()||active.id.replace('view-','');
-  const entries=[];
-  active.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select').forEach(el=>{
-   if(!el.id||el.id==='chatInput'||el.closest('.chat-shell'))return;
-   const value=(el.value||'').trim();if(value)entries.push({label:el.labels?.[0]?.textContent?.trim()||el.getAttribute('aria-label')||el.placeholder||el.id,value:value.slice(0,1200)});
-  });
-  return {section,entries:entries.slice(0,30)};
- }
- $('openAssistantAnywhere')?.addEventListener('click',()=>{
-  const ctx=currentContext();s.aiChat.context=ctx;window.diaryShowView?.('ai-assistant');
-  const strip=$('chatContextStrip');if(strip)strip.textContent='Раздел: '+ctx.section+'. Найдено заполненных полей: '+ctx.entries.length+'. Контекст будет добавлен только к сообщению после твоего согласия.';
-  const input=$('chatInput');if(input&&!input.value){const summary=ctx.entries.map(x=>x.label+': '+x.value).join('\\n');input.value=summary?'Помоги разобрать мои записи из раздела «'+ctx.section+'».\\n\\n'+summary:'';input.focus();}
- });
-  $('clearChat')?.addEventListener('click',()=>{if(confirm('Очистить историю этого диалога?')){s.aiChat.messages=[];window.diarySaveNow?.();render();}});
+ $('clearChat')?.addEventListener('click',()=>{if(confirm('Начать новый диалог? Текущая переписка будет очищена.')){reset();window.diarySaveNow?.();render();}});
  render();
 })();
-
-/* Robust delegated handler for the persistent assistant launcher.
-   This deliberately does not depend on the messenger IIFE's local showView function. */
-document.addEventListener('click',function(event){
- const launcher=event.target&&event.target.closest?event.target.closest('#openAssistantAnywhere'):null;
- if(!launcher)return;
- event.preventDefault();
- event.stopPropagation();
- const target=document.getElementById('view-ai-assistant');
- if(!target){window.alert('Раздел помощника не найден. Обнови страницу; если ошибка повторится, сообщи нам.');return;}
- const active=document.querySelector('.view.active');
- const section=active?(active.querySelector('.view-heading h2, h2')?.textContent?.trim()||active.id.replace('view-','')):'Текущий раздел';
- const entries=[];
- if(active)active.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select').forEach(el=>{
-  if(!el.id||el.closest('.chat-shell'))return;
-  const value=String(el.value||'').trim();
-  if(value)entries.push({label:el.labels?.[0]?.textContent?.trim()||el.getAttribute('aria-label')||el.placeholder||el.id,value:value.slice(0,1200)});
- });
- if(window.diaryState){
-  window.diaryState.aiChat=window.diaryState.aiChat||{assistant:'psychologist',messages:[]};
-  window.diaryState.aiChat.context={section,entries:entries.slice(0,30)};
-  window.diarySaveNow?.();
- }
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===target));
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='ai-assistant'));
- const strip=document.getElementById('chatContextStrip');
- if(strip)strip.textContent='Раздел: '+section+'. Найдено заполненных полей: '+entries.length+'. Контекст будет добавлен к сообщению только после твоего согласия.';
- const input=document.getElementById('chatInput');
- if(input&&!input.value&&entries.length){
-  input.value='Помоги разобрать мои записи из раздела «'+section+'».\\n\\n'+entries.map(x=>x.label+': '+x.value).join('\\n');
- }
- window.scrollTo({top:0,behavior:'smooth'});
- if(input)input.focus({preventScroll:true});
-},true);
