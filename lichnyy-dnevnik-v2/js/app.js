@@ -14,8 +14,27 @@ const blank=()=>({version:2,day:{index:0,done:{},notes:{}},answers:{},chapterTra
 let state=blank();window.diaryState=state;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state={...state,...saved,day:{...blank().day,...saved.day},answers:saved.answers||{},chapterTrackers:saved.chapterTrackers||{},dailyActions:saved.dailyActions||{},routine:{...blank().routine,...saved.routine,days:saved.routine?.days||{}},goals:{...blank().goals,...saved.goals},hundred:{...blank().hundred,...saved.hundred},culture:{...blank().culture,...saved.culture},daughter:{...blank().daughter,...saved.daughter,entries:saved.daughter?.entries||[]},walks:saved.walks||[],health:saved.health||[],habits:saved.habits||[],healthProfile:saved.healthProfile||{},challenges:saved.challenges||{},lifeChallenges:saved.lifeChallenges||{},finance:{...blank().finance,...saved.finance,days:saved.finance?.days||{}}}}catch(e){}
 function migrate(){try{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o){Object.entries(o.answers||{}).forEach(([k,v])=>{if(state.answers['archive:'+k]===undefined)state.answers['archive:'+k]=v});state.goals.main ||= o.goalTracker?.goal||'';(o.goalTracker?.steps||[]).forEach((v,i)=>{if(v)state.goals.steps[i]=v});(o.goalTracker?.days||[]).forEach((v,i)=>{if(v){state.hundred.done[i]=!!v.done;state.hundred.notes[i]=v.action||''}});state.legacy=o}}catch(e){}try{const p=JSON.parse(localStorage.getItem(OLD41)||'null');if(p){Object.assign(state.day.done,p.done||{});Object.assign(state.day.notes,p.notes||{});state.legacy41=p}}catch(e){}}
 migrate();const $=id=>document.getElementById(id);let currentChapter=null,questionIndex=0,selectedTrackerDay=0;
-function save(){state.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Не удалось сохранить данные. Экспортируйте резервную копию и проверьте свободное место в браузере.')}updateProgress();window.dispatchEvent(new Event('diary:saved'));window.diaryRewardsCheck?.()}
+function save(){state.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Не удалось сохранить данные. Экспортируйте резервную копию и проверьте свободное место в браузере.')}updateProgress();renderHomeDashboard();window.dispatchEvent(new Event('diary:saved'));window.diaryRewardsCheck?.()}
 function updateProgress(){window.diaryState=state;const done=Object.values(state.day.done).filter(Boolean).length;['overallDone','programDone'].forEach(id=>$(id).textContent=done);['overallBar','programBar'].forEach(id=>$(id).style.width=done/41*100+'%');$('overallHint').textContent=done?'Выполнено дней: '+done+'. Продолжай в своём темпе.':'Каждый небольшой шаг имеет значение.'}
+
+function renderHomeDashboard(){
+ const total=Object.values(state.day.done||{}).filter(Boolean).length;
+ const pct=Math.round(total/41*100);
+ const bar=document.getElementById('homeProgressBar'),percent=document.getElementById('homePercent');
+ if(bar)bar.style.width=pct+'%';if(percent)percent.textContent=pct+'%';
+ const dayIndex=Math.min(40,Math.max(0,Number(state.day.index)||0)),day=window.DIARY_DAYS?.[dayIndex];
+ const title=document.getElementById('homeTodayTitle'),task=document.getElementById('homeTodayText');
+ if(title)title.textContent=state.day.done?.[dayIndex]?'Задание дня выполнено':(day?.[0]||'Твой следующий шаг');
+ if(task)task.textContent=state.day.done?.[dayIndex]?'Можно перейти к следующему дню или спокойно закрепить результат.':(day?.[1]||'Открой текущий день и выбери одно посильное действие.');
+ const answers=Object.entries(state.answers||{}).filter(([k,v])=>k.startsWith('direction:')&&String(v||'').trim()).length;
+ const count=document.getElementById('homeEntriesCount'),entryText=document.getElementById('homeEntriesText');
+ if(count)count.textContent=answers+' '+(answers===1?'ответ':answers>1&&answers<5?'ответа':'ответов');
+ if(entryText)entryText.textContent='Заполнено глав: '+answers+'. Отметок по 41-дневному маршруту: '+total+'.';
+ const reports=Object.keys(state.chapterAnalysis||{}).length,analysisTitle=document.getElementById('homeAnalysisTitle'),analysisText=document.getElementById('homeAnalysisText');
+ if(analysisTitle)analysisTitle.textContent=reports?reports+' '+(reports===1?'отчёт':reports>1&&reports<5?'отчёта':'отчётов'):'Анализ глав';
+ if(analysisText)analysisText.textContent=reports?'Последний отчёт сохранён на этом устройстве. Можно продолжить работу с главами и обновить анализ.':'Отчёты появятся здесь после анализа заполненных глав.';
+}
+
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='results')renderResults();if(name==='budget')renderBudget();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-action="continue"]').forEach(b=>b.addEventListener('click',()=>{showView('program');renderDay()}));
@@ -291,7 +310,7 @@ function renderCulture(){const month=monthInput.value,events=(state.culture.even
 $('addCultureEvent').addEventListener('click',()=>{const title=$('cultureTitle').value.trim(),date=cultureDate.value;if(!title||!date){alert('Укажи название события и дату.');return}state.culture.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,type:$('cultureType').value,place:$('culturePlace').value.trim(),done:false});monthInput.value=date.slice(0,7);$('cultureTitle').value='';$('culturePlace').value='';cultureDate.value='';save();renderCulture()});
 monthInput.addEventListener('change',renderCulture);renderCulture();
 
-renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();renderRoutine();updateProgress();
+renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();renderRoutine();updateProgress();renderHomeDashboard();
 window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShowView=showView;
 })();
 ;
