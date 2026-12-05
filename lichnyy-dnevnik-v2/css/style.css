@@ -421,3 +421,25 @@ body{padding-bottom:82px}
 .home-accordion .home-relationship-block{margin:0;padding:0 18px 18px}
 @media(max-width:850px){.home-command-grid{grid-template-columns:1fr 1fr}.home-command-card:last-child{grid-column:1/-1}}
 @media(max-width:560px){.home-command{padding:15px}.home-command-grid{grid-template-columns:1fr}.home-command-card:last-child{grid-column:auto}.home-command-card p{min-height:0}.home-accordion>summary{align-items:flex-start;flex-wrap:wrap}.home-accordion>summary small{width:100%;margin-left:0}}
+
+/* LIFE QUEST — child-friendly mission cards */
+.daughter-challenges{background:linear-gradient(135deg,#f6efff 0%,#fff4f7 48%,#fff8e9 100%);border-color:#e2d5ee}
+.daughter-challenges .daughter-week h3{color:#47305f}
+.challenge-lead{max-width:900px;margin:10px 0 16px;color:#685d73;font-size:11px;line-height:1.75}
+.challenge-tabs{flex-wrap:wrap}
+.challenge-tab{font-weight:800;letter-spacing:.02em;border-color:#e0d4e9;background:#fff;color:#5a456e;padding:10px 15px}
+.challenge-tab.active{background:linear-gradient(120deg,#5b4378,#8763a5);border-color:#6e528b;color:#fff}
+.challenge-feature{background:linear-gradient(115deg,#49365f,#785a91 58%,#a16f91);box-shadow:0 12px 25px rgba(73,54,95,.15)}
+.challenge-feature .eyebrow{color:#f4dff7}
+.challenge-meta{margin-top:10px;color:#f7eaf8;font-size:10px;font-weight:700}
+.challenge-result{margin:8px 0 0!important;color:#ffe8b5!important;font-size:10px!important;font-weight:700}
+.challenge-list{grid-template-columns:1fr}
+.challenge-step{background:rgba(255,255,255,.92);border-color:#e8dff0;padding:13px;font-size:11px;line-height:1.55}
+.challenge-step input{width:18px;height:18px;flex:0 0 auto;accent-color:#8663a7}
+.challenge-step:has(input:checked){background:#f0eafa;border-color:#b9a2d0}
+.challenge-note-wrap{display:grid;gap:7px;margin:12px 0;color:#665575;font-size:10px;font-weight:700}
+.challenge-note-wrap textarea{width:100%;min-height:64px;padding:12px;border:1px solid #e0d4e9;border-radius:12px;background:#fffdfd;color:#42364e;font:11px/1.6 Montserrat,Arial,sans-serif;resize:vertical}
+.challenge-award{margin-top:12px;padding:12px 14px;border:1px dashed #cbb8dc;border-radius:12px;background:#fff9e9;color:#766a7d;font-size:10px;font-weight:700}
+.challenge-award.unlocked{border-style:solid;border-color:#d6b66e;background:linear-gradient(100deg,#fff1c8,#fff9e8);color:#74552a}
+.challenge-footer{flex-wrap:wrap}
+@media(max-width:680px){.challenge-tabs{display:grid;grid-template-columns:1fr}.challenge-tab{width:100%}.challenge-feature{flex-direction:row;align-items:flex-start}.challenge-feature>div:first-child{min-width:0}.challenge-progress{min-width:55px}.challenge-feature h4{font-size:15px}.challenge-footer{flex-direction:column;align-items:flex-start}}
