@@ -469,7 +469,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  render();window.addEventListener('diary:saved',render);
 })();
 
-/* Private messenger UI. Real model calls require a secure server endpoint in window.DIARY_AI_ENDPOINT. */
+/* Private messenger UI. Offline guided assistant; no external model or API calls. */
 (function(){
  const s=window.diaryState;if(!s)return;
  s.aiChat=s.aiChat||{assistant:'psychologist',messages:[]};
@@ -489,21 +489,32 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   if(msgs){const list=s.aiChat.messages||[];msgs.innerHTML=(list.length?list.map(m=>'<div class="chat-bubble '+(m.role==='user'?'user-bubble':'assistant-bubble')+'">'+esc(m.text)+'</div>').join(''):'<div class="chat-bubble assistant-bubble">'+esc(r.intro)+'</div>');msgs.scrollTop=msgs.scrollHeight;}
  }
  document.querySelectorAll('[data-assistant]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.assistant;s.aiChat.assistant=role;s.aiChat.messages=[];window.diarySaveNow?.();render();}));
- $('chatForm')?.addEventListener('submit',async e=>{
+ function localReply(role,text,context){
+  const intro={
+   psychologist:'Давай разберём это бережно, без поспешных выводов. Я не могу определить за тебя, что ты чувствуешь, но могу помочь заметить важное.',
+   business:'Давай посмотрим на это как на рабочую задачу: отделим идею от предположений и найдём ближайший проверяемый шаг.',
+   coach:'Давай не будем требовать от себя немедленного решения. Сначала проясним, чего ты хочешь и на что можешь повлиять.',
+   therapist:'Я помогу структурировать информацию о самочувствии и подготовить вопросы врачу. По переписке нельзя надёжно поставить диагноз или назначить лечение.'
+  };
+  const questions={
+   psychologist:['Что в этой ситуации задело тебя сильнее всего?','Какие чувства ты замечаешь — и что является фактом, а что предположением?','Какая твоя потребность сейчас остаётся неудовлетворённой?','Какой бережный шаг или граница могли бы поддержать тебя?'],
+   business:['Какой конкретный результат ты хочешь получить и к какому сроку?','Кто твой клиент или пользователь и какую его задачу решает идея?','Какие ресурсы уже есть, а чего пока не хватает?','Какой самый маленький тест можно провести без крупных затрат?'],
+   coach:['Чего ты хочешь на самом деле, если убрать ожидания окружающих?','Что сейчас находится под твоим контролем, а что нет?','Что мешает сделать первый шаг: нехватка ясности, ресурсов или страх?','Какое действие займёт не больше 15–20 минут?'],
+   therapist:['Когда началось состояние и как оно менялось?','Какие именно симптомы ты замечаешь, как часто и насколько они выражены?','Есть ли сопутствующие симптомы, хронические заболевания или принимаемые лекарства?','Что важно сообщить врачу и какие вопросы задать на приёме?']
+  };
+  if(role==='therapist'&&/(боль в груди|не могу дышать|сильная одышка|потеря сознания|обморок|перекосило лицо|нарушилась речь|слабость в одной стороне|сильное кровотечение)/i.test(text))
+   return 'В твоём сообщении есть признак, который может требовать срочной медицинской оценки. Не жди ответа в дневнике: обратись за экстренной медицинской помощью по местному номеру экстренных служб. Я не могу оценить срочность дистанционно.';
+  const list=questions[role]||questions.psychologist;
+  const entries=context&&context.entries||[];
+  const contextLine=entries.length?'\n\nКонтекст из раздела «'+(context.section||'дневник')+'»:\n'+entries.map(x=>x.label+': '+x.value).join('\n').slice(0,1800):'';
+  return intro[role]+'\n\nПредлагаю начать с вопросов:\n'+list.map((q,i)=>(i+1)+'. '+q).join('\n')+contextLine+'\n\nВыбери один вопрос и ответь на него своими словами. Мы будем двигаться постепенно. Это автономный сценарный помощник: он не генерирует новые ответы как языковая модель.';
+ }
+ $('chatForm')?.addEventListener('submit',e=>{
   e.preventDefault();const input=$('chatInput'),text=input?.value.trim();if(!text)return;
-  if(!$('chatConsent')?.checked){$('chatConnectionNote').textContent='Перед отправкой отметь согласие на передачу текста внешнему AI-сервису.';return;}
-  s.aiChat.messages.push({role:'user',text,at:new Date().toISOString()});input.value='';window.diarySaveNow?.();render();
-  const endpoint=window.DIARY_AI_ENDPOINT;
-  if(!endpoint){$('chatConnectionNote').textContent='Сообщение сохранено в истории этого браузера, но AI-сервер ещё не подключён. Ответ не сгенерирован. Следующий технический шаг — настроить защищённый серверный endpoint и ключ провайдера вне репозитория.';return;}
-  $('chatConnectionNote').textContent='Помощник готовит ответ…';
-  try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assistant:role,context:s.aiChat.context||null,messages:s.aiChat.messages.map(m=>({role:m.role,content:m.text}))})});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error((data.error||data.message||'HTTP '+response.status)+' (код '+response.status+')');
-   const answer=data.reply||data.message||data.output_text;
-   if(!answer)throw new Error('Сервер не вернул текст ответа.');
-   s.aiChat.messages.push({role:'assistant',text:String(answer),at:new Date().toISOString()});window.diarySaveNow?.();$('chatConnectionNote').textContent='Ответ получен. История сохранена в этом браузере.';render();
-  }catch(err){$('chatConnectionNote').textContent='Не удалось получить ответ от AI-сервера: '+err.message+'. Твоё сообщение осталось в истории.';}
+  s.aiChat.messages.push({role:'user',text,at:new Date().toISOString()});input.value='';
+  const answer=localReply(role,text,s.aiChat.context||null);
+  s.aiChat.messages.push({role:'assistant',text:answer,at:new Date().toISOString()});
+  window.diarySaveNow?.();$('chatConnectionNote').textContent='Ответ сформирован автономно по сценарию выбранного помощника. Никакие внешние AI-сервисы не используются.';render();
  });
  function currentContext(){
   const active=document.querySelector('.view.active');if(!active)return {section:'Не определён',entries:[]};
