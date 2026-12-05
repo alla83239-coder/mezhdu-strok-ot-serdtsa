@@ -468,3 +468,41 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  });
  render();window.addEventListener('diary:saved',render);
 })();
+
+/* Private messenger UI. Real model calls require a secure server endpoint in window.DIARY_AI_ENDPOINT. */
+(function(){
+ const s=window.diaryState;if(!s)return;
+ s.aiChat=s.aiChat||{assistant:'psychologist',messages:[]};
+ const roles={
+  psychologist:{name:'Психолог',status:'Бережный разбор без диагнозов',intro:'Здравствуйте. Я помогу спокойно разобрать то, что сейчас занимает ваши мысли. Можете рассказать о ситуации или вставить запись из дневника.',avatar:'psych'},
+  business:{name:'Бизнес-тренер',status:'Стратегия, проекты и практические решения',intro:'Здравствуйте. Давайте посмотрим на задачу как на проект: цель, аудитория, ресурсы, ограничения и ближайшие проверяемые шаги.',avatar:'business'},
+  coach:{name:'Коуч',status:'Цели, выбор и движение вперёд',intro:'Здравствуйте. Я помогу прояснить, чего вы хотите, что сейчас мешает и какой следующий шаг будет действительно вашим.',avatar:'coach'}
+ };
+ const $=id=>document.getElementById(id),esc=v=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ let role=s.aiChat.assistant in roles?s.aiChat.assistant:'psychologist';
+ function render(){
+  const r=roles[role],name=$('chatAssistantName'),status=$('chatAssistantStatus'),av=$('chatAvatar'),msgs=$('chatMessages');
+  if(name)name.textContent=r.name;if(status)status.textContent=r.status;
+  document.querySelectorAll('.assistant-choice').forEach(b=>b.classList.toggle('active',b.dataset.assistant===role));
+  if(av)av.className='chat-avatar-mini avatar-'+r.avatar;
+  if(msgs){const list=s.aiChat.messages||[];msgs.innerHTML=(list.length?list.map(m=>'<div class="chat-bubble '+(m.role==='user'?'user-bubble':'assistant-bubble')+'">'+esc(m.text)+'</div>').join(''):'<div class="chat-bubble assistant-bubble">'+esc(r.intro)+'</div>');msgs.scrollTop=msgs.scrollHeight;}
+ }
+ document.querySelectorAll('[data-assistant]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.assistant;s.aiChat.assistant=role;s.aiChat.messages=[];window.diarySaveNow?.();render();}));
+ $('chatForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();const input=$('chatInput'),text=input?.value.trim();if(!text)return;
+  if(!$('chatConsent')?.checked){$('chatConnectionNote').textContent='Перед отправкой отметь согласие на передачу текста внешнему AI-сервису.';return;}
+  s.aiChat.messages.push({role:'user',text,at:new Date().toISOString()});input.value='';window.diarySaveNow?.();render();
+  const endpoint=window.DIARY_AI_ENDPOINT;
+  if(!endpoint){$('chatConnectionNote').textContent='Сообщение сохранено в истории этого браузера, но AI-сервер ещё не подключён. Ответ не сгенерирован. Следующий технический шаг — настроить защищённый серверный endpoint и ключ провайдера вне репозитория.';return;}
+  $('chatConnectionNote').textContent='Помощник готовит ответ…';
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assistant:role,messages:s.aiChat.messages.map(m=>({role:m.role,content:m.text}))})});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json(),answer=data.reply||data.message||data.output_text;
+   if(!answer)throw new Error('Сервер не вернул текст ответа.');
+   s.aiChat.messages.push({role:'assistant',text:String(answer),at:new Date().toISOString()});window.diarySaveNow?.();$('chatConnectionNote').textContent='Ответ получен. История сохранена в этом браузере.';render();
+  }catch(err){$('chatConnectionNote').textContent='Не удалось получить ответ от AI-сервера: '+err.message+'. Твоё сообщение осталось в истории.';}
+ });
+ $('clearChat')?.addEventListener('click',()=>{if(confirm('Очистить историю этого диалога?')){s.aiChat.messages=[];window.diarySaveNow?.();render();}});
+ render();
+})();
