@@ -515,7 +515,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   return {section,entries:entries.slice(0,30)};
  }
  $('openAssistantAnywhere')?.addEventListener('click',()=>{
-  const ctx=currentContext();s.aiChat.context=ctx;showView('ai-assistant');
+  const ctx=currentContext();s.aiChat.context=ctx;window.diaryShowView?.('ai-assistant');
   const strip=$('chatContextStrip');if(strip)strip.textContent='Раздел: '+ctx.section+'. Найдено заполненных полей: '+ctx.entries.length+'. Контекст будет добавлен только к сообщению после твоего согласия.';
   const input=$('chatInput');if(input&&!input.value){const summary=ctx.entries.map(x=>x.label+': '+x.value).join('\\n');input.value=summary?'Помоги разобрать мои записи из раздела «'+ctx.section+'».\\n\\n'+summary:'';input.focus();}
  });
