@@ -262,7 +262,7 @@ function renderBadges(){const badges=[['🌱','Первый шаг',5],['🎨','
  const answer=q('#riddleAnswer'),letters=q('#riddleLetters'),feedback=q('#riddleFeedback'),check=q('#riddleCheck'),clear=q('#riddleClear');
  answer.innerHTML='';letters.innerHTML='';
  const solved=!!(state.dailyRiddleSolved||{})[dateKey];
- let picked=[];
+ let picked=Array([...puzzle.answer].length).fill(null);
  let seed=0;const seedText=dateKey+puzzle.answer;for(let i=0;i<seedText.length;i++)seed=(seed*31+seedText.charCodeAt(i))>>>0;
  const pool=[...puzzle.answer.toLocaleUpperCase('ru-RU')];
  for(let i=pool.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
@@ -281,7 +281,7 @@ function renderBadges(){const badges=[['🌱','Первый шаг',5],['🎨','
    state.dailyRiddleSolved=state.dailyRiddleSolved||{};state.dailyRiddleSolved[dateKey]=true;state.xp+=3;state.gems=(state.gems||0)+3;save();refreshStats();renderBadges();toast('Верно! +3 звёздочки ✨');renderGame();
   }else feedback.textContent='Почти! Проверь порядок букв и попробуй ещё раз.';
  };
- clear.onclick=()=>{picked=[];draw();feedback.textContent='Попробуй собрать слово ещё раз 💜'};
+ clear.onclick=()=>{picked=Array([...puzzle.answer].length).fill(null);draw();feedback.textContent='Попробуй собрать слово ещё раз 💜'};
 }function renderCustom(){const el=q('#customMission');const list=state.custom;let box=q('#customList');if(!box){box=document.createElement('div');box.id='customList';q('#addMission').parentElement.after(box)}box.innerHTML='';list.forEach((x,i)=>{const d=document.createElement('div');d.className='mission';d.innerHTML='<button class="tick '+(x.done?'done':'')+'">'+(x.done?'✓':'')+'</button><div><strong></strong><small>Моя миссия · +5 звёзд</small></div>';d.querySelector('strong').textContent=x.name;d.querySelector('button').onclick=()=>{if(!x.done){x.done=true;state.xp+=5;state.gems=(state.gems||0)+5;save();renderAll();toast('Ты справилась! +5 звёзд ✨')}};box.append(d)})}
 q('#addMission').onclick=()=>{const v=q('#customMission').value.trim();if(!v)return;state.custom.push({name:v,done:false});q('#customMission').value='';save();renderCustom();toast('Твоя миссия добавлена!')};
 qa('#moodPicker .mood').forEach(b=>b.onclick=()=>{state.mood=b.dataset.mood;qa('#moodPicker .mood').forEach(x=>x.classList.toggle('selected',x===b));save();refreshStats()});
