@@ -58,6 +58,41 @@ $('dayPrev').addEventListener('click',()=>{state.day.index=Math.max(0,state.day.
 function renderDirections(target){const wrap=$(target);wrap.innerHTML='';directions.forEach((d,i)=>{const b=document.createElement('button');b.className='direction-card';b.innerHTML='<span class="direction-number">НАПРАВЛЕНИЕ '+String(i+1).padStart(2,'0')+'</span><h3></h3><p></p>';b.querySelector('h3').textContent=d.title;b.querySelector('p').textContent=d.short;b.addEventListener('click',()=>openDirection(i));wrap.append(b)})}
 function openDirection(i){showView('directions');$('chapterPanel').hidden=false;document.querySelector('#view-directions .view-heading').hidden=true;document.querySelector('#directionGrid').hidden=true;currentChapter=i;questionIndex=0;renderQuestion()}
 function renderQuestion(){$('relationshipPlanLink').hidden=currentChapter!==6;const d=directions[currentChapter],q=d.chapters[questionIndex];$('chapterKicker').textContent='НАПРАВЛЕНИЕ '+String(currentChapter+1).padStart(2,'0');$('chapterTitle').textContent=d.title;$('chapterIntro').textContent=d.intro;$('chapterCount').textContent='Глава '+(questionIndex+1)+' из '+d.chapters.length;$('chapterBar').style.width=(questionIndex+1)/d.chapters.length*100+'%';$('questionIndex').textContent='ГЛАВА '+String(questionIndex+1).padStart(2,'0');$('questionTitle').textContent=q[0];$('questionPrompt').textContent=q[1]+' '+q[2];$('chapterAnswer').value=state.answers['direction:'+currentChapter+':'+questionIndex]||'';const trackerKey='direction:'+currentChapter+':'+questionIndex;const tracker=state.chapterTrackers[trackerKey]||(state.chapterTrackers[trackerKey]={done:{},notes:{}});const marked=Object.values(tracker.done).filter(Boolean).length;$('chapterDoneCount').textContent=marked;$('chapterDoneBar').style.width=(marked/41*100)+'%';const cal=$('chapterCalendar');cal.innerHTML='';for(let day=0;day<41;day++){const b=document.createElement('button');b.type='button';b.className='chapter-calendar-day'+(tracker.done[day]?' is-done':'')+(day===selectedTrackerDay?' is-selected':'');b.textContent=String(day+1);b.title=new Date(2026,11,1+day).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});b.setAttribute('aria-pressed',String(!!tracker.done[day]));b.addEventListener('click',()=>{selectedTrackerDay=day;tracker.done[day]=!tracker.done[day];renderQuestion();save()});cal.append(b)}const selectedDate=new Date(2026,11,1+selectedTrackerDay);$('chapterSelectedDate').textContent='Заметка · '+selectedDate.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});$('chapterDayNote').value=tracker.notes[selectedTrackerDay]||'';$('questionPrev').disabled=questionIndex===0;$('questionNext').textContent=questionIndex===d.chapters.length-1?'Завершить направление ✓':'Следующая глава →'}
+
+function analyzeCurrentChapter(){
+ const d=directions[currentChapter],key='direction:'+currentChapter+':'+questionIndex;
+ const tracker=state.chapterTrackers[key]||{done:{},notes:{}};
+ const answer=(state.answers[key]||'').trim();
+ const notes=Object.entries(tracker.notes||{}).filter(([,v])=>String(v||'').trim()).sort((a,b)=>Number(a[0])-Number(b[0]));
+ const done=Object.values(tracker.done||{}).filter(Boolean).length;
+ const wordCount=(answer.match(/[\\p{L}\\p{N}]+/gu)||[]).length;
+ const text=[answer,...notes.map(x=>x[1])].join(' ').toLowerCase();
+ const themes=[
+  {words:['хочу','важно','нужно','ценю','желание','мечта'],label:'Желания и личные приоритеты'},
+  {words:['страш','боюсь','тревог','пережива','неувер','сомнева'],label:'Тревоги и сомнения'},
+  {words:['границ','не хочу','не могу','отказыва','не соглас'],label:'Границы и условия'},
+  {words:['получилось','сделала','смогла','решила','начала','завершила'],label:'Действия и достижения'},
+  {words:['трудно','сложно','мешает','не хватает','откладываю'],label:'Трудности и препятствия'},
+  {words:['поддерж','помог','спокой','рад','уверен','легче'],label:'Источники поддержки'}
+ ];
+ const found=themes.filter(t=>t.words.some(w=>text.includes(w)));
+ const report=document.getElementById('chapterAnalysisResult');if(!report)return;
+ const items=[];
+ const add=(title,body)=>items.push({title,body});
+ add('Что зафиксировано',answer?'В главном ответе '+wordCount+' слов. Заполнен ответ на вопрос «'+d.chapters[questionIndex][0]+'».':'Основной ответ пока не заполнен. Сначала запиши свои мысли — тогда анализ будет содержательнее.');
+ add('Практические отметки','Отмечено '+done+' из 41 дней работы по этой главе. Добавлено заметок к отдельным дням: '+notes.length+'.'+(notes.length?' Последняя заметка: «'+String(notes[notes.length-1][1]).slice(0,240)+(String(notes[notes.length-1][1]).length>240?'…':'')+'».':''));
+ add('Темы, которые встречаются в тексте',found.length?'В записи обнаружены слова и формулировки, относящиеся к темам: '+found.map(x=>x.label.toLowerCase()).join(', ')+'. Это ориентиры для самостоятельного осмысления, а не выводы о твоём состоянии.':'Пока недостаточно текстовых маркеров, чтобы выделить повторяющиеся темы. Можно добавить конкретные примеры, чувства и наблюдения.');
+ const previous=Object.entries(state.answers||{}).filter(([k,v])=>k.startsWith('direction:'+currentChapter+':')&&k!==key&&String(v||'').trim());
+ if(previous.length)add('Связь с другими главами направления','Есть ещё '+previous.length+' заполненных ответов в направлении «'+d.title+'». Сравни их с сегодняшней записью: изменились ли твои формулировки, приоритеты или готовность действовать?');
+ else add('Динамика','Это отдельная запись по направлению «'+d.title+'». Для сравнения динамики понадобятся более ранние ответы или заметки.');
+ const next=found.some(x=>x.label==='Трудности и препятствия')?'Выбери одно препятствие из записи и опиши, какая часть ситуации зависит лично от тебя.':found.some(x=>x.label==='Действия и достижения')?'Зафиксируй, что именно помогло выполнить действие, чтобы при желании повторить этот способ.':'Добавь один конкретный пример из жизни и выбери небольшой следующий шаг по теме главы.';
+ add('Вопрос для дальнейшей работы',next);
+ report.innerHTML='';
+ items.forEach(item=>{const box=document.createElement('article');box.className='analysis-item';const h=document.createElement('h4');h.textContent=item.title;const p=document.createElement('p');p.textContent=item.body;box.append(h,p);report.append(box)});
+ state.chapterAnalysis=state.chapterAnalysis||{};state.chapterAnalysis[key]={at:new Date().toISOString(),items};save();
+}
+document.getElementById('analyzeChapter')?.addEventListener('click',analyzeCurrentChapter);
+
 $('chapterAnswer').addEventListener('input',e=>{state.answers['direction:'+currentChapter+':'+questionIndex]=e.target.value;save()});$('chapterDayNote').addEventListener('input',e=>{const key='direction:'+currentChapter+':'+questionIndex;const tracker=state.chapterTrackers[key]||(state.chapterTrackers[key]={done:{},notes:{}});tracker.notes[selectedTrackerDay]=e.target.value;save()});$('questionPrev').addEventListener('click',()=>{questionIndex=Math.max(0,questionIndex-1);renderQuestion()});$('questionNext').addEventListener('click',()=>{if(questionIndex<directions[currentChapter].chapters.length-1){questionIndex++;renderQuestion()}else{closeDirection()}});function closeDirection(){$('chapterPanel').hidden=true;$('directionGrid').hidden=false;document.querySelector('#view-directions .view-heading').hidden=false}
 document.querySelector('[data-action="back-directions"]').addEventListener('click',closeDirection);
 function addStep(value=''){const row=document.createElement('div');row.className='goal-step';const ta=document.createElement('textarea');ta.rows=2;ta.value=value;ta.placeholder='Следующий конкретный шаг';ta.addEventListener('input',()=>{state.goals.steps=[...document.querySelectorAll('#goalSteps textarea')].map(x=>x.value);save()});const del=document.createElement('button');del.textContent='×';del.title='Удалить шаг';del.addEventListener('click',()=>{row.remove();state.goals.steps=[...document.querySelectorAll('#goalSteps textarea')].map(x=>x.value);save()});row.append(ta,del);$('goalSteps').append(row)}
