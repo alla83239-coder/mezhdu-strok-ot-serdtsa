@@ -483,7 +483,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  };
  const $=id=>document.getElementById(id),esc=v=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  let role=s.aiChat.assistant in roles?s.aiChat.assistant:'psychologist';
- function reset(){s.aiChat.messages=[];s.aiChat.stage=0;s.aiChat.answers=[];s.aiChat.started=false;}
+ function reset(){s.aiChat.messages=[];s.aiChat.stage=0;s.aiChat.answers=[];s.aiChat.followups=[];s.aiChat.started=false;s.aiChat.completed=false;}
  function add(roleName,text){s.aiChat.messages.push({role:roleName,text,at:new Date().toISOString()});}
  function render(){
   const r=roles[role],name=$('chatAssistantName'),status=$('chatAssistantStatus'),av=$('chatAvatar'),msgs=$('chatMessages'),disc=$('chatRoleDisclaimer');
@@ -514,6 +514,9 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
   }
   if(role==='therapist'&&urgent(text)){
    add('assistant','В сообщении есть симптом, который может требовать срочной медицинской оценки. Не продолжай разбор в дневнике: обратись за экстренной медицинской помощью по местному номеру экстренных служб. Я не могу оценить срочность дистанционно.');
+  }else if(s.aiChat.completed){
+   s.aiChat.followups=s.aiChat.followups||[];s.aiChat.followups.push(text);
+   add('assistant','Основной разбор уже завершён, и я не буду повторять его целиком. Это дополнение сохранено отдельно. В автономном режиме я не умею самостоятельно анализировать новый свободный вопрос. Чтобы продолжить по существу, начни новый диалог кнопкой «Очистить диалог» или выбери другого помощника.');
   }else if(!s.aiChat.started){
    s.aiChat.started=true;s.aiChat.stage=0;s.aiChat.answers=[];
    const ctx=s.aiChat.context,entries=ctx?.entries||[];
@@ -524,7 +527,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
    s.aiChat.answers=s.aiChat.answers||[];s.aiChat.answers[idx]=text;
    const next=idx+1;s.aiChat.stage=next;
    if(next<r.steps.length)add('assistant','Спасибо, я учла ответ. Давай перейдём дальше.\n\n**Вопрос '+(next+1)+' из '+r.steps.length+'.** '+r.steps[next]);
-   else add('assistant',makeSummary());
+   else {s.aiChat.completed=true;add('assistant',makeSummary());}
   }
   window.diarySaveNow?.();render();
  });
