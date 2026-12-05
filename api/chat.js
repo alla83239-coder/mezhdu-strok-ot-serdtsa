@@ -83,6 +83,7 @@ module.exports = async function handler(req, res) {
         model,
         messages: [{ role: "system", content: prompt }, ...messages],
         stream: false,
+        thinking: { type: "disabled" },
         temperature: 0.6,
         max_tokens: 1800
       })
