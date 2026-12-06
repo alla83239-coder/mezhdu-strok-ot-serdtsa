@@ -194,9 +194,9 @@ body{background-attachment:fixed}
 <div class="auth-overlay" id="authOverlay"><section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
 <div class="auth-topline"><span class="auth-pill">MY UNIVERSE · ЛИЧНОЕ ПРОСТРАНСТВО</span><span>🌈</span></div>
 <h2 id="authTitle">Твоя вселенная ждёт тебя</h2><p>Войди в свой аккаунт или создай новый. Прогресс будет сохраняться и открываться на твоих устройствах.</p>
-<form id="authForm"><label for="authName">Как тебя называть? <span style="font-weight:500;color:#999">(для регистрации)</span></label><input id="authName" type="text" maxlength="40" autocomplete="nickname" placeholder="Имя или ник">
-<label for="authEmail">Электронная почта</label><input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com">
-<label for="authPassword">Пароль · минимум 8 символов</label><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Не менее 8 символов">
+<form id="authForm" autocomplete="off"><label for="authName">Как тебя называть? <span style="font-weight:500;color:#999">(для регистрации)</span></label><input id="authName" name="my-universe-display-name" type="text" maxlength="40" autocomplete="off" placeholder="Имя или ник">
+<label for="authEmail">Электронная почта</label><input id="authEmail" name="my-universe-login-email" type="email" required autocomplete="off" placeholder="name@example.com">
+<label for="authPassword">Пароль · минимум 8 символов</label><input id="authPassword" name="my-universe-login-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Не менее 8 символов">
 <div class="auth-actions"><button class="action" type="submit" id="authSignIn">Войти</button><button class="action pink" type="button" id="authSignUp">Создать аккаунт</button></div></form>
 <div class="auth-status" id="authStatus" role="status" aria-live="polite">Подключаем защищённое хранилище…</div>
 <p class="auth-foot">Записи и фотографии доступны только владельцу аккаунта. Не используй общий пароль и никому его не сообщай.</p><button type="button" class="soft-btn" id="authSignOut" hidden>Выйти из аккаунта</button>
