@@ -1,8 +1,9 @@
 (()=>{'use strict';
 const personal=!!document.querySelector('.home-relationship-block'),s=window.diaryState;if(!s)return;
 s.releasePractice=s.releasePractice||{entries:[],draft:{sphere:'',person:'',release:'',keep:'',welcome:'',letter:'',lesson:'',step:''}};
-const p=s.releasePractice;p.entries=Array.isArray(p.entries)?p.entries:[];p.draft=p.draft||{};p.draft.sphere=p.draft.sphere||spheres[0];
+const p=s.releasePractice;p.entries=Array.isArray(p.entries)?p.entries:[];p.draft=p.draft||{};
 const spheres=personal?['Внешность и тело','Внутренняя опора и самостоятельность','Профессиональная реализация','Дочь','Мама и папа','Финансовая самостоятельность','Личная жизнь и отношения','Пространство, порядок и режим']:['Внешность и тело','Внутренняя опора и самостоятельность','Профессиональная реализация','Семья, дети','Семейные отношения','Финансовая самостоятельность','Личная жизнь и отношения','Пространство, порядок и режим'];
+p.draft.sphere=p.draft.sphere||spheres[0];
 const people=personal?['','Коля','Вова','Слава']:[];
 const $=id=>document.getElementById(id),esc=v=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const view=document.createElement('section');view.className='view release-view';view.id='view-release-practice';
