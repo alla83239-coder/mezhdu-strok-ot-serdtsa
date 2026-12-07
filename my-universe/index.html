@@ -189,6 +189,55 @@ body{background-attachment:fixed}
 @media(max-width:560px){.riddle-clue{font-size:17px;padding:14px}.riddle-slot,.riddle-letter{width:35px;height:40px}}
 
 .auth-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#f7efffef,#fff4f7f2 55%,#eef8ffef);backdrop-filter:blur(12px)}.auth-overlay[hidden]{display:none}.auth-card{width:min(100%,460px);background:#fff;border:1px solid #fff;border-radius:26px;padding:26px;box-shadow:0 24px 80px #78638a30}.auth-card h2{margin:0 0 7px;font-size:26px;color:var(--ink)}.auth-card p{color:var(--muted);line-height:1.55;margin:0 0 18px;font-size:13px}.auth-card label{display:block;font-weight:800;font-size:12px;margin:12px 0 5px}.auth-card input{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fff;color:var(--ink)}.auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.auth-actions button{flex:1;min-width:130px}.auth-status{min-height:22px;margin-top:13px;color:#8067b6;font-size:12px;font-weight:800;line-height:1.5}.auth-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.auth-pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#8b73b9;background:#f3edff;border-radius:20px;padding:7px 10px}.auth-foot{font-size:11px!important;margin:14px 0 0!important}@media(max-width:560px){.auth-card{padding:21px}.auth-card h2{font-size:23px}}
+
+/* WINTER STORYBOOK — MY UNIVERSE child space, visually aligned with parent */
+:root{--ink:#28194f;--muted:#827899;--lav:#eee2ff;--pink:#fbe2f4;--mint:#e4f5ed;--blue:#e5efff;--yellow:#fff1d3;--paper:#fffdfd;--line:#eadff3;--purple:#9670d6;--shadow:0 12px 32px #684a9120}
+body{background:radial-gradient(ellipse at 70% 0%,#f6dfff 0,transparent 36%),linear-gradient(135deg,#f8eaff 0%,#fff0f8 50%,#eaf0ff 100%);background-attachment:fixed;color:var(--ink)}
+.app{max-width:1580px;padding:22px 26px}
+.top{background:#ffffffa8;border:1px solid #fff;border-radius:22px;padding:12px 16px;margin-bottom:16px;box-shadow:0 7px 25px #73518b12;backdrop-filter:blur(12px)}
+.logo{background:linear-gradient(145deg,#ffe5a7,#f3c7f1);color:#7851a8}
+.brand h1{font-family:'Montserrat',sans-serif;font-size:21px;letter-spacing:1.6px;color:#2c1a58}
+.brand small{color:#8a79a1;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.soft-btn{border:1px solid #eadcf5;background:#fff;border-radius:30px;color:#71549b;font-size:11px;padding:10px 13px}
+.hero{position:relative;min-height:220px;border-radius:25px;padding:24px 28px;background:linear-gradient(105deg,#eee2ff 0%,#ffe8f5 54%,#e7f1ff 100%);border:1px solid #fff;box-shadow:0 12px 30px #73518b18;grid-template-columns:1.35fr .65fr}
+.hero:after{content:"❄   ✧   ❄";position:absolute;right:26%;top:20px;color:#fff9;font-size:27px;letter-spacing:13px;pointer-events:none}
+.hero h2{font-family:'Montserrat',sans-serif;font-size:clamp(29px,4vw,43px);font-weight:800;color:#2c1958}
+.hero p{font-size:13px;color:#71658b;font-weight:600;line-height:1.65}
+.hero-art{position:relative;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff 0 16%,#f4dafa 17% 38%,transparent 39%),linear-gradient(145deg,#e3d8ff,#f9dff0 55%,#dcecff);min-height:170px;overflow:hidden}
+.hero-art:before{display:block;width:230px;height:230px;background:#ffffff55;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hero-art:after{display:block;width:165px;height:165px;background:#ffffff55;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hero-art span{font-size:83px}
+.stats{gap:9px}.stat{background:#ffffffc9;border:1px solid #fff;border-radius:15px;box-shadow:0 5px 16px #77589a10;color:#3b2865}.stat small{color:#8d7ba6}
+.layout{grid-template-columns:255px minmax(0,1fr);gap:17px;margin-top:18px}
+.side{background:linear-gradient(180deg,#49327e,#7753ac 54%,#9a70c8);border:1px solid #fff;border-radius:22px;padding:13px;box-shadow:0 12px 30px #533b7d30;top:15px}
+.nav{color:#fff;border-radius:25px;padding:11px 12px;font-size:11px;font-weight:700;gap:10px}
+.nav .ico{background:#ffffff20;color:#fff;border-radius:12px;width:32px;height:32px}
+.nav .ico svg{stroke:#fff}
+.nav.active{background:linear-gradient(100deg,#fff,#f8d7f0);color:#4b347a;box-shadow:0 6px 20px #38215b40}
+.nav.active .ico{background:#f0e3ff;color:#7650a5}.nav.active .ico svg{stroke:#7650a5}
+.side-note{background:#ffffff1b;border:1px solid #ffffff35;color:#fff;border-radius:15px;font-size:10px;font-weight:600}
+.section-head h2{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:800;color:#2c1958}
+.section-head p{color:#817493;font-size:11px}
+.card{background:#ffffffdf;border:1px solid #fff;border-radius:21px;box-shadow:0 8px 25px #72509115;padding:18px}
+.card h3{font-family:'Montserrat',sans-serif;color:#30205b;font-size:16px;font-weight:800}
+.muted,.mini{color:#847a99}.mini{font-size:10px}
+.action{background:linear-gradient(100deg,#9860cf,#c16fc3);border-radius:13px;font-size:11px;box-shadow:0 4px 12px #9b70bd24}
+.action.pink{background:linear-gradient(100deg,#d98cb8,#c16fc3)}.action.mint{background:linear-gradient(100deg,#79b99d,#69a9aa)}.action.light{background:#f0e7fb;color:#70549b;box-shadow:none}
+.field{border-radius:12px;border-color:#e7dcf1;background:#fff;color:#33245d;font-size:11px}
+.field:focus{outline:2px solid #d5b9f1;border-color:#b991df}
+.mood{border-radius:14px;background:#faf6ff;border-color:#eee3f6;color:#4a3970}.mood.selected{background:#eee1ff;border-color:#bfa1e6}
+.mission{border-color:#eee5f5}.tick{border-radius:9px;border-color:#c8b3e4}.tick.done{background:#8c68c2;border-color:#8c68c2}
+.progress{background:#eee4f6;border-radius:20px}.progress span{background:linear-gradient(90deg,#a16bdd,#df83c8)}
+.tile{border-radius:17px;box-shadow:0 6px 18px #684a9112}.tile:before{background:linear-gradient(0deg,#35244f99,#39294a0a 85%)}.tile strong{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px}
+.upload{border-radius:16px;background:#fbf8ff;border-color:#d8c6ec}.gallery img{border-radius:15px}.dream{border-radius:16px;background:#fff8ec;border-color:#f0e4d4}.dream img{border-radius:11px}
+.advent-hero{border-radius:20px;background:linear-gradient(110deg,#eee2ff,#fbe7f3 60%,#e7efff);box-shadow:0 8px 24px #76569a16}.advent-day{border-radius:16px;background:#fff;border-color:#eadff3}.advent-day-top{border-radius:14px 14px 0 0}.advent-day-body strong{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800}
+.game-card,.quest-card{border-radius:20px;background:linear-gradient(130deg,#f0e6ff,#fff0f6 65%,#e8f5f0)}
+.privacy{background:#f3eafb;border-radius:14px;color:#806e96}
+.toast{border-radius:25px;background:#4d367d}
+.auth-card{border:1px solid #fff;border-radius:25px;box-shadow:0 18px 50px #65488b24;background:#ffffffed}
+.footer{color:#9a8caf}
+@media(max-width:850px){.app{padding:14px}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;position:static}.nav{min-width:max-content}.side-note{display:none}.hero{grid-template-columns:1fr}.hero-art{min-height:110px}.hero:after{right:12px}}
+@media(max-width:560px){.app{padding:10px}.top{padding:10px}.hero{padding:19px;min-height:0}.hero-art{display:none}.hero h2{font-size:30px}.section-head h2{font-size:23px}.card{padding:15px}.nav{padding:8px}.nav .ico{width:28px;height:28px}}
 </style></head>
 <body>
 <div class="auth-overlay" id="authOverlay"><section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -303,7 +352,7 @@ q('#childMessageSend').addEventListener('click',async()=>{if(!familyParentId)ret
 async function loadCloudState(user){cloudUser=user;try{const {data,error}=await cloudClient.from('user_app_data').select('payload,data_key').eq('owner_id',user.id).eq('app_code','my-universe').eq('data_key','state').maybeSingle();if(error)throw error;if(data&&data.payload&&typeof data.payload==='object'){state={...state,...data.payload};localStorage.setItem(KEY,JSON.stringify(state));renderAll();await loadFamilyChildFeatures();setAuthStatus('Твой прогресс загружен из облака ☁️')}else{setAuthStatus('Переносим сохранённый прогресс с этого устройства…');await saveCloudNow();await loadFamilyChildFeatures()}await cloudClient.from('profiles').upsert({id:user.id,display_name:(q('#authName').value||state.playerName||'').trim()},{onConflict:'id'});await cloudClient.from('usage_events').insert({user_id:user.id,app_code:'my-universe',event_name:'sign_in'})}catch(error){console.error('Cloud load failed',error);setAuthStatus('Ошибка синхронизации: '+(error.message||'проверь подключение и политики доступа'))}showAuth(false)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Память почти заполнена. Сохрани копию и удали часть старых фото.')}queueCloudSave()};
 function toast(t){const el=q('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
-function showTab(id){qa('.panel').forEach(p=>p.classList.toggle('active',p.id===id));qa('.nav').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}window.showTab=showTab;
+function showTab(id){qa('.panel').forEach(p=>p.classList.toggle('active',p.id===id));qa('.nav').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'});}window.showTab=showTab;
 qa('.nav').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 function cycleKey(kind){const d=new Date();if(kind==='daily')return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(kind==='monthly')return d.getFullYear()+'-'+(d.getMonth()+1);const monday=new Date(d);monday.setDate(d.getDate()-((d.getDay()+6)%7));return monday.getFullYear()+'-'+(monday.getMonth()+1)+'-'+monday.getDate()}function level(){return Math.floor(state.xp/50)+1}function refreshStats(){q('#xp').textContent=state.xp;q('#level').textContent=level();q('#missionXp').textContent=state.xp;q('#missionLevel').textContent=level();q('#xpBar').style.width=(state.xp%50/50*100)+'%';q('#xpHint').textContent='До следующего уровня осталось '+(50-state.xp%50)+' звёзд';q('#moodStat').textContent=state.mood||'—'}
 function renderMissions(id,items,kind){const el=q(id);el.innerHTML='';items.forEach((name,i)=>{const key=kind+'-'+cycleKey(kind)+'-'+i;const done=!!state.missions[key];const div=document.createElement('div');div.className='mission';div.innerHTML='<button class="tick '+(done?'done':'')+'" aria-label="Отметить">'+(done?'✓':'')+'</button><div><strong></strong><small>'+(kind==='daily'?'⭐ +5 звёзд':kind==='weekly'?'🌷 +10 звёзд':'🌙 +15 звёзд')+'</small></div>';div.querySelector('strong').textContent=name;div.querySelector('button').onclick=()=>{if(!state.missions[key]){state.missions[key]=true;const points=kind==='daily'?5:kind==='weekly'?10:15;state.xp+=points;state.gems=(state.gems||0)+points;recordActivity('mission',name,points,kind==='daily'?'Ежедневная миссия':kind==='weekly'?'Еженедельная миссия':'Ежемесячная миссия');save();renderAll();toast('Маленькая победа! +'+points+' звёзд ✨')}};el.append(div)})}
