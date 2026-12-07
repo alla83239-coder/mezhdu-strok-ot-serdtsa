@@ -293,8 +293,8 @@ function fpSearchLinks(){const theme=$('#scTheme')?.value.trim()||$('#scTitle')?
 $('#fpAddDish').addEventListener('click',()=>{const name=$('#fpDishName').value.trim();if(!name){$('#fpDishName').focus();return}fpDishes.push({name,price:fpNum('fpDishPrice')});$('#fpDishName').value='';$('#fpDishPrice').value='';fpUpdate()});
 $('#fpMenuItems').addEventListener('input',e=>{const n=e.target.dataset.fpName,p=e.target.dataset.fpPrice;if(n!==undefined)fpDishes[Number(n)].name=e.target.value;if(p!==undefined)fpDishes[Number(p)].price=Math.max(0,Number(e.target.value)||0);fpUpdate(false)});
 $('#fpMenuItems').addEventListener('click',e=>{const b=e.target.closest('[data-fp-remove]');if(b){fpDishes.splice(Number(b.dataset.fpRemove),1);fpUpdate()}});
-['fpBudget','fpVenue','fpProps','fpDecor','fpGift','fpOther','scCount'].forEach(id=>$('#'+id)?.addEventListener('input',fpUpdate));
-['scTheme','scTitle','scAge','fpCity'].forEach(id=>$('#'+id)?.addEventListener('input',fpSearchLinks));
+['fpBudget','fpVenue','fpProps','fpDecor','fpGift','fpOther'].forEach(id=>$('#'+id)?.addEventListener('input',fpUpdate));$('#scCount')?.addEventListener('input',()=>{fpUpdate();fpRenderRecipes()});
+['scTheme','scTitle','scAge','fpCity'].forEach(id=>$('#'+id)?.addEventListener('input',()=>{fpSearchLinks();fpRenderRecipes();fpRenderProps()}));
 fpLoad();fpSearchLinks();fpUpdate();fpRenderRecipes();fpRenderProps();
 $('#printScenario').addEventListener('click',()=>{if(currentScenario)window.print();else $('#scenarioStatus').textContent='Сначала сформируй сценарий.'});
 $('#copyScenario').addEventListener('click',async()=>{if(!currentScenario){$('#scenarioStatus').textContent='Сначала сформируй сценарий.';return}try{await navigator.clipboard.writeText(currentScenario.text);$('#scenarioStatus').textContent='Текст скопирован.'}catch{$('#scenarioStatus').textContent='Не удалось скопировать. Используй печать / PDF.'}});
