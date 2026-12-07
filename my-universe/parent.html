@@ -16,9 +16,22 @@
 <section class="card auth" id="authCard"><div class="kicker">Семейное пространство</div><h1>Рядом с её вселенной</h1><p class="muted">Войди в родительский аккаунт, чтобы видеть достижения и динамику прогресса. Личные записи, фотографии и дневник ребёнка остаются закрытыми.</p>
 <form id="authForm"><label class="label" for="parentName">Как тебя называть?</label><input class="field" id="parentName" type="text" autocomplete="name" maxlength="60" placeholder="Имя родителя"><label class="label" for="email">Электронная почта</label><input class="field" id="email" type="email" autocomplete="email" required><label class="label" for="password">Пароль</label><input class="field" id="password" type="password" autocomplete="current-password" minlength="8" required><div class="actions"><button class="btn" type="submit">Войти</button><button class="btn secondary" type="button" id="registerBtn">Создать аккаунт</button></div></form><div class="status" id="status" role="status">Для родительского кабинета используй отдельный аккаунт, не аккаунт дочери.</div><div class="privacy">Доступ к прогрессу появится после безопасной привязки двух аккаунтов. Самостоятельно открыть чужие данные невозможно.</div></section>
 <section id="dashboard" class="hidden">
-<div class="hero card"><div class="kicker">MY UNIVERSE · семейный обзор</div><h1>Маленькие шаги — большие открытия</h1><p class="muted">Здесь отображаются только общие показатели прогресса, которые ребёнок разрешил показывать родителю.</p></div>
-<div class="card" id="childCard"><h2 class="section-title">Прогресс ребёнка</h2><div class="empty" id="emptyState">Проверяем семейную связь…</div><div id="childContent" class="hidden"><div class="child"><div><h2 id="childName">Моя звёздочка</h2><div class="muted" id="updatedAt">Данные ещё не обновлялись</div><div class="bar"><span id="levelBar"></span></div><div class="muted" id="levelHint"></div></div><div class="kicker">Личный маршрут</div></div><div class="stats"><div class="stat"><small>Уровень</small><strong id="level">—</strong></div><div class="stat"><small>Звёзды опыта</small><strong id="xp">—</strong></div><div class="stat"><small>Выполнено миссий</small><strong id="missions">—</strong></div><div class="stat"><small>Окошки адвента</small><strong id="advent">—</strong></div></div></div></div>
-<div class="privacy">Приватность: этот кабинет не загружает и не показывает тексты личного дневника, фотографии, мечты, переписки или другие личные материалы.</div>
+<div class="hero card"><div class="kicker">MY UNIVERSE · панель родителя</div><h1>Активность и достижения</h1><p class="muted">Сводка выполненных заданий, миссий и динамики. Здесь нет личных записей, фотографий или содержимого дневника.</p></div>
+<div class="card" id="childCard">
+ <div class="child"><div><div class="kicker">УЧЁТНАЯ ЗАПИСЬ РЕБЁНКА</div><h2 id="childName">—</h2><div class="muted" id="updatedAt">Ожидаем синхронизацию</div></div><div class="kicker" id="syncState">ПОДКЛЮЧЕНИЕ</div></div>
+ <div class="stats">
+  <div class="stat"><small>Всего выполнено</small><strong id="totalDone">—</strong></div><div class="stat"><small>Миссии</small><strong id="missions">—</strong></div><div class="stat"><small>Адвент-задания</small><strong id="advent">—</strong></div><div class="stat"><small>Опыт · XP</small><strong id="xp">—</strong></div>
+ </div><div class="stats">
+  <div class="stat"><small>Уровень</small><strong id="level">—</strong></div><div class="stat"><small>Звёзды</small><strong id="gems">—</strong></div><div class="stat"><small>Выполнено за 7 дней</small><strong id="weekDone">—</strong></div><div class="stat"><small>Последнее задание</small><strong id="lastDone" style="font:600 13px 'DM Sans',sans-serif">—</strong></div>
+ </div>
+</div>
+<div class="card">
+ <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 class="section-title" style="margin:0">Журнал активности</h2><button class="btn secondary" id="exportBtn" type="button">Скачать CSV</button></div>
+ <div class="row" style="margin-bottom:14px"><select class="field" id="typeFilter" style="max-width:230px;margin:0"><option value="all">Все типы заданий</option><option value="mission">Миссии</option><option value="advent">Адвент</option><option value="riddle">Загадки</option><option value="custom">Личные миссии</option></select><input class="field" id="fromDate" type="date" aria-label="Дата с" style="max-width:170px;margin:0"><input class="field" id="toDate" type="date" aria-label="Дата по" style="max-width:170px;margin:0"><button class="btn secondary" id="resetFilters" type="button">Сбросить</button></div>
+ <div id="activitySummary" class="muted" style="margin-bottom:10px">Записи появятся после синхронизации новых выполнений.</div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px"><thead><tr style="text-align:left;color:#938999"><th style="padding:11px 8px">Задание</th><th style="padding:11px 8px">Раздел</th><th style="padding:11px 8px">Дата и время</th><th style="padding:11px 8px">Опыт</th></tr></thead><tbody id="activityRows"></tbody></table></div><div id="activityEmpty" class="empty hidden">За выбранный период заданий не найдено.</div>
+</div>
+<div class="privacy">Приватность: отображаются только факты выполнения заданий и начисленные баллы. Тексты личного дневника, фотографии, мечты, переписки и другие личные материалы не передаются в родительский кабинет.</div>
 </section>
 <div class="footer">MY UNIVERSE · PRIVATE FAMILY SPACE</div>
 </div>
@@ -30,28 +43,40 @@ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)
 const $=s=>document.querySelector(s);
 function message(t){$('#status').textContent=t}
 function fmt(v){if(!v)return 'Пока нет данных';const d=new Date(v);return Number.isNaN(d.getTime())?'Пока нет данных':d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}
+let currentActivity=[];
+const typeNames={mission:'Миссия',advent:'Адвент',riddle:'Загадка',custom:'Личная миссия'};
+function renderActivity(){
+ const type=$('#typeFilter').value,from=$('#fromDate').value,to=$('#toDate').value;
+ const filtered=currentActivity.filter(x=>{const d=new Date(x.completedAt);if(!Number.isFinite(d.getTime()))return false;const day=d.toISOString().slice(0,10);return (type==='all'||x.type===type)&&(!from||day>=from)&&(!to||day<=to)}).sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt));
+ $('#activitySummary').textContent='Показано '+filtered.length+' из '+currentActivity.length+' выполнений';$('#activityRows').innerHTML='';$('#activityEmpty').classList.toggle('hidden',filtered.length>0);
+ if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='muted';td.style.padding='18px 8px';td.textContent='Нет записей по выбранным фильтрам';tr.append(td);$('#activityRows').append(tr);return}
+ filtered.forEach(x=>{const tr=document.createElement('tr');tr.style.borderTop='1px solid #eee6ee';[x.title||'Задание',typeNames[x.type]||'Другое',fmt(x.completedAt),x.points?('+'+x.points+' XP'):'—'].forEach((v,i)=>{const td=document.createElement('td');td.style.padding='12px 8px';td.textContent=v;if(i===2)td.style.whiteSpace='nowrap';tr.append(td)});$('#activityRows').append(tr)});
+}
+function exportActivity(){
+ const rows=[['Задание','Тип','Дата и время','Опыт'],...currentActivity.map(x=>[x.title||'',typeNames[x.type]||x.type||'',fmt(x.completedAt),x.points||0])];
+ const csv='\\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\\r\\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='my-universe-activity.csv';a.click();URL.revokeObjectURL(url);
+}
 async function loadDashboard(){
  const {data:{user},error:sessionError}=await client.auth.getUser();
  if(sessionError||!user){$('#authCard').classList.remove('hidden');$('#dashboard').classList.add('hidden');$('#topActions').classList.add('hidden');return}
- $('#authCard').classList.add('hidden');$('#dashboard').classList.remove('hidden');$('#topActions').classList.remove('hidden');$('#emptyState').textContent='Ищем подтверждённую семейную связь…';$('#emptyState').classList.remove('hidden');$('#childContent').classList.add('hidden');
+ $('#authCard').classList.add('hidden');$('#dashboard').classList.remove('hidden');$('#topActions').classList.remove('hidden');
  const {data:links,error:linkError}=await client.from('parent_child_links').select('child_id').eq('parent_id',user.id);
- if(linkError){$('#emptyState').textContent='Не удалось проверить семейную связь: '+linkError.message;return}
- if(!links||!links.length){$('#emptyState').textContent='Аккаунт родителя создан, но пока не связан с аккаунтом ребёнка. После проверки аккаунтов мы добавим безопасную связь. Личные записи ребёнка не открываются.';return}
+ if(linkError){$('#childName').textContent='Не удалось загрузить семейную связь';$('#updatedAt').textContent=linkError.message;return}
+ if(!links||!links.length){$('#childName').textContent='Аккаунт ребёнка не привязан';$('#updatedAt').textContent='Проверь семейную связь в Supabase';currentActivity=[];renderActivity();return}
  const childIds=links.map(x=>x.child_id);
- const [{data:profiles,error:profileError},{data:rows,error:dataError}]=await Promise.all([
-  client.from('profiles').select('id,display_name').in('id',childIds),
-  client.from('user_app_data').select('owner_id,payload,updated_at').eq('app_code','my-universe').eq('data_key','progress').eq('access_level','progress').in('owner_id',childIds)
- ]);
- if(profileError||dataError){$('#emptyState').textContent='Не удалось загрузить показатели: '+(profileError||dataError).message;return}
+ const [{data:profiles,error:profileError},{data:rows,error:dataError}]=await Promise.all([client.from('profiles').select('id,display_name').in('id',childIds),client.from('user_app_data').select('owner_id,payload,updated_at').eq('app_code','my-universe').eq('data_key','progress').eq('access_level','progress').in('owner_id',childIds)]);
+ if(profileError||dataError){$('#childName').textContent='Ошибка загрузки данных';$('#updatedAt').textContent=(profileError||dataError).message;return}
  const p=profiles&&profiles[0],r=rows&&rows[0];
- if(!p||!r){$('#emptyState').textContent='Семейная связь найдена. Данные прогресса появятся после первой синхронизации аккаунта ребёнка.';return}
- const d=r.payload||{},xp=Number(d.xp||0),lvl=Number(d.level||1);
- $('#childName').textContent=d.playerName||p.display_name||'Моя звёздочка';
- $('#updatedAt').textContent='Последняя синхронизация: '+fmt(d.updatedAt||r.updated_at);
- $('#level').textContent=lvl;$('#xp').textContent=xp;$('#missions').textContent=Number(d.completedMissions||0);$('#advent').textContent=Number(d.adventCompleted||0);
- $('#levelBar').style.width=(xp%50/50*100)+'%';$('#levelHint').textContent='До следующего уровня: '+(50-xp%50)+' звёзд';
- $('#emptyState').classList.add('hidden');$('#childContent').classList.remove('hidden');
+ if(!p||!r){$('#childName').textContent=p?.display_name||'Данные ещё не синхронизированы';$('#updatedAt').textContent='Открой MY UNIVERSE на устройстве ребёнка и дождись синхронизации.';currentActivity=[];renderActivity();return}
+ const d=r.payload||{};currentActivity=Array.isArray(d.activityLog)?d.activityLog:[];
+ const xp=Number(d.xp||0),missions=Number(d.completedMissions||0),advent=Number(d.adventCompleted||0);
+ $('#childName').textContent=d.playerName||p.display_name||'Профиль ребёнка';$('#updatedAt').textContent='Последняя синхронизация: '+fmt(d.updatedAt||r.updated_at);$('#syncState').textContent='СИНХРОНИЗИРОВАНО';
+ $('#level').textContent=Number(d.level||1);$('#xp').textContent=xp;$('#gems').textContent=Number(d.gems||0);$('#missions').textContent=missions;$('#advent').textContent=advent;$('#totalDone').textContent=missions+advent+currentActivity.filter(x=>x.type==='riddle'||x.type==='custom').length;
+ const weekAgo=Date.now()-7*86400000;$('#weekDone').textContent=currentActivity.filter(x=>new Date(x.completedAt).getTime()>=weekAgo).length;
+ $('#lastDone').textContent=currentActivity.length?fmt(currentActivity.slice().sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt))[0].completedAt):'Пока нет';renderActivity();
 }
+$('#typeFilter').addEventListener('change',renderActivity);$('#fromDate').addEventListener('change',renderActivity);$('#toDate').addEventListener('change',renderActivity);$('#resetFilters').addEventListener('click',()=>{$('#typeFilter').value='all';$('#fromDate').value='';$('#toDate').value='';renderActivity()});$('#exportBtn').addEventListener('click',exportActivity);
 $('#registerBtn').addEventListener('click',async()=>{const email=$('#email').value.trim(),password=$('#password').value,name=$('#parentName').value.trim();if(!name||!email||password.length<8){message('Укажи имя, почту и пароль не короче 8 символов.');return}message('Создаём родительский аккаунт…');const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});if(error){message(error.message);return}if(data.session){await loadDashboard()}else{message('Аккаунт создан. Подтверди адрес по ссылке в письме, затем вернись сюда и войди.')}});
 $('#authForm').addEventListener('submit',async e=>{e.preventDefault();message('Входим в родительский аккаунт…');const {data,error}=await client.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error){message(error.message);return}await loadDashboard()});
 $('#logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();$('#dashboard').classList.add('hidden');$('#authCard').classList.remove('hidden');$('#topActions').classList.add('hidden');message('Ты вышла из родительского кабинета.')});
