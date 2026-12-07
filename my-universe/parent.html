@@ -27,7 +27,7 @@
 </div>
 <div class="card">
  <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 class="section-title" style="margin:0">Журнал активности</h2><button class="btn secondary" id="exportBtn" type="button">Скачать CSV</button></div>
- <div class="row" style="margin-bottom:14px"><select class="field" id="typeFilter" style="max-width:230px;margin:0"><option value="all">Все типы заданий</option><option value="mission">Миссии</option><option value="advent">Адвент</option><option value="riddle">Загадки</option><option value="custom">Личные миссии</option></select><input class="field" id="fromDate" type="date" aria-label="Дата с" style="max-width:170px;margin:0"><input class="field" id="toDate" type="date" aria-label="Дата по" style="max-width:170px;margin:0"><button class="btn secondary" id="resetFilters" type="button">Сбросить</button></div>
+ <div class="row" style="margin-bottom:14px"><select class="field" id="typeFilter" style="max-width:230px;margin:0"><option value="all">Все типы заданий</option><option value="mission">Миссии</option><option value="advent">Адвент</option><option value="riddle">Загадки</option><option value="custom">Личные миссии</option><option value="calendar">Календарные задания</option></select><input class="field" id="fromDate" type="date" aria-label="Дата с" style="max-width:170px;margin:0"><input class="field" id="toDate" type="date" aria-label="Дата по" style="max-width:170px;margin:0"><button class="btn secondary" id="resetFilters" type="button">Сбросить</button></div>
  <div id="activitySummary" class="muted" style="margin-bottom:10px">Записи появятся после синхронизации новых выполнений.</div>
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px"><thead><tr style="text-align:left;color:#938999"><th style="padding:11px 8px">Задание</th><th style="padding:11px 8px">Раздел</th><th style="padding:11px 8px">Дата и время</th><th style="padding:11px 8px">Опыт</th></tr></thead><tbody id="activityRows"></tbody></table></div><div id="activityEmpty" class="empty hidden">За выбранный период заданий не найдено.</div>
 </div>
@@ -44,7 +44,7 @@ const $=s=>document.querySelector(s);
 function message(t){$('#status').textContent=t}
 function fmt(v){if(!v)return 'Пока нет данных';const d=new Date(v);return Number.isNaN(d.getTime())?'Пока нет данных':d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}
 let currentActivity=[];
-const typeNames={mission:'Миссия',advent:'Адвент',riddle:'Загадка',custom:'Личная миссия'};
+const typeNames={mission:'Миссия',advent:'Адвент',riddle:'Загадка',custom:'Личная миссия',calendar:'Календарное задание'};
 function renderActivity(){
  const type=$('#typeFilter').value,from=$('#fromDate').value,to=$('#toDate').value;
  const filtered=currentActivity.filter(x=>{const d=new Date(x.completedAt);if(!Number.isFinite(d.getTime()))return false;const day=d.toISOString().slice(0,10);return (type==='all'||x.type===type)&&(!from||day>=from)&&(!to||day<=to)}).sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt));
@@ -72,7 +72,7 @@ async function loadDashboard(){
  const d=r.payload||{};currentActivity=Array.isArray(d.activityLog)?d.activityLog:[];
  const xp=Number(d.xp||0),missions=Number(d.completedMissions||0),advent=Number(d.adventCompleted||0);
  $('#childName').textContent=d.playerName||p.display_name||'Профиль ребёнка';$('#updatedAt').textContent='Последняя синхронизация: '+fmt(d.updatedAt||r.updated_at);$('#syncState').textContent='СИНХРОНИЗИРОВАНО';
- $('#level').textContent=Number(d.level||1);$('#xp').textContent=xp;$('#gems').textContent=Number(d.gems||0);$('#missions').textContent=missions;$('#advent').textContent=advent;$('#totalDone').textContent=missions+advent+currentActivity.filter(x=>x.type==='riddle'||x.type==='custom').length;
+ $('#level').textContent=Number(d.level||1);$('#xp').textContent=xp;$('#gems').textContent=Number(d.gems||0);$('#missions').textContent=missions;$('#advent').textContent=advent;$('#totalDone').textContent=missions+advent+currentActivity.filter(x=>x.type==='riddle'||x.type==='custom'||x.type==='calendar').length;
  const weekAgo=Date.now()-7*86400000;$('#weekDone').textContent=currentActivity.filter(x=>new Date(x.completedAt).getTime()>=weekAgo).length;
  $('#lastDone').textContent=currentActivity.length?fmt(currentActivity.slice().sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt))[0].completedAt):'Пока нет';renderActivity();
 }
