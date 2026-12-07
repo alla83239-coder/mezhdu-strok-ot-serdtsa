@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8efff"><title>MY UNIVERSE — кабинет родителя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#40394d;--muted:#81798b;--line:#eee6ee;--lav:#eee7f5;--pink:#f5e8ec;--mint:#e7f1eb;--paper:#fffdfd;--purple:#91799d;--shadow:0 16px 45px #55465d10}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#f1e9f5,transparent 36%),radial-gradient(ellipse at 95% 10%,#f7ecee,transparent 32%),#faf8f7;color:var(--ink);font-family:'DM Sans',sans-serif}.wrap{max-width:1120px;margin:auto;padding:30px 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:#eee5f2;display:grid;place-items:center;font-size:23px}.brand strong{display:block;font:600 22px 'Playfair Display',serif;letter-spacing:1.2px}.brand small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9a8b9b}.btn{border:0;border-radius:4px;padding:12px 17px;background:#8e7898;color:#fff;font-weight:700;font-size:12px;cursor:pointer}.btn.secondary{background:#f0eaf1;color:#685a70}.btn:disabled{opacity:.5;cursor:default}.card{background:#fffdfd;border:1px solid var(--line);border-radius:7px;padding:24px;box-shadow:var(--shadow)}.auth{max-width:480px;margin:9vh auto}.kicker{font-size:10px;letter-spacing:1.8px;color:#907b9b;font-weight:800;text-transform:uppercase}.auth h1,.hero h1{font:600 36px/1.1 'Playfair Display',serif;margin:13px 0}.muted{color:var(--muted);font-size:13px;line-height:1.65}.label{display:block;font-size:11px;font-weight:800;margin:15px 0 6px}.field{width:100%;border:1px solid var(--line);border-radius:4px;padding:13px;background:#fff;color:var(--ink);font:13px 'DM Sans',sans-serif}.actions{display:flex;gap:9px;margin-top:17px}.actions .btn{flex:1}.status{margin-top:15px;color:#806a91;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.privacy{background:#f6f1f5;border-radius:4px;padding:13px;margin-top:18px;color:#827786;font-size:11px;line-height:1.6}.hero{padding:34px;background:linear-gradient(110deg,#eee7f2,#f5e9ec 62%,#e8efeb);margin-bottom:20px}.hero h1{margin-bottom:7px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);padding:17px;border-radius:5px}.stat small{display:block;color:#938999;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.stat strong{display:block;font:600 28px 'Playfair Display',serif;margin-top:7px}.child{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.child h2{font:600 25px 'Playfair Display',serif;margin:0 0 5px}.bar{height:8px;background:#f0ebf0;margin-top:13px;max-width:420px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#9b87a8,#d6aebc);width:0}.section-title{font:600 23px 'Playfair Display',serif;margin:0 0 14px}.empty{padding:25px;background:#faf7fa;border-radius:5px;color:var(--muted);font-size:13px;line-height:1.7}.hidden{display:none!important}.footer{text-align:center;color:#a39aa5;font-size:10px;letter-spacing:1px;margin:35px 0 10px}@media(max-width:700px){.wrap{padding:18px 13px}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:24px}.hero h1{font-size:30px}.card{padding:19px}.child{grid-template-columns:1fr}.top{align-items:flex-start}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><strong>MY UNIVERSE</strong><small>кабинет родителя</small></div></div><div id="topActions" class="hidden"><button class="btn secondary" id="refreshBtn">Обновить данные</button> <button class="btn secondary" id="logoutBtn">Выйти</button></div></header>
+<section class="card auth" id="authCard"><div class="kicker">Семейное пространство</div><h1>Рядом с её вселенной</h1><p class="muted">Войди в родительский аккаунт, чтобы видеть достижения и динамику прогресса. Личные записи, фотографии и дневник ребёнка остаются закрытыми.</p>
+<form id="authForm"><label class="label" for="email">Электронная почта</label><input class="field" id="email" type="email" autocomplete="email" required><label class="label" for="password">Пароль</label><input class="field" id="password" type="password" autocomplete="current-password" minlength="8" required><div class="actions"><button class="btn" type="submit">Войти</button></div></form><div class="status" id="status" role="status">Для родительского кабинета используй отдельный аккаунт, не аккаунт дочери.</div><div class="privacy">Доступ к прогрессу появится после безопасной привязки двух аккаунтов. Самостоятельно открыть чужие данные невозможно.</div></section>
+<section id="dashboard" class="hidden">
+<div class="hero card"><div class="kicker">MY UNIVERSE · семейный обзор</div><h1>Маленькие шаги — большие открытия</h1><p class="muted">Здесь отображаются только общие показатели прогресса, которые ребёнок разрешил показывать родителю.</p></div>
+<div class="card" id="childCard"><h2 class="section-title">Прогресс ребёнка</h2><div class="empty" id="emptyState">Проверяем семейную связь…</div><div id="childContent" class="hidden"><div class="child"><div><h2 id="childName">Моя звёздочка</h2><div class="muted" id="updatedAt">Данные ещё не обновлялись</div><div class="bar"><span id="levelBar"></span></div><div class="muted" id="levelHint"></div></div><div class="kicker">Личный маршрут</div></div><div class="stats"><div class="stat"><small>Уровень</small><strong id="level">—</strong></div><div class="stat"><small>Звёзды опыта</small><strong id="xp">—</strong></div><div class="stat"><small>Выполнено миссий</small><strong id="missions">—</strong></div><div class="stat"><small>Окошки адвента</small><strong id="advent">—</strong></div></div></div></div>
+<div class="privacy">Приватность: этот кабинет не загружает и не показывает тексты личного дневника, фотографии, мечты, переписки или другие личные материалы.</div>
+</section>
+<div class="footer">MY UNIVERSE · PRIVATE FAMILY SPACE</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://zdxmgwnkibmigaplvlbk.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tHOlKnfi5KJjXRQJCX8Lwg_Ws7cxSHt';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);
+function message(t){$('#status').textContent=t}
+function fmt(v){if(!v)return 'Пока нет данных';const d=new Date(v);return Number.isNaN(d.getTime())?'Пока нет данных':d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}
+async function loadDashboard(){
+ const {data:{user},error:sessionError}=await client.auth.getUser();
+ if(sessionError||!user){$('#authCard').classList.remove('hidden');$('#dashboard').classList.add('hidden');$('#topActions').classList.add('hidden');return}
+ $('#authCard').classList.add('hidden');$('#dashboard').classList.remove('hidden');$('#topActions').classList.remove('hidden');$('#emptyState').textContent='Ищем подтверждённую семейную связь…';$('#emptyState').classList.remove('hidden');$('#childContent').classList.add('hidden');
+ const {data:links,error:linkError}=await client.from('parent_child_links').select('child_id').eq('parent_id',user.id);
+ if(linkError){$('#emptyState').textContent='Не удалось проверить семейную связь: '+linkError.message;return}
+ if(!links||!links.length){$('#emptyState').textContent='Аккаунт родителя создан, но пока не связан с аккаунтом ребёнка. После проверки аккаунтов мы добавим безопасную связь. Личные записи ребёнка не открываются.';return}
+ const childIds=links.map(x=>x.child_id);
+ const [{data:profiles,error:profileError},{data:rows,error:dataError}]=await Promise.all([
+  client.from('profiles').select('id,display_name').in('id',childIds),
+  client.from('user_app_data').select('owner_id,payload,updated_at').eq('app_code','my-universe').eq('data_key','progress').eq('access_level','progress').in('owner_id',childIds)
+ ]);
+ if(profileError||dataError){$('#emptyState').textContent='Не удалось загрузить показатели: '+(profileError||dataError).message;return}
+ const p=profiles&&profiles[0],r=rows&&rows[0];
+ if(!p||!r){$('#emptyState').textContent='Семейная связь найдена. Данные прогресса появятся после первой синхронизации аккаунта ребёнка.';return}
+ const d=r.payload||{},xp=Number(d.xp||0),lvl=Number(d.level||1);
+ $('#childName').textContent=d.playerName||p.display_name||'Моя звёздочка';
+ $('#updatedAt').textContent='Последняя синхронизация: '+fmt(d.updatedAt||r.updated_at);
+ $('#level').textContent=lvl;$('#xp').textContent=xp;$('#missions').textContent=Number(d.completedMissions||0);$('#advent').textContent=Number(d.adventCompleted||0);
+ $('#levelBar').style.width=(xp%50/50*100)+'%';$('#levelHint').textContent='До следующего уровня: '+(50-xp%50)+' звёзд';
+ $('#emptyState').classList.add('hidden');$('#childContent').classList.remove('hidden');
+}
+$('#authForm').addEventListener('submit',async e=>{e.preventDefault();message('Входим в родительский аккаунт…');const {data,error}=await client.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error){message(error.message);return}await loadDashboard()});
+$('#logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();$('#dashboard').classList.add('hidden');$('#authCard').classList.remove('hidden');$('#topActions').classList.add('hidden');message('Ты вышла из родительского кабинета.')});
+$('#refreshBtn').addEventListener('click',loadDashboard);
+client.auth.getSession().then(({data})=>{if(data.session)loadDashboard()});
+</script>
+</body></html>
