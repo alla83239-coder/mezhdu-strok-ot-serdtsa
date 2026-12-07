@@ -81,7 +81,7 @@ async function loadDashboard(){
  $('#childName').textContent=d.playerName||p.display_name||'Профиль ребёнка';$('#updatedAt').textContent='Последняя синхронизация: '+fmt(d.updatedAt||r.updated_at);$('#syncState').textContent='СИНХРОНИЗИРОВАНО';
  $('#level').textContent=Number(d.level||1);$('#xp').textContent=xp;$('#gems').textContent=Number(d.gems||0);$('#missions').textContent=missions;$('#advent').textContent=advent;$('#totalDone').textContent=missions+advent+currentActivity.filter(x=>x.type==='riddle'||x.type==='custom'||x.type==='calendar').length;
  const weekAgo=Date.now()-7*86400000;$('#weekDone').textContent=currentActivity.filter(x=>new Date(x.completedAt).getTime()>=weekAgo).length;
- $('#lastDone').textContent=currentActivity.length?fmt(currentActivity.slice().sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt))[0].completedAt):'Пока нет';renderActivity();
+ $('#lastDone').textContent=currentActivity.length?fmt(currentActivity.slice().sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt))[0].completedAt):'Пока нет';renderActivity();await loadFamilyTools();
 }
 let familyChildId=null;
 function familyMsg(id,msg){const el=$(id);if(el)el.textContent=msg}
