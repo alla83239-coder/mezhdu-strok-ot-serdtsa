@@ -548,7 +548,7 @@ renderAll();
 
 (async function initSupabaseAuth(){
  if(!window.supabase||!window.supabase.createClient){setAuthStatus('Не удалось загрузить модуль авторизации. Проверь подключение к интернету.');return}
- cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'my-universe-child-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  q('#accountBtn').addEventListener('click',()=>showAuth(true));
  q('#authClose').addEventListener('click',()=>showAuth(false));
  q('#authSignOut').addEventListener('click',async()=>{await cloudClient.auth.signOut();cloudUser=null;showAuth(true);setAuthStatus('Ты вышла из аккаунта. Локальная копия осталась на этом устройстве.')});
