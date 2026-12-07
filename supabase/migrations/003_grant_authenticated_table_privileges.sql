@@ -8,6 +8,5 @@ grant select, insert, update, delete on table public.user_app_data to authentica
 grant select, insert on table public.usage_events to authenticated;
 grant select on table public.admin_users to authenticated;
 
--- The identity sequence used by usage_events may require explicit access
--- depending on how the table was originally created.
-grant usage, select on all sequences in schema public to authenticated;
+-- Required for the identity column on usage_events.
+grant usage, select on sequence public.usage_events_id_seq to authenticated;
