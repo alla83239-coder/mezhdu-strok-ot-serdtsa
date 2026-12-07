@@ -130,7 +130,7 @@ body{background:linear-gradient(115deg,#f8eaffcc,#fcecf8c9),url('https://www.tou
 <script>
 const SUPABASE_URL='https://zdxmgwnkibmigaplvlbk.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tHOlKnfi5KJjXRQJCX8Lwg_Ws7cxSHt';
-const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'my-universe-parent-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=s=>document.querySelector(s);
 function message(t){$('#status').textContent=t}
 function fmt(v){if(!v)return 'Пока нет данных';const d=new Date(v);return Number.isNaN(d.getTime())?'Пока нет данных':d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}
