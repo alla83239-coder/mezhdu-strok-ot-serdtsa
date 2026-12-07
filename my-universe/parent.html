@@ -68,6 +68,39 @@ body{background:radial-gradient(ellipse at 68% 0%,#f7d9ff 0,transparent 38%),lin
 @media(max-width:1250px){.parent-shell{grid-template-columns:250px minmax(0,1fr)}.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.task-card,.progress-card,.bonus-card,.question-card,.messages-card{grid-column:span 6}.activity-card{grid-column:span 12}.child-hero{grid-template-columns:90px 1fr 1fr}.hero-date{grid-column:1/-1;display:flex;justify-content:space-between}}
 @media(max-width:850px){.parent-sidebar{position:relative;height:auto;min-height:0}.parent-shell{grid-template-columns:1fr}.side-brand{padding:10px}.side-nav{display:flex;overflow:auto}.parent-nav{min-width:max-content;width:auto}.sidebar-note,.parent-sidebar:after{display:none}.parent-main{padding:18px}.task-card,.progress-card,.bonus-card,.question-card,.messages-card,.activity-card{grid-column:span 12}}
 @media(max-width:560px){.parent-heading{align-items:flex-start;flex-direction:column}.parent-heading h1{font-size:25px}.parent-profile{display:none}.child-hero{grid-template-columns:70px 1fr;padding:13px}.child-avatar{width:66px;height:66px;font-size:34px}.xp-block{grid-column:1/-1;border-left:0;padding:0}.hero-date{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:11px 9px}.metric-icon{width:34px;height:34px;flex-basis:34px}.metric strong{font-size:19px}.parent-main{padding:12px}}
+
+/* MY UNIVERSE PARENT — photo-led winter dashboard */
+:root{--ink:#261650;--muted:#796b91;--line:#eadcf5;--lav:#f0e4fb;--pink:#fbe7f5;--mint:#e7f7ed;--purple:#9460c4;--shadow:0 12px 32px #57377920}
+body{background:linear-gradient(115deg,#f8eaffcc,#fcecf8c9),url('https://www.tour-switzerland.ch/images/guides/switzerland-in-january.jpg') center top/cover fixed;color:var(--ink)}
+.top{background:linear-gradient(90deg,#f5e4ffb8,#fff0f8b5),url('https://paintwithdiamonds.com/cdn/shop/files/SnowyVillageTwilight_2048x.jpg?v=1733939969') center 45%/cover;border-bottom:1px solid #fff;padding:14px 28px 14px 320px;min-height:82px;box-shadow:0 8px 25px #4e2e7216}
+.parent-shell{grid-template-columns:298px minmax(0,1fr);min-height:calc(100vh - 82px)}
+.parent-sidebar{background:linear-gradient(180deg,#40266cdd 0%,#7449a4e8 52%,#9469b8e8 100%),url('https://paintwithdiamonds.com/cdn/shop/files/SnowyVillageTwilight_2048x.jpg?v=1733939969') center/cover;box-shadow:inset -1px 0 #ffffff35,8px 0 30px #43256b24}
+.side-brand{padding:12px 8px 22px}
+.parent-main{max-width:1800px;padding:24px 24px 38px}
+.parent-heading{padding:0 4px 8px}
+.child-hero{background:linear-gradient(90deg,#f1e4ffed 0%,#fff0f7d9 54%,#f8eaff80 100%),url('https://www.tour-switzerland.ch/images/guides/switzerland-in-january.jpg') center 47%/cover;border:1px solid #fff;box-shadow:0 12px 32px #53327624}
+.child-avatar{border:3px solid #fff;background:linear-gradient(145deg,#fff,#e6d3ff);box-shadow:0 8px 22px #7d58a533}
+.metric-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.metric,.card{background:#ffffffdf;border:1px solid #fff;box-shadow:0 10px 30px #56377a1c;backdrop-filter:blur(12px)}
+.card{border-radius:22px}
+.metric{border-radius:20px}
+.metric-icon{border:1px solid #fff;box-shadow:0 5px 13px #74538f15}
+.parent-nav{min-height:50px}
+.parent-nav .nav-svg{width:26px;height:26px;flex:0 0 26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.parent-nav.active{background:linear-gradient(100deg,#fff,#f8d7f0);color:#49326f}
+.btn{background:linear-gradient(105deg,#8e56bd,#c06bc0);box-shadow:0 6px 16px #70418d25}
+.btn.secondary{background:#f2e8fb;color:#6b4c91;box-shadow:none}
+.task-create{background:#f8f0ffde}
+.field{border-radius:12px}
+.progress-list i b{background:linear-gradient(90deg,#aa70d8,#df82c8)}
+.question-card{background:linear-gradient(140deg,#fffdfdE8,#f8e7f6E8)}
+.messages-card{background:linear-gradient(140deg,#fffdfdE8,#f1e8ffE8)}
+.privacy-banner{background:#f4eafaE8}
+.nav-svg{width:26px;height:26px;display:block;flex:0 0 26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1250px){.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.top{padding:12px 16px}.parent-shell{grid-template-columns:1fr}.parent-sidebar{position:relative;height:auto;min-height:0}.side-nav{display:flex;overflow:auto}.parent-nav{min-width:max-content;width:auto}.parent-main{padding:18px}}
+@media(max-width:560px){.parent-heading h1{font-size:25px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.child-hero{grid-template-columns:68px 1fr}.parent-main{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -103,7 +136,7 @@ function message(t){$('#status').textContent=t}
 function fmt(v){if(!v)return 'Пока нет данных';const d=new Date(v);return Number.isNaN(d.getTime())?'Пока нет данных':d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}
 let currentActivity=[];
 const parentScreenTitles={home:'Главная',progress:'Прогресс и миссии',school:'Учёба',chores:'Домашние обязанности',rewards:'Бонусы и награды',messages:'Вопрос дня и сообщения',calendar:'Календарь активности',reports:'Отчёты и аналитика',settings:'Настройки семьи'};
-function showParentScreen(name){document.querySelectorAll('.parent-nav').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));document.querySelectorAll('.parent-main [data-screen]').forEach(el=>{const screens=(el.dataset.screen||'').split(/\\s+/);el.classList.toggle('screen-hidden',!screens.includes(name))});const h=$('.parent-heading h1');if(h)h.textContent=parentScreenTitles[name]||'Панель родителя';const main=$('.parent-main');if(main)main.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+name)}
+function showParentScreen(name){document.querySelectorAll('.parent-nav').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));document.querySelectorAll('.parent-main [data-screen]').forEach(el=>{const screens=(el.dataset.screen||'').split(/\s+/);el.classList.toggle('screen-hidden',!screens.includes(name))});const h=$('.parent-heading h1');if(h)h.textContent=parentScreenTitles[name]||'Панель родителя';const main=$('.parent-main');if(main)main.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+name)}
 document.querySelectorAll('.parent-nav').forEach(b=>b.addEventListener('click',()=>showParentScreen(b.dataset.screen)));
 if(location.hash&&parentScreenTitles[location.hash.slice(1)])showParentScreen(location.hash.slice(1));
 
