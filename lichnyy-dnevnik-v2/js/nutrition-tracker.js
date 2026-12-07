@@ -37,6 +37,6 @@ $('ntDate').addEventListener('change',renderDay);$('ntToday').addEventListener('
 ['meals','waterNote','swelling','movement','note'].forEach(k=>{const el=$('nt-'+k);el.addEventListener('change',()=>{dayRecord($('ntDate').value)[k]=el.value;save()})});
 $('ntSave').addEventListener('click',()=>{const r=dayRecord($('ntDate').value);['meals','waterNote','swelling','movement','note'].forEach(k=>r[k]=$('nt-'+k).value);save();renderDay()});
 $('ntCustomForm').addEventListener('submit',e=>{e.preventDefault();const v=$('ntCustom').value.trim();if(v&&!getState().customAvoid.includes(v)){getState().customAvoid.push(v);$('ntCustom').value='';save();renderLists();renderDay()}});
-}
+}}
 document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
 })();
