@@ -73,3 +73,11 @@ with check(sender_id=auth.uid() and exists(select 1 from public.parent_child_lin
 drop policy if exists "messages receiver mark read" on public.family_messages;
 create policy "messages receiver mark read" on public.family_messages for update to authenticated
 using(receiver_id=auth.uid()) with check(receiver_id=auth.uid());
+
+-- Parents can read submitted work; children may resubmit work that was returned.
+drop policy if exists "task submission parent read" on public.family_task_submissions;
+create policy "task submission parent read" on public.family_task_submissions for select to authenticated
+using(exists(select 1 from public.family_tasks t where t.id=task_id and t.parent_id=auth.uid()));
+drop policy if exists "task submission child resubmit" on public.family_task_submissions;
+create policy "task submission child resubmit" on public.family_task_submissions for update to authenticated
+using(child_id=auth.uid()) with check(child_id=auth.uid() and status='submitted');
