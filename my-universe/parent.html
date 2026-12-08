@@ -309,10 +309,7 @@ function enterParentDemo(){
  $('#familyInviteResult').textContent='Семейная синхронизация будет подключена на следующем этапе. Сейчас показаны данные только этого устройства.';$('#createFamilyInvite').disabled=true;
  currentActivity=Array.isArray(childState.activityLog)?childState.activityLog:[];
  renderActivity();
- $('#schoolTasksList').innerHTML='<div class="empty">Локальный режим: школьные задания появятся после подключения семейной синхронизации.</div>';
- $('#choreTasksList').innerHTML='<div class="empty">Локальный режим: домашние обязанности появятся после подключения семейной синхронизации.</div>';
- $('#bonusHistory').textContent='Пока нет выданных бонусов.';
- $('#parentMessageList').innerHTML='<div class="empty">Семейные сообщения появятся после подключения синхронизации.</div>';
+ renderLocalFamilyTools();
 }$('#demoParentBtn').addEventListener('click',()=>{const profile={parentName:$('#setupParentName').value.trim(),childName:$('#setupChildName').value.trim(),childAge:$('#setupChildAge').value.trim()};if(!profile.parentName||!profile.childName||!profile.childAge){message('Заполни имя родителя, имя ребёнка и возраст.');return}localStorage.setItem(familyProfileKey,JSON.stringify(profile));enterParentDemo()});
 const initialProfile=readFamilyProfile();$('#setupParentName').value=initialProfile.parentName||'';$('#setupChildName').value=initialProfile.childName||'';$('#setupChildAge').value=initialProfile.childAge||'';
 $('#logoutBtn').addEventListener('click',()=>{$('#dashboard').classList.add('hidden');$('#authCard').classList.remove('hidden');$('#topActions').classList.add('hidden');$('#createFamilyInvite').disabled=false});
