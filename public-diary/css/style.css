@@ -53,15 +53,13 @@
 .routine-block.done input:not([type=checkbox]){opacity:.65}
 .routine-block button{border:0;background:none;color:#a87978;font-size:18px;cursor:pointer}
 .meal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.meal-grid label,.tarot-slots label{display:grid;gap:6px;font-size:10px;font-weight:700;color:var(--coffee)}
-.meal-grid input,.tarot-slots input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fffefa;font:10px Montserrat;color:var(--ink)}
+.meal-grid label{display:grid;gap:6px;font-size:10px;font-weight:700;color:var(--coffee)}
+.meal-grid input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fffefa;font:10px Montserrat;color:var(--ink)}
 .routine-hint{font-size:9px;line-height:1.6;color:var(--muted)}
-.tarot-rhythm>div:first-child p{font-size:11px;color:var(--muted);line-height:1.6}
-.tarot-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .routine-habits{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .routine-habit{display:flex;align-items:center;gap:8px;padding:10px;background:#f6f0e8;border-radius:9px;font-size:10px;color:var(--coffee)}
 .routine-habit input{accent-color:var(--sage)}
-@media(max-width:760px){.daily-actions-grid,.routine-columns{grid-template-columns:1fr}.routine-top{align-items:flex-start;flex-direction:column}.tarot-slots,.meal-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.daily-actions-grid,.routine-columns{grid-template-columns:1fr}.routine-top{align-items:flex-start;flex-direction:column}.meal-grid{grid-template-columns:1fr}}
 
 /* Background photography */
 .hero{background-image:linear-gradient(100deg,rgba(43,31,24,.9),rgba(43,31,24,.55)),url('https://cs2.livemaster.ru/storage/11/67/3546ad3b9fa28dd7c04e2bee34kz--kartiny-i-panno-kartina-na-holste-obereg-mandala-lyubvi-50-70.jpg');background-size:cover;background-position:center}
