@@ -24,11 +24,11 @@ jobs:
           const vm = require('node:vm');
           for (const file of ['my-universe/index.html', 'my-universe/parent.html']) {
             const html = fs.readFileSync(file, 'utf8');
-            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
               .map(match => match[1]).filter(source => source.trim());
             if (!scripts.length) throw new Error(file + ': no inline JavaScript found');
             scripts.forEach((source, index) => new vm.Script(source, { filename: file + ':script-' + index }));
-            const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+            const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
             const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
             if (duplicates.length) throw new Error(file + ': duplicate HTML ids: ' + duplicates.join(', '));
             if (html.includes('cdn.jsdelivr.net/npm/@supabase/supabase-js')) {
