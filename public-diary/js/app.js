@@ -394,15 +394,15 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
 
 // Надёжная нижняя навигация по основным разделам
 (function(){
- const order=[...document.querySelectorAll('.main-nav [data-view]')].map(b=>b.dataset.view);
+ function getOrder(){return [...document.querySelectorAll('.main-nav [data-view]')].map(b=>b.dataset.view)}
  const bar=document.createElement('nav');bar.className='global-screen-nav';bar.setAttribute('aria-label','Переход между разделами');
  bar.innerHTML='<button type="button" data-screen-prev>← Предыдущий экран</button><span data-screen-label></span><button type="button" data-screen-next>Следующий экран →</button>';
  document.body.append(bar);
  const prev=bar.querySelector('[data-screen-prev]'),next=bar.querySelector('[data-screen-next]'),label=bar.querySelector('[data-screen-label]');
- function currentIndex(){const id=document.querySelector('.view.active')?.id||'view-home';return Math.max(0,order.indexOf(id.replace('view-','')))}
- function sync(){const i=currentIndex();label.textContent=(i+1)+' / '+order.length+' · '+(document.querySelector('.nav-btn.active')?.textContent||'Раздел');prev.disabled=i<=0;next.disabled=i>=order.length-1}
- prev.addEventListener('click',()=>{const i=currentIndex();if(i>0){window.diaryShowView(order[i-1]);sync()}});
- next.addEventListener('click',()=>{const i=currentIndex();if(i<order.length-1){window.diaryShowView(order[i+1]);sync()}});
+ function currentIndex(){const order=getOrder(),id=document.querySelector('.view.active')?.id||'view-home';return Math.max(0,order.indexOf(id.replace('view-','')))}
+ function sync(){const order=getOrder(),i=currentIndex();label.textContent=(i+1)+' / '+order.length+' · '+(document.querySelector('.nav-btn.active')?.textContent||'Раздел');prev.disabled=i<=0;next.disabled=i>=order.length-1}
+ prev.addEventListener('click',()=>{const order=getOrder(),i=currentIndex();if(i>0){window.diaryShowView(order[i-1]);sync()}});
+ next.addEventListener('click',()=>{const order=getOrder(),i=currentIndex();if(i<order.length-1){window.diaryShowView(order[i+1]);sync()}});
  document.querySelectorAll('.main-nav [data-view]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
  document.querySelectorAll('[data-action="continue"]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
  window.showDiaryView=(name)=>{window.diaryShowView(name);sync()};
