@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate inline JavaScript and static HTML IDs
+      - name: Validate inline JavaScript and static HTML wiring
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -32,9 +32,14 @@ jobs:
             const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
             const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
             if (duplicates.length) throw new Error(file + ': duplicate static HTML ids: ' + duplicates.join(', '));
-            if (html.includes('cdn.jsdelivr.net/npm/@supabase/supabase-js')) {
-              throw new Error(file + ': local-first build must not load Supabase SDK');
+            const idSet = new Set(ids);
+            const bindings = [...html.matchAll(/(?:q|\$)\(['"]#([^'"]+)['"]\)(\?\.|\.)addEventListener/g)]
+              .map(match => ({ id: match[1], optional: match[2] === '?.' }));
+            const missing = bindings.filter(binding => !idSet.has(binding.id) && !binding.optional);
+            if (missing.length) throw new Error(file + ': missing event targets: ' + missing.map(x => x.id).join(', '));
+            if (/SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|cdn.jsdelivr.net\/npm\/@supabase\/supabase-js/.test(html)) {
+              throw new Error(file + ': local-first build must not contain Supabase client credentials or SDK');
             }
-            console.log(file + ': ' + scripts.length + ' inline script(s), ' + ids.length + ' static ids — OK');
+            console.log(file + ': JavaScript, ' + ids.length + ' static ids and ' + bindings.length + ' event bindings — OK');
           }
           NODE
