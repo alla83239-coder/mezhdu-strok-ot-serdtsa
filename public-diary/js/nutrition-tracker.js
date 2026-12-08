@@ -15,6 +15,7 @@ const limit=[
 {title:'Избыток насыщенных жиров и жареного',hint:'Чаще выбирать запекание, тушение, варку; ограничивать фритюр и сильно жирные продукты.',items:['Фритюр и частая жареная еда','Частые жирные полуфабрикаты и снеки']},
 {title:'Индивидуальные ограничения',hint:'Только то, что действительно рекомендовано врачом или подтверждено личной непереносимостью.',items:['Мой индивидуальный продукт-ограничение']}
 ];
+const required=groups.filter(g=>!g.optional).flatMap(g=>g.items);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function getState(){const s=window.diaryState||{};s.nutritionDiary=s.nutritionDiary||{days:{},customAvoid:[],notes:''};return s.nutritionDiary}
 function dayRecord(date){const n=getState();n.days[date]=n.days[date]||{foods:{},limits:{},meals:'',waterNote:'',swelling:'',movement:'',note:''};return n.days[date]}
