@@ -436,3 +436,19 @@ body{padding-bottom:82px}
 .account-panel{display:block;position:relative;z-index:2;margin:0 0 14px}
 main{grid-column:2;grid-row:3}
 @media(max-width:850px){main{grid-column:1;grid-row:4}}
+
+/* Закрытый режим: до успешной авторизации содержимое дневника не отображается */
+body.auth-locked .app-shell{display:block;min-height:100vh;padding:28px 20px;background:linear-gradient(135deg,#24170f,#573a25)}
+body.auth-locked .hero,
+body.auth-locked .main-nav,
+body.auth-locked .route-progress,
+body.auth-locked footer{display:none!important}
+body.auth-locked main{display:block;width:min(760px,100%);margin:7vh auto 0;grid-column:auto;grid-row:auto}
+body.auth-locked main>.view{display:none!important}
+body.auth-locked .account-panel{display:block!important;width:100%;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid #c39b65;border-radius:22px;background:#fff9ef;box-shadow:0 24px 70px #100a06aa}
+body.auth-locked .account-head h2{font-size:clamp(22px,3vw,30px)}
+body.auth-locked .account-forms{grid-template-columns:1fr 1fr}
+body.auth-locked .account-forms .account-name-field{grid-column:1/-1}
+body.auth-locked .account-actions{grid-column:1/-1}
+body.auth-locked .account-forms>.text-button{grid-column:1/-1}
+@media(max-width:620px){body.auth-locked .app-shell{padding:14px}body.auth-locked main{margin:4vh auto 0}body.auth-locked .account-forms{grid-template-columns:1fr}}
