@@ -555,3 +555,18 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 /* Default photographic header for every remaining diary section */
 .view .view-heading{background-image:linear-gradient(110deg,rgba(43,35,29,.91),rgba(91,67,49,.76)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=92');background-position:center 48%;background-size:cover}
+
+
+/* Additional photographic headers for sections not yet assigned a dedicated image · Red Team */
+#view-challenges .view-heading{background-image:linear-gradient(110deg,rgba(42,35,30,.90),rgba(99,73,53,.66)),url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=2000&q=92')}
+#view-goals .view-heading{background-image:linear-gradient(110deg,rgba(40,38,31,.91),rgba(89,86,59,.66)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=92')}
+#view-daughter-time .view-heading{background-image:linear-gradient(110deg,rgba(54,39,39,.91),rgba(126,83,78,.65)),url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=2000&q=92')}
+#view-inner-work .view-heading{background-image:linear-gradient(110deg,rgba(39,37,43,.92),rgba(91,75,91,.68)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=92')}
+#view-ai-assistant .view-heading{background-image:linear-gradient(110deg,rgba(35,42,45,.92),rgba(68,92,91,.68)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=92')}
+#view-results .view-heading{background-image:linear-gradient(110deg,rgba(42,35,28,.92),rgba(115,84,48,.67)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=92')}
+/* Consistent readable foreground on photographic headers */
+.view .view-heading{background-repeat:no-repeat;background-size:cover;background-position:center 48%;border-color:rgba(185,151,98,.38)}
+.view .view-heading:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(27,22,18,.18),transparent 72%);pointer-events:none}
+.view .view-heading h2{max-width:780px}
+.view .view-heading p{max-width:720px}
+@media(max-width:680px){.view .view-heading{background-position:center;background-size:cover}.view .view-heading:before{background:rgba(27,22,18,.10)}}
