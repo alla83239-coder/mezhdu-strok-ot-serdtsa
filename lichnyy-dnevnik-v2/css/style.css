@@ -624,3 +624,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 #openAssistantAnywhere svg{width:18px;height:18px;vertical-align:middle;margin-right:6px}
 @media(max-width:900px){.app-shell.app-shell-sidebar{grid-template-columns:minmax(190px,218px) minmax(0,1fr);column-gap:18px}.app-shell-sidebar>.main-nav .nav-btn{padding:9px 9px;font-size:9px}}
 @media(max-width:720px){.app-shell.app-shell-sidebar{display:block}.app-shell-sidebar>.main-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:12px 0 14px;margin:0 0 14px;border-right:0;border-bottom:1px solid var(--line)}.app-shell-sidebar>.main-nav .nav-btn{width:auto;min-width:max-content;min-height:38px;flex:0 0 auto;padding:9px 12px}.app-shell-sidebar>.main-nav .nav-btn span{white-space:nowrap}.pc-heading,.pc-feature,.pc-actions{align-items:flex-start;flex-direction:column}.pc-progress-total{align-items:flex-start}.pc-progress-total span{text-align:left}.pc-steps,.pc-reflection-grid{grid-template-columns:1fr}.pc-actions .outline-button{white-space:normal}.personal-challenge-workbench,.daughter-shared-challenges{padding:17px}.pc-progress-ring{align-self:flex-end}}
+
+.pc-choice{display:flex;align-items:center;gap:12px;margin:12px 0;color:#756451;font-size:10px;font-weight:700}
+.pc-choice select{width:min(100%,390px);min-height:38px;padding:8px 12px;border:1px solid #e1d4c4;border-radius:10px;background:#fffdf9;color:#514236;font:600 10px Montserrat}
+.pc-choice select:focus{outline:2px solid rgba(169,137,97,.25);border-color:#b99a72}
+@media(max-width:600px){.pc-choice{align-items:flex-start;flex-direction:column;gap:6px}.pc-choice select{width:100%}}
