@@ -1,0 +1,58 @@
+{
+  "name": "mezhdu-strok-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop launcher for the personal and shared Between the Lines diary",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64 --publish never",
+    "release": "electron-builder --win nsis --x64 --publish always"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "build": {
+    "appId": "ru.mezhdustrok.diary",
+    "productName": "Между строк — Дневник",
+    "directories": {
+      "output": "desktop-dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json",
+      "node_modules/electron-updater/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Mezhdu-Strok-Diary-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Между строк — Дневник",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "alla83239-coder",
+        "repo": "mezhdu-strok-ot-serdtsa",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
