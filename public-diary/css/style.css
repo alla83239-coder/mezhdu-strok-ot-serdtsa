@@ -432,7 +432,7 @@ body{padding-bottom:82px}
 .account-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.account-forms label{display:grid;gap:6px;color:var(--muted);font-size:10px;font-weight:700}.account-forms input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);font:12px Montserrat,sans-serif}.account-actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.account-forms>.text-button{justify-self:start}.account-user{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.account-user>div{display:grid;gap:4px;flex:1;min-width:180px}.account-user small,.account-message{font-size:11px;color:var(--muted);line-height:1.6}.account-message{margin:12px 0 0}.account-message.error{color:#a33b32}
 @media(max-width:720px){.account-panel{padding:18px}.account-head{display:block}.account-status{display:inline-block;margin-top:12px}.account-forms{grid-template-columns:1fr}.account-actions{align-items:stretch}.account-actions button{flex:1}.account-user{align-items:stretch}.account-user button{width:100%}}
 
-/* Account panel is part of the content column, not the sidebar grid */
-.account-panel{grid-column:2;grid-row:3;position:relative;z-index:2;margin:0 0 14px}
-main{grid-column:2;grid-row:4}
-@media(max-width:850px){.account-panel{grid-column:1;grid-row:4}main{grid-column:1;grid-row:5}}
+/* Account panel is nested at the top of main; preserve the sidebar grid rows */
+.account-panel{display:block;position:relative;z-index:2;margin:0 0 14px}
+main{grid-column:2;grid-row:3}
+@media(max-width:850px){main{grid-column:1;grid-row:4}}
