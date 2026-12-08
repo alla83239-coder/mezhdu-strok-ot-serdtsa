@@ -1,4 +1,10 @@
 (()=>{'use strict';
+// Desktop edition is single-device and local-only: skip cloud account UI entirely.
+if(new URLSearchParams(location.search).get('source')==='desktop'){
+ document.body.classList.remove('auth-locked');
+ window.publicDiaryCloudSave=null;
+ return;
+}
 const SUPABASE_URL='https://zdxmgwnkibmigaplvlbk.supabase.co';
 const SUPABASE_KEY='sb_publishable_tHOlKnfi5KJjXRQJCX8Lwg_Ws7cxSHt';
 const APP_CODE='public-diary',DATA_KEY='state',LOCAL_KEY='public_41day_diary_v1';
