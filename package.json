@@ -10,11 +10,11 @@
     "release": "electron-builder --win nsis --x64 --publish always"
   },
   "devDependencies": {
-    "electron": "^35.0.0",
-    "electron-builder": "^26.0.12"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
-    "electron-updater": "^6.6.2"
+    "electron-updater": "^6.8.12"
   },
   "build": {
     "appId": "ru.mezhdustrok.diary",
@@ -22,11 +22,6 @@
     "directories": {
       "output": "desktop-dist"
     },
-    "files": [
-      "desktop/**/*",
-      "package.json",
-      "node_modules/electron-updater/**/*"
-    ],
     "asar": true,
     "win": {
       "target": [
@@ -35,7 +30,8 @@
           "arch": ["x64"]
         }
       ],
-      "artifactName": "Mezhdu-Strok-Diary-Setup-${version}.${ext}"
+      "artifactName": "Mezhdu-Strok-Diary-Setup-${version}.${ext}",
+      "verifyUpdateCodeSignature": false
     },
     "nsis": {
       "oneClick": false,
