@@ -1,0 +1,37 @@
+name: Build shared diary Windows installer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'package.json'
+      - 'desktop/main-public.js'
+      - 'desktop/public-builder.yml'
+      - '.github/workflows/public-diary-installer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-public-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build shared diary installer
+        run: npm run build:win:public
+      - name: Upload shared diary installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: mezhdu-strok-public-diary-windows
+          path: desktop-dist-public/*.exe
+          if-no-files-found: error
+          retention-days: 30
