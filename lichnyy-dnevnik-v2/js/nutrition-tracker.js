@@ -40,5 +40,6 @@ $('ntDate').addEventListener('change',renderDay);$('ntToday').addEventListener('
 $('ntSave').addEventListener('click',()=>{const r=dayRecord($('ntDate').value);['meals','waterNote','swelling','movement','note'].forEach(k=>r[k]=$('nt-'+k).value);save();renderDay()});
 $('ntCustomForm').addEventListener('submit',e=>{e.preventDefault();const v=$('ntCustom').value.trim();if(v&&!getState().customAvoid.includes(v)){getState().customAvoid.push(v);$('ntCustom').value='';save();renderLists();renderDay()}});
 }}
+window.addEventListener('diary:restored',()=>{if(!$('view-nutrition'))return;const n=getState();n.days=n.days||{};n.customAvoid=Array.isArray(n.customAvoid)?n.customAvoid:[];renderLists();renderDay();});
 document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
 })();
