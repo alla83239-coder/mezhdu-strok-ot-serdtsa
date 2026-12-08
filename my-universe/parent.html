@@ -314,6 +314,7 @@ function enterParentDemo(){
 const initialProfile=readFamilyProfile();$('#setupParentName').value=initialProfile.parentName||'';$('#setupChildName').value=initialProfile.childName||'';$('#setupChildAge').value=initialProfile.childAge||'';
 $('#logoutBtn').addEventListener('click',()=>{$('#dashboard').classList.add('hidden');$('#authCard').classList.remove('hidden');$('#topActions').classList.add('hidden');$('#createFamilyInvite').disabled=false});
 $('#refreshBtn').addEventListener('click',enterParentDemo);
+window.addEventListener('storage',event=>{if(event.key===LOCAL_FAMILY_KEY)renderLocalFamilyTools()});
 const scenarioStoreKey='myUniverse.parent.scenarios.v1';let currentScenario=null;
 const scenarioEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function scenarioData(){return {title:$('#scTitle').value.trim()||'Семейный праздник',age:$('#scAge').value,duration:$('#scDuration').value,count:Math.max(1,Number($('#scCount').value)||4),place:$('#scPlace').value,format:$('#scFormat').value,theme:$('#scTheme').value.trim()||'Путешествие открытий',goal:$('#scGoal').value.trim()||'Провести тёплый праздник, в котором интересно участвовать и детям, и взрослым.',resources:$('#scResources').value.trim()||'Домашний реквизит, музыка и материалы, которые уже есть под рукой.'}}
