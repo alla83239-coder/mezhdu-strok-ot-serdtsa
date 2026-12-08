@@ -570,3 +570,57 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .view .view-heading h2{max-width:780px}
 .view .view-heading p{max-width:720px}
 @media(max-width:680px){.view .view-heading{background-position:center;background-size:cover}.view .view-heading:before{background:rgba(27,22,18,.10)}}
+
+/* Premium left navigation and challenge workbenches */
+.app-shell.app-shell-sidebar{display:grid;grid-template-columns:minmax(210px,246px) minmax(0,1fr);column-gap:26px;align-items:start}
+.app-shell-sidebar>.hero{grid-column:1/-1;grid-row:1}
+.app-shell-sidebar>.main-nav{grid-column:1;grid-row:2;position:sticky;top:14px;align-self:start;display:flex;flex-direction:column;align-items:stretch;gap:5px;max-height:calc(100vh - 28px);overflow-x:hidden;overflow-y:auto;padding:14px 12px 16px 0;margin:0;border-right:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#d6c6b3 transparent}
+.app-shell-sidebar>.main-nav .nav-btn{display:flex;width:100%;min-height:42px;flex:0 0 auto;align-items:center;justify-content:flex-start;gap:11px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);font:600 10px Montserrat,sans-serif;line-height:1.45;text-align:left;white-space:normal;text-decoration:none}
+.app-shell-sidebar>.main-nav .nav-btn svg{display:block;width:17px;height:17px;flex:0 0 17px;color:#987b58}
+.app-shell-sidebar>.main-nav .nav-btn span{display:block;min-width:0}
+.app-shell-sidebar>.main-nav .nav-btn.active,.app-shell-sidebar>.main-nav .nav-btn:hover{background:#fffdf9;border-color:#e8ddcf;color:var(--coffee);box-shadow:0 4px 14px rgba(48,35,25,.045)}
+.app-shell-sidebar>.main-nav .nav-btn.active svg{color:#76583a}
+.app-shell-sidebar>main{grid-column:2;grid-row:2;min-width:0;width:100%}
+.app-shell-sidebar>.assistant-fab{position:fixed}
+.app-shell-sidebar>footer{grid-column:1/-1}
+.personal-challenge-workbench,.daughter-shared-challenges{margin:20px 0 26px;padding:24px;border:1px solid #e8ddcf;border-radius:22px;background:linear-gradient(145deg,#fffdf9,#f4eee6);box-shadow:0 12px 34px rgba(48,35,25,.055)}
+.pc-heading,.daughter-shared-challenges>.daughter-week{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.pc-heading h3,.pc-reflection-heading h4,.pc-feature h4{margin:7px 0;color:var(--coffee)}
+.pc-heading p,.pc-feature p{margin:5px 0 8px;max-width:680px}
+.pc-progress-total{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:118px}
+.pc-progress-total strong{font-size:17px;color:var(--coffee);font-variant-numeric:tabular-nums}
+.pc-progress-total span{font-size:10px;color:var(--muted);text-align:right}
+.pc-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 14px}
+.pc-tabs button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #e4d9cb;border-radius:30px;background:#fffdf9;color:#75685b;font:600 10px Montserrat,sans-serif;cursor:pointer;transition:.2s}
+.pc-tabs button svg{width:15px;height:15px;flex:0 0 15px}
+.pc-tabs button.active,.pc-tabs button:hover{border-color:#b99a72;background:#efe4d4;color:#5a402a}
+.pc-feature{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border:1px solid #eadfce;border-radius:16px;background:rgba(255,255,255,.72)}
+.pc-feature h4{font-size:18px}
+.pc-meta{display:inline-block;margin-top:4px;color:#8a765e;font-size:10px;font-weight:600;letter-spacing:.04em}
+.pc-progress-ring{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border:4px solid #e8ddcf;border-radius:50%;background:#fffdf9;color:#876846;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pc-progress-track{height:6px;overflow:hidden;margin:12px 2px 16px;border-radius:20px;background:#e9e1d7}
+.pc-progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9d8668,#c9ad83);transition:width .25s ease}
+.pc-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc-step{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border:1px solid #eee5da;border-radius:12px;background:rgba(255,255,255,.75);color:#51463c;font-size:11px;line-height:1.55;cursor:pointer}
+.pc-step input{flex:0 0 auto;width:16px;height:16px;margin:1px 0 0;accent-color:#927553}
+.pc-step:has(input:checked){background:#f2eee7;border-color:#d8c8b3;color:#857766}
+.pc-reflection{margin-top:20px;padding-top:18px;border-top:1px solid #e8ddcf}
+.pc-reflection-heading h4{font-size:16px}
+.pc-reflection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pc-reflection-grid label{display:flex;flex-direction:column;gap:6px;color:#67594b;font-size:10px;font-weight:700}
+.pc-reflection-grid textarea,.pc-reflection-grid select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #e4d9cb;border-radius:10px;background:#fffdf9;color:#40352c;font:500 11px/1.5 Montserrat,sans-serif;resize:vertical}
+.pc-reflection-grid textarea:focus,.pc-reflection-grid select:focus{outline:2px solid rgba(169,137,97,.25);border-color:#b99a72}
+.pc-insight{margin-top:12px;padding:12px 14px;border-left:2px solid #d5c2a8;border-radius:0 10px 10px 0;background:#f7f2eb;color:#827568;font-size:10px;line-height:1.7}
+.pc-insight.has-data{background:#f1ece3;color:#5f5143}
+.pc-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.pc-actions>span{max-width:440px;color:#8b7d6e;font-size:9px;line-height:1.5}
+.pc-actions .outline-button{white-space:nowrap}
+.daughter-shared-challenges{margin-top:20px}
+.daughter-shared-challenges .challenge-lead{margin:8px 0 14px}
+.daughter-shared-challenges .pc-feature{margin-top:10px}
+.daughter-shared-challenges .pc-reflection{margin-top:18px}
+.aa-badge-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px}
+.aa-badge-icon svg{display:block;width:24px;height:24px}
+#openAssistantAnywhere svg{width:18px;height:18px;vertical-align:middle;margin-right:6px}
+@media(max-width:900px){.app-shell.app-shell-sidebar{grid-template-columns:minmax(190px,218px) minmax(0,1fr);column-gap:18px}.app-shell-sidebar>.main-nav .nav-btn{padding:9px 9px;font-size:9px}}
+@media(max-width:720px){.app-shell.app-shell-sidebar{display:block}.app-shell-sidebar>.main-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:12px 0 14px;margin:0 0 14px;border-right:0;border-bottom:1px solid var(--line)}.app-shell-sidebar>.main-nav .nav-btn{width:auto;min-width:max-content;min-height:38px;flex:0 0 auto;padding:9px 12px}.app-shell-sidebar>.main-nav .nav-btn span{white-space:nowrap}.pc-heading,.pc-feature,.pc-actions{align-items:flex-start;flex-direction:column}.pc-progress-total{align-items:flex-start}.pc-progress-total span{text-align:left}.pc-steps,.pc-reflection-grid{grid-template-columns:1fr}.pc-actions .outline-button{white-space:normal}.personal-challenge-workbench,.daughter-shared-challenges{padding:17px}.pc-progress-ring{align-self:flex-end}}
