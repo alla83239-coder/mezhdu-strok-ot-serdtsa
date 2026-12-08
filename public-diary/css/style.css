@@ -452,3 +452,6 @@ body.auth-locked .account-forms .account-name-field{grid-column:1/-1}
 body.auth-locked .account-actions{grid-column:1/-1}
 body.auth-locked .account-forms>.text-button{grid-column:1/-1}
 @media(max-width:620px){body.auth-locked .app-shell{padding:14px}body.auth-locked main{margin:4vh auto 0}body.auth-locked .account-forms{grid-template-columns:1fr}}
+
+/* Shared tools: keep all private workspaces hidden until the public account session is verified. */
+body.auth-locked #view-home-vision,body.auth-locked #view-balance-wheel,body.auth-locked #view-advent-calendar,body.auth-locked #view-wish-map{display:none!important}
