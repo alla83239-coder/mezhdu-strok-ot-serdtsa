@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const book=$('extendedPages')||$('printbook');
 const days=window.DIARY_DAYS||[];
 const stages=window.DIARY_STAGES||[];
+const diaryState=(()=>{try{return window.diaryState||JSON.parse(localStorage.getItem('public_41day_diary_v1')||'null')||{}}catch(e){return {}}})();
 const personal=location.pathname.indexOf('lichnyy-dnevnik-v2')!==-1;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines=(n,cls)=>'<div class="lines '+(cls||'')+'">'+Array.from({length:n||3},()=>'<i></i>').join('')+'</div>';
@@ -192,7 +193,23 @@ add('ИТОГИ И ПЛАНИРОВАНИЕ','Еженедельные и мес
   '<div class="prompt"><strong>Мой следующий небольшой шаг</strong>'+lines(3,'tall')+'</div>'+
   '<p class="closing">Я могу двигаться дальше в своём темпе. Не всё нужно решать сегодня.</p>','release-worksheet release-next');
 
- add('АДВЕНТ-КАЛЕНДАРЬ · 31 МАЛЕНЬКАЯ РАДОСТЬ','Порадовать своего внутреннего ребёнка', '<p>Каждый день выбери одно небольшое действие ради удовольствия, игры, красоты или отдыха. Не нужно заслуживать радость и превращать её в обязанность.</p>'+table(['День','Моя маленькая радость','Отметка'],Array.from({length:31},(_,i)=>[String(i+1),lines(2),'□'])),'advent-print');
- add('МОЯ КАРТА ЖЕЛАНИЙ · DIGITAL-КОНСТРУКТОР','Образы, смыслы и первые шаги', '<p>В электронной версии можно добавлять фотографии, текстовые карточки и желания, перемещать элементы по полю и экспортировать композицию. Здесь — место для чернового макета и заметок.</p><div class="wish-print-grid">'+Array.from({length:8},(_,i)=>'<div class="wish-print-tile"><b>Образ '+(i+1)+'</b>'+lines(3)+'</div>').join('')+'</div>'+prompt('Какое чувство я хочу испытывать, когда мечта станет частью моей жизни?',4)+prompt('Мой первый реальный шаг',3),'wishboard-print');
+ /* Shared tools: print the saved state rather than blank mock-up pages. */
+ const adventYear=new Date().getFullYear();
+ const adventRows=Array.from({length:27},(_,i)=>{const day=i+5,key=adventYear+'-12-'+String(day).padStart(2,'0'),entry=diaryState.adventCalendar?.days?.[key];return [String(day)+' декабря',entry?esc(entry.sphere):'—',entry?esc(entry.task):'Задание ещё не открыто',entry?.done?'Выполнено':'□']});
+ add('АДВЕНТ-КАЛЕНДАРЬ · 5–31 ДЕКАБРЯ','Маленькие действия каждый день','<p>Задания распределяются по восьми жизненным сферам. Здесь отображаются сохранённые задания и отметки выполнения.</p>'+table(['День','Сфера','Задание','Статус'],adventRows,'advent-print'),'advent-print');
+ const wishSpheres=[['health','Здоровье и энергия'],['love','Отношения и близость'],['family','Семья и дети'],['work','Работа и самореализация'],['finance','Финансы'],['home','Дом и окружение'],['growth','Развитие и творчество'],['rest','Отдых и радость']];
+ const wishItems=diaryState.wishBoard?.items||[];
+ const wishTiles=wishSpheres.map(([id,label])=>{const items=wishItems.filter(it=>it.sphere===id);const content=items.length?items.map(it=>'<article class="wish-print-item">'+(it.type==='image'&&it.src?'<img src="'+esc(it.src)+'" alt="Образ или идея">':'')+'<strong>'+esc(it.text||'Без подписи')+'</strong>'+(it.type==='wish'||it.type==='image'?'<small>'+esc(({wish:'Желание',plan:'В планах',step:'Первый шаг сделан',done:'Исполнено'})[it.status||'wish'])+'</small>':'')+(it.step?'<p>Первый шаг: '+esc(it.step)+'</p>':'')+'</article>').join(''):'<div class="wish-print-empty">'+lines(3)+'</div>';return '<div class="wish-print-tile"><b>'+esc(label)+'</b>'+content+'</div>'}).join('');
+ add('КАРТА ЖЕЛАНИЙ · ВОСЕМЬ СФЕР','Образы, смыслы и первые шаги','<p>Сохранённые карточки карты желаний, их статусы и первые шаги.</p><div class="wish-print-grid">'+wishTiles+'</div>','wishboard-print');
+ const lt=diaryState.lifeTools||{},room=lt.roomPlan||{},roomItems=Array.isArray(room.items)?room.items:[],roomNames={sofa:'Диван',bed:'Кровать',table:'Стол',chair:'Стул',plant:'Растение',wardrobe:'Шкаф',desk:'Рабочий стол',bookshelf:'Стеллаж',tv:'Телевизор',rug:'Ковёр',lamp:'Торшер'};
+ const roomBody='<p>Размер комнаты: '+esc(room.widthM||4)+' × '+esc(room.depthM||5)+' м. Отделка: стены '+esc(room.wall||'по умолчанию')+', пол '+esc(room.floor||'по умолчанию')+'.</p>'+(roomItems.length?table(['Предмет','Положение','Поворот','Масштаб'],roomItems.map(it=>[esc(roomNames[it.type]||it.type||'Предмет'),esc(Math.round(Number(it.x)||0)+'% / '+Math.round(Number(it.y)||0)+'%'),esc((Number(it.rotation)||0)+'°'),esc((Number(it.scale)||100)+'%')]),'compact-table'):'<p>Пока нет расставленных предметов. В электронной версии можно добавить мебель и переместить её по плану.</p>');
+ const inspirations=Array.isArray(lt.apartment)?lt.apartment:[];
+ const inspirationBody=inspirations.length?'<div class="wish-print-grid">'+inspirations.map(it=>'<div class="wish-print-tile">'+(it.src?'<img src="'+esc(it.src)+'" alt="Вдохновение для интерьера">':'')+'<b>'+esc(it.title||'Идея интерьера')+'</b><p>'+esc(it.note||'')+'</p></div>').join('')+'</div>':'';
+ add('ПЛАНИРОВЩИК КВАРТИРЫ','Идеи интерьера и расстановка мебели',roomBody+inspirationBody,'apartment-print');
+ const wheelNames=['Здоровье и энергия','Отношения и близость','Семья и дети','Работа и самореализация','Финансы','Дом и окружение','Развитие и творчество','Отдых и радость'],balance=lt.balance||{},scores=Array.isArray(balance.scores)?balance.scores:[];
+ const wheelRows=wheelNames.map((name,i)=>[esc(name),scores[i]===undefined?'—':esc(scores[i])+'/10']);
+ const wheelHistory=(balance.history||[]).slice(-8).reverse().map(x=>[esc(x.date?dateLabel(new Date(x.date)):'Без даты'),esc(Number(x.avg||0).toFixed(1))+'/10']);
+ add('КОЛЕСО БАЛАНСА','Оценка восьми сфер жизни','<p>Средняя оценка: '+(scores.length===8?(scores.reduce((a,b)=>a+(Number(b)||0),0)/8).toFixed(1)+'/10':'замер ещё не сохранён')+'. Это субъективная точка наблюдения, а не тест.</p>'+table(['Сфера','Оценка'],wheelRows,'compact-table')+(balance.notes?'<p><strong>Наблюдения:</strong> '+esc(balance.notes)+'</p>':'')+(wheelHistory.length?'<h3>История замеров</h3>'+table(['Дата','Средняя оценка'],wheelHistory,'compact-table'):''));
+
 
 })();
