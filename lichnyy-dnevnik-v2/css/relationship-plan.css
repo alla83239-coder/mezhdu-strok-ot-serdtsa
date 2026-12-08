@@ -21,10 +21,10 @@
 .relationship-hero{background-image:linear-gradient(90deg,rgba(30,20,16,.82),rgba(49,33,24,.42)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85');background-size:cover;background-position:center 38%;border:1px solid rgba(217,180,120,.35);box-shadow:0 18px 48px rgba(35,23,17,.22)}
 .person-section{position:relative;overflow:hidden;border:1px solid #d5bd98;border-radius:22px;background:linear-gradient(135deg,#f8efdf,#fffaf2);box-shadow:0 15px 34px rgba(45,29,19,.10);padding:clamp(16px,2.5vw,28px);margin:24px 0}
 .person-head{position:relative;z-index:1}
-.person-photo{height:clamp(180px,24vw,310px);border-radius:16px;margin:-4px -4px 20px;background-size:cover;background-position:center 35%;box-shadow:0 12px 30px rgba(35,23,17,.18)}
-.kolya-photo{background-image:linear-gradient(0deg,rgba(32,22,17,.2),transparent 60%),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85')}
-.slava-photo{background-image:linear-gradient(0deg,rgba(32,22,17,.22),rgba(32,22,17,.05)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85')}
-.vova-dream{background-image:linear-gradient(0deg,rgba(32,22,17,.22),rgba(32,22,17,.03)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85');background-size:cover;background-position:center 38%}
+.person-photo{height:clamp(220px,28vw,350px);max-height:350px;border-radius:16px;margin:-4px -4px 20px;background-size:cover;background-position:center 35%;background-color:#d8c6b0;box-shadow:0 12px 30px rgba(35,23,17,.18);border:1px solid rgba(214,189,152,.72)}
+.kolya-photo{background-image:linear-gradient(135deg,#d8c4ac,#786452)}
+.slava-photo{background-image:linear-gradient(135deg,#cbbba8,#6f5c4c)}
+.vova-dream{background-image:linear-gradient(135deg,#d8c5b0,#6e5949);background-size:cover;background-position:center 38%}
 .boundary-note{background:rgba(255,253,248,.85);border-color:#d8c29e}
 .day-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .plan-day{background:#fffdf9;border:1px solid #e6d7c2;border-radius:12px}
@@ -107,7 +107,7 @@ body:has(.relationship-shell){background:radial-gradient(ellipse at 50% 0%,#7955
 
 /* Explicit Slava photo layers: local image, not a CSS-only background */
 .relationship-choice{isolation:isolate}
-.relationship-choice .choice-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;z-index:0}
+.relationship-choice .choice-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;z-index:0;image-rendering:auto;filter:contrast(1.035) saturate(.99);transform:translateZ(0)}
 .relationship-choice:before{z-index:1}
 .relationship-choice>*:not(.choice-photo){position:relative;z-index:2}
 .slava-choice .choice-photo{object-position:center 34%}
@@ -135,9 +135,9 @@ body:has(.relationship-shell){padding-bottom:82px}
 .vova-choice .choice-photo{object-position:center 28%}
 .slava-choice .choice-photo{object-position:center 28%}
 .person-photo{height:clamp(240px,34vw,440px);overflow:hidden;background:#3c291e}
-.person-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:contrast(1.045) saturate(.94)}
-.kolya-photo img{object-position:center 25%}
-.slava-photo img{object-position:center 28%}
+.person-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:contrast(1.035) saturate(.98);image-rendering:auto;transform:translateZ(0)}
+.kolya-photo img{object-position:center 25%;filter:contrast(1.04) saturate(1.01)}
+.slava-photo img{object-position:center 28%;filter:contrast(1.04) saturate(1.01)}
 .vova-dream{position:relative;isolation:isolate;background:#34251d!important;background-image:none!important}
 .vova-dream .vova-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:contrast(1.05) saturate(.92);z-index:0}
 .vova-dream-shade{z-index:1;background:linear-gradient(0deg,rgba(24,16,12,.72),rgba(24,16,12,.08) 80%)}
