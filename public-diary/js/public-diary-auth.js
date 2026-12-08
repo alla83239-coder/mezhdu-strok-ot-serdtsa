@@ -17,7 +17,7 @@ const panel=document.createElement('section');panel.className='account-panel';pa
  </div>
  <div class="account-user" id="accountUser" hidden><div><strong id="accountUserEmail"></strong><small id="accountSyncInfo">Данные синхронизируются между устройствами.</small></div><button type="button" class="outline-button" id="accountSync">Синхронизировать сейчас</button><button type="button" class="text-button" id="accountLogout">Выйти</button></div>
  <p class="account-message" id="accountMessage" role="status" aria-live="polite">Без входа дневник продолжает работать на этом устройстве. После входа локальные записи будут перенесены в облако, если облачная копия ещё не создана.</p>`;
-const main=shell?.querySelector('main');if(main)main.insertBefore(panel,main.firstChild);else shell?.append(panel);
+const main=shell?.querySelector('main');if(main)main.insertBefore(panel,main.firstChild);else{const footer=shell?.querySelector('footer');if(footer)shell.insertBefore(panel,footer);else shell?.append(panel);}
 const $=id=>document.getElementById(id),status=(msg,bad=false)=>{$('accountMessage').textContent=msg;$('accountMessage').classList.toggle('error',bad)},cloudStatus=(v)=>$('cloudStatus').textContent=v;
 function setBusy(on){['accountLogin','accountRegister','accountRecover','accountSync'].forEach(id=>{const el=$(id);if(el)el.disabled=on})}
 async function loadCloud(){if(!user)return false;cloudStatus('Загружаем…');const {data,error}=await supabase.from('user_app_data').select('id,payload,updated_at').eq('owner_id',user.id).eq('app_code',APP_CODE).eq('data_key',DATA_KEY).eq('access_level','private').order('updated_at',{ascending:false}).limit(1);if(error)throw error;
