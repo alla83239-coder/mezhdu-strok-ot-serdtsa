@@ -131,7 +131,7 @@ add('ИТОГИ И ПЛАНИРОВАНИЕ','Еженедельные и мес
   try{const response=await fetch('css/print.css');if(response.ok)css=await response.text()}catch(e){}
   const title='Освободить место для нового — личная рабочая тетрадь';
   const html='<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'\n@page{size:A4;margin:16mm 15mm 17mm}.page{break-after:page;page-break-after:always;min-height:0;margin:0;padding:12mm;background:#fffdf9}.page:last-child{break-after:auto;page-break-after:auto}.print-toolbar{display:none!important}</style></head><body><main>'+content.innerHTML+'</main></body></html>';
-  const blob=new Blob(['\\ufeff',html],{type:'application/msword;charset=utf-8'});
+  const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download='Osvobodit_mesto_dlya_novogo_personal_workbook.doc';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
