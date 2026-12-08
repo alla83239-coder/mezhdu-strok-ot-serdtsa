@@ -1,0 +1,26 @@
+appId: ru.mezhdustrok.diary.public
+productName: Между строк — Общий дневник
+directories:
+  output: desktop-dist-public
+asar: true
+extraMetadata:
+  main: desktop/main-public.js
+files:
+  - desktop/main-public.js
+  - package.json
+  - node_modules/electron-updater/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Mezhdu-Strok-Public-Diary-Setup-${version}.${ext}
+  verifyUpdateCodeSignature: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Между строк — Общий дневник
+  deleteAppDataOnUninstall: false
