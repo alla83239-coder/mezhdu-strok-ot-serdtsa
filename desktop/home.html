@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self';">
   <title>Между строк — Дневник</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
@@ -44,7 +44,7 @@
       </button>
     </section>
     <div id="status" role="status" aria-live="polite"></div>
-    <footer><span>Автосохранение · Обновления приложения · Монserrat</span><span id="version"></span></footer>
+    <footer><span>Автосохранение · Обновления приложения · Montserrat</span><span id="version"></span></footer>
   </main>
   <script src="home.js"></script>
 </body>
