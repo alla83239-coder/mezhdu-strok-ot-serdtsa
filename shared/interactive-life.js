@@ -17,7 +17,7 @@ function advent(){
  draw();
 }
 function wishes(){
- s.wishBoard=s.wishBoard||{items:[],background:'#fbf6ed'};s.wishBoard.items=Array.isArray(s.wishBoard.items)?s.wishBoard.items:[];
+ s.wishBoard=s.wishBoard||{items:[],background:'#fbf6ed'};s.wishBoard.items=Array.isArray(s.wishBoard.items)?s.wishBoard.items:[];let migrated=false;s.wishBoard.items.forEach(it=>{if(!it.sphere){it.sphere='growth';migrated=true}if(it.type==='note'){it.type='wish';migrated=true}if(it.type==='text'){it.type='affirmation';migrated=true}if(it.step===undefined)it.step=''});if(migrated)save();
  const p=document.querySelectorAll('main>.shared-tool')[1];if(!p)return;
  p.innerHTML='<div class="il-head"><div><span class="eyebrow">МОИ МЕЧТЫ · МОИ ЦЕННОСТИ · МОИ ДЕЙСТВИЯ</span><h2>Карта моей жизни</h2><p>Разложи желания по сферам. Перетаскивай карточки и фразы, добавляй фотографии и отмечай первые шаги.</p></div></div><div class="il-quotes"><b>Фразы для вдохновения — перетащи в нужную сферу</b><div id="ilQuotes"></div></div><div class="il-tools"><button id="ilWish">+ Желание</button><button id="ilAff">+ Аффирмация</button><label>Фото <input id="ilPhoto" type="file" accept="image/*" multiple></label><label>Фон <input id="ilBg" type="color"></label><button id="ilExport">Экспорт SVG</button></div><div class="il-spheres" id="ilSpheres"></div>';
  const zones=$('ilSpheres'),q=$('ilQuotes');
