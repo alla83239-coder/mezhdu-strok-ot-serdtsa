@@ -407,6 +407,7 @@ window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShow
  document.querySelectorAll('[data-action="continue"]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
  window.showDiaryView=(name)=>{window.diaryShowView(name);sync()};
  const observer=new MutationObserver(sync);document.querySelectorAll('.view').forEach(v=>observer.observe(v,{attributes:true,attributeFilter:['class']}));
+ const navHost=document.querySelector('.main-nav');if(navHost)new MutationObserver(sync).observe(navHost,{childList:true,subtree:true});window.addEventListener('load',sync,{once:true});
  sync();
 })();
 
