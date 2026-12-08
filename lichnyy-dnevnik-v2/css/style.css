@@ -498,3 +498,15 @@ body{padding-bottom:82px}
 #view-home-vision .lt-card img{height:175px;object-fit:cover}
 #view-balance-wheel .lt-panel:first-of-type{background:radial-gradient(circle at 18% 12%,#fffdf7 0,#f6eee2 52%,#eee3d4 100%);border-color:#dfcfb9}
 @media(max-width:680px){.view-heading{padding:22px 18px;border-radius:17px;margin-bottom:16px}.view-heading:after{width:150px;height:150px;right:-70px}.view-heading p{font-size:11px}}
+
+
+/* Section-specific photographic atmosphere; common typography and contrast stay consistent */
+#view-program .view-heading{background-image:linear-gradient(112deg,rgba(42,43,35,.91),rgba(83,83,60,.78)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=88')}
+#view-routine .view-heading{background-image:linear-gradient(112deg,rgba(45,37,31,.92),rgba(94,71,53,.78)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=88')}
+#view-directions .view-heading{background-image:linear-gradient(112deg,rgba(47,39,34,.91),rgba(105,75,63,.76)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=88')}
+#view-health .view-heading{background-image:linear-gradient(112deg,rgba(35,47,39,.91),rgba(69,91,69,.76)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88')}
+#view-budget .view-heading{background-image:linear-gradient(112deg,rgba(47,37,29,.93),rgba(111,79,49,.78)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=88')}
+#view-culture .view-heading{background-image:linear-gradient(112deg,rgba(43,35,34,.91),rgba(98,66,70,.76)),url('https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1600&q=88')}
+#view-home-vision .view-heading{background-image:linear-gradient(112deg,rgba(45,36,29,.91),rgba(105,78,55,.74)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=88')}
+#view-balance-wheel .view-heading{background-image:linear-gradient(112deg,rgba(43,37,33,.91),rgba(112,82,61,.76)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=88')}
+#view-release-practice .view-heading{background-image:linear-gradient(112deg,rgba(45,37,31,.92),rgba(104,76,59,.76)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=88')}
