@@ -501,15 +501,15 @@ body{padding-bottom:82px}
 
 
 /* Section-specific photographic atmosphere; common typography and contrast stay consistent */
-#view-program .view-heading{background-image:linear-gradient(112deg,rgba(42,43,35,.91),rgba(83,83,60,.78)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=88')}
-#view-routine .view-heading{background-image:linear-gradient(112deg,rgba(45,37,31,.92),rgba(94,71,53,.78)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=88')}
-#view-directions .view-heading{background-image:linear-gradient(112deg,rgba(47,39,34,.91),rgba(105,75,63,.76)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=88')}
-#view-health .view-heading{background-image:linear-gradient(112deg,rgba(35,47,39,.91),rgba(69,91,69,.76)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88')}
-#view-budget .view-heading{background-image:linear-gradient(112deg,rgba(47,37,29,.93),rgba(111,79,49,.78)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=88')}
-#view-culture .view-heading{background-image:linear-gradient(112deg,rgba(43,35,34,.91),rgba(98,66,70,.76)),url('https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1600&q=88')}
-#view-home-vision .view-heading{background-image:linear-gradient(112deg,rgba(45,36,29,.91),rgba(105,78,55,.74)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=88')}
-#view-balance-wheel .view-heading{background-image:linear-gradient(112deg,rgba(43,37,33,.91),rgba(112,82,61,.76)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=88')}
-#view-release-practice .view-heading{background-image:linear-gradient(112deg,rgba(45,37,31,.92),rgba(104,76,59,.76)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=88')}
+#view-program .view-heading{background-image:linear-gradient(112deg,rgba(42,43,35,.91),rgba(83,83,60,.78)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=92')}
+#view-routine .view-heading{background-image:linear-gradient(112deg,rgba(45,37,31,.92),rgba(94,71,53,.78)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=92')}
+#view-directions .view-heading{background-image:linear-gradient(112deg,rgba(47,39,34,.91),rgba(105,75,63,.76)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=92')}
+#view-health .view-heading{background-image:linear-gradient(112deg,rgba(35,47,39,.91),rgba(69,91,69,.76)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=92')}
+#view-budget .view-heading{background-image:linear-gradient(112deg,rgba(47,37,29,.93),rgba(111,79,49,.78)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=2000&q=92')}
+#view-culture .view-heading{background-image:linear-gradient(112deg,rgba(43,35,34,.91),rgba(98,66,70,.76)),url('https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=2000&q=92')}
+#view-home-vision .view-heading{background-image:linear-gradient(112deg,rgba(45,36,29,.91),rgba(105,78,55,.74)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=92')}
+#view-balance-wheel .view-heading{background-image:linear-gradient(112deg,rgba(43,37,33,.91),rgba(112,82,61,.76)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=92')}
+#view-release-practice .view-heading{background-image:linear-gradient(112deg,rgba(45,37,31,.92),rgba(104,76,59,.76)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=92')}
 
 
 /* Visual system refinement · Red Team 2026-12-08 */
@@ -517,7 +517,7 @@ body{background-color:#eee6dc;background-image:radial-gradient(ellipse at 12% 18
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;background:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90') center/cover no-repeat}
 .view{position:relative}
 .view-heading{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,3vw,30px);margin:0 0 18px;border:1px solid rgba(185,151,98,.25);border-radius:20px;background:linear-gradient(105deg,rgba(255,253,249,.97),rgba(247,239,228,.91));box-shadow:0 12px 30px rgba(48,35,25,.055)}
-.view-heading:after{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:42%;opacity:.14;background:linear-gradient(90deg,#fffdf9 0%,transparent 75%),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90') center/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.view-heading:after{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:42%;opacity:.14;background:linear-gradient(90deg,#fffdf9 0%,transparent 75%),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=92') center/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 38%)}
 .view-heading h2{position:relative;margin:7px 0 8px;color:var(--coffee);letter-spacing:-.035em}
 .view-heading p{position:relative;max-width:760px;line-height:1.75}
 .view-heading .eyebrow{position:relative}
@@ -530,3 +530,25 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .finance-category-field input:focus,.budget-row input:focus,.view textarea:focus,.view input:not([type=checkbox]):not([type=range]):focus{outline:2px solid rgba(185,151,98,.38);outline-offset:1px;border-color:#b99762}
 .direction-card,.lt-panel,.lt-card,.shared-tool,.manifest-card,.dream-panel{box-shadow:0 12px 30px rgba(48,35,25,.065)}
 @media(max-width:650px){.view-heading{padding:18px 16px;border-radius:15px}.view-heading:after{width:55%;opacity:.09}.finance-day-card{padding:14px}}
+
+/* Unified visual language · Red Team 2026-12-08 */
+.view .view-heading{min-height:168px;padding:clamp(24px,3vw,34px);border:1px solid rgba(185,151,98,.32);border-radius:22px;box-shadow:0 16px 36px rgba(48,35,25,.10);background-size:cover;background-position:center 48%;isolation:isolate}
+.view .view-heading h2{color:#fffaf2;text-shadow:0 2px 14px rgba(25,18,13,.30)}
+.view .view-heading p{color:rgba(255,250,242,.88);text-shadow:0 1px 8px rgba(25,18,13,.24)}
+.view .view-heading .eyebrow{color:#f0d7a9}
+#view-program .view-heading{background-image:linear-gradient(110deg,rgba(36,33,27,.88),rgba(71,73,53,.62)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=92')}
+#view-routine .view-heading{background-image:linear-gradient(110deg,rgba(38,31,26,.88),rgba(89,67,48,.62)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=92')}
+#view-directions .view-heading{background-image:linear-gradient(110deg,rgba(47,37,34,.88),rgba(105,75,63,.62)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=92')}
+#view-health .view-heading{background-image:linear-gradient(110deg,rgba(31,43,35,.89),rgba(69,91,69,.62)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=92')}
+#view-budget .view-heading{background-image:linear-gradient(110deg,rgba(47,37,29,.90),rgba(111,79,49,.62)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=2000&q=92')}
+#view-culture .view-heading{background-image:linear-gradient(110deg,rgba(43,35,34,.88),rgba(98,66,70,.62)),url('https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=2000&q=92')}
+#view-home-vision .view-heading{background-image:linear-gradient(110deg,rgba(45,36,29,.89),rgba(105,78,55,.62)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=92')}
+#view-balance-wheel .view-heading{background-image:linear-gradient(110deg,rgba(43,37,33,.88),rgba(112,82,61,.62)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=92')}
+#view-release-practice .view-heading{background-image:linear-gradient(110deg,rgba(45,37,31,.89),rgba(104,76,59,.62)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=92')}
+.view :is(.panel,.card,.tracker-card,.health-card,.health-history-card,.release-workspace,.release-history,.release-closing,.lt-panel,.budget-group,.finance-day-card,.direction-card){border-radius:18px}
+.view :is(.panel,.card,.tracker-card,.health-card,.health-history-card,.release-workspace,.release-history,.release-closing,.lt-panel,.budget-group){box-shadow:0 12px 30px rgba(48,35,25,.065)}
+.view .section-heading{align-items:flex-end}
+.view :is(button,.primary-button,.outline-button,.lt-btn){transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
+.view :is(button,.primary-button,.outline-button,.lt-btn):hover{transform:translateY(-1px)}
+.view :is(img,.image-card img,.lt-card img){image-rendering:auto}
+@media(max-width:680px){.view .view-heading{min-height:142px;padding:20px 18px;border-radius:17px}.view .view-heading p{max-width:100%}}
