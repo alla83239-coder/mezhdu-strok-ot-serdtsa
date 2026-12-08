@@ -125,3 +125,21 @@ body:has(.relationship-shell){background:radial-gradient(ellipse at 50% 0%,#7955
 body:has(.relationship-shell){padding-bottom:82px}
 @media(max-width:620px){.route-screen-nav{gap:6px;padding:8px}.route-screen-nav button{flex:1 1 36%;padding:8px 5px;font-size:9px}.route-screen-nav span{flex:1 1 100%;order:-1}}
 @media print{.route-screen-nav{display:none!important}}
+
+/* Portrait presentation: consistent framing across all three relationship routes */
+.relationship-choice{position:relative;isolation:isolate;background-image:none!important;background-color:#3a2a20!important}
+.relationship-choice .choice-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:0;filter:contrast(1.045) saturate(.94);transform:scale(1.015)}
+.relationship-choice:before{z-index:1;background:linear-gradient(0deg,rgba(24,16,12,.91),rgba(24,16,12,.04) 76%)}
+.relationship-choice>*:not(.choice-photo){position:relative;z-index:2}
+.kolya-choice .choice-photo{object-position:center 26%}
+.vova-choice .choice-photo{object-position:center 28%}
+.slava-choice .choice-photo{object-position:center 28%}
+.person-photo{height:clamp(240px,34vw,440px);overflow:hidden;background:#3c291e}
+.person-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:contrast(1.045) saturate(.94)}
+.kolya-photo img{object-position:center 25%}
+.slava-photo img{object-position:center 28%}
+.vova-dream{position:relative;isolation:isolate;background:#34251d!important;background-image:none!important}
+.vova-dream .vova-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:contrast(1.05) saturate(.92);z-index:0}
+.vova-dream-shade{z-index:1;background:linear-gradient(0deg,rgba(24,16,12,.72),rgba(24,16,12,.08) 80%)}
+.vova-dream-caption{z-index:2}
+.relationship-screen-nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
