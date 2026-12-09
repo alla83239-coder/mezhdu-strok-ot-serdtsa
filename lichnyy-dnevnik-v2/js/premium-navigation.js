@@ -92,7 +92,7 @@ if(apartmentButton&&!nav.querySelector('[data-nav-shortcut="cleaning"]')){
 }
 const items=[...nav.querySelectorAll('.nav-btn')];
 const icon=(key)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.7');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.innerHTML=paths[key]||paths.results;return s};
-const label=(el)=>{const old=el.dataset.navLabel||el.textContent.trim();el.dataset.navLabel=old.replace(/[\u2197\u2192\u2190\u21BB]/g,'').trim();el.classList.add('premium-nav-item');el.replaceChildren(icon(el.dataset.view==='home'?'home':el.dataset.view==='print'?'print':(groups.find(g=>g.views.includes(el.dataset.view))||{}).icon||'results'));const span=document.createElement('span');span.textContent=el.dataset.navLabel;el.append(span);el.setAttribute('aria-label',el.dataset.navLabel);};
+const label=(el)=>{const old=el.dataset.navLabel||el.textContent.trim();el.dataset.navLabel=old.replace(/[\u2197\u2192\u2190\u21BB]/g,'').trim();el.classList.add('premium-nav-item');el.replaceChildren(icon(el.dataset.view==='home'?'home':el.dataset.view==='print'?'print':(groups.find(g=>g.key===el.dataset.navCategory)||groups.find(g=>g.views.includes(el.dataset.view))||{}).icon||'results'));const span=document.createElement('span');span.textContent=el.dataset.navLabel;el.append(span);el.setAttribute('aria-label',el.dataset.navLabel);};
 items.forEach(label);
 const home=items.find(x=>x.dataset.view==='home');
 const print=items.find(x=>x.classList.contains('print-nav-link'));
