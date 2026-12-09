@@ -30,6 +30,7 @@ const groups=[
 // Keep the broad 90-day overview in Planning. The domain shortcuts below
 // route directly to the matching tab inside that workspace.
 const routeView=document.getElementById('view-route-90');
+nav.querySelector('.nav-btn[data-view="route-90"][data-domain="daughter"]')?.remove();
 const overview=nav.querySelector('.nav-btn[data-view="route-90"]');
 if(overview){
  overview.dataset.navCategory='planning';
@@ -40,7 +41,6 @@ if(overview){
 }
 // The former daughter-route duplicate pointed to the same screen without selecting
 // a domain. Remove only that redundant navigation entry; its actual domain remains.
-nav.querySelector('.nav-btn[data-view="route-90"][data-domain="daughter"]')?.remove();
 const routeLabels={
  body:'Здоровье · 90 дней',self:'Внутренняя опора · 90 дней',
  career:'Работа и проекты · 90 дней',daughter:'Отношения с дочерью · 90 дней',
