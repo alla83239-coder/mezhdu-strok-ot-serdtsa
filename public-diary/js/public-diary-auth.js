@@ -5,7 +5,9 @@ if(new URLSearchParams(location.search).get('source')==='desktop'){
  window.publicDiaryCloudSave=null;
  return;
 }
-const LOCAL_MODE_KEY='public_diary_local_mode_v1';\nif(localStorage.getItem(LOCAL_MODE_KEY)==='1')document.body.classList.remove('auth-locked');\nconst SUPABASE_URL='https://zdxmgwnkibmigaplvlbk.supabase.co';
+const LOCAL_MODE_KEY='public_diary_local_mode_v1';
+if(localStorage.getItem(LOCAL_MODE_KEY)==='1')document.body.classList.remove('auth-locked');
+const SUPABASE_URL='https://zdxmgwnkibmigaplvlbk.supabase.co';
 const SUPABASE_KEY='sb_publishable_tHOlKnfi5KJjXRQJCX8Lwg_Ws7cxSHt';
 const APP_CODE='public-diary',DATA_KEY='state',LOCAL_KEY='public_41day_diary_v1';
 const supabase=window.supabase?.createClient?.(SUPABASE_URL,SUPABASE_KEY);
