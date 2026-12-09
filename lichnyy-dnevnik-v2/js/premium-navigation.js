@@ -1,4 +1,5 @@
 (()=>{'use strict';
+const initializeNavigation=()=>{
 const nav=document.querySelector('.main-nav'),shell=document.querySelector('.app-shell');
 if(!nav||!shell||nav.dataset.grouped==='true')return;
 nav.dataset.grouped='true';shell.classList.add('app-shell-sidebar','app-shell-grouped');
@@ -109,4 +110,7 @@ groups.forEach((g,index)=>{
 if(print){const wrap=document.createElement('div');wrap.className='nav-utility';wrap.append(print);nav.append(wrap)}
 const sync=()=>{nav.querySelectorAll('.nav-group').forEach(g=>{const active=g.querySelector('.nav-btn.active');if(active)g.open=true;g.classList.toggle('has-active',!!active)});nav.querySelectorAll('.nav-btn').forEach(x=>{if(x.classList.contains('active'))x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
 new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});sync();
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeNavigation,{once:true});
+else initializeNavigation();
 })();
