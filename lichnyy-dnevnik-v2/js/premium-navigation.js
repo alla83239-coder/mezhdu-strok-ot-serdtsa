@@ -17,27 +17,78 @@ results:'<path d="M4 19V5m0 14h17"/><rect x="7" y="11" width="3" height="5"/><re
 print:'<path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>'
 };
 const groups=[
-{key:'planning',title:'Планирование',icon:'program',views:['program','directions','challenges','goals','assessment','balance-wheel']},
+{key:'planning',title:'Планирование',icon:'program',views:['program','directions','challenges','goals','assessment','balance-wheel','route-start']},
 {key:'health',title:'Здоровье',icon:'health',views:['health','routine','nutrition','menstrual-cycle']},
-{key:'relations',title:'Отношения',icon:'relationships',views:['route-90']},
+{key:'relations',title:'Отношения',icon:'relationships',views:['daughter-time']},
 {key:'finance',title:'Финансы',icon:'budget',views:['budget']},
 {key:'home',title:'Дом и быт',icon:'homevision',views:['home-vision']},
+{key:'work',title:'Работа и проекты',icon:'work',views:[]},
 {key:'leisure',title:'Досуг и совместное время',icon:'culture',views:['culture','shared-time','advent-calendar']},
 {key:'growth',title:'Саморазвитие',icon:'growth',views:['wish-map','inner-work','release-practice','ai-assistant']},
 {key:'results',title:'Результаты',icon:'results',views:['results']}
 ];
-// A direct shortcut to the cleaning planner, which shares the apartment-planner view.
+// Keep the broad 90-day overview in Planning. The domain shortcuts below
+// route directly to the matching tab inside that workspace.
+const routeView=document.getElementById('view-route-90');
+const overview=nav.querySelector('.nav-btn[data-view="route-90"]');
+if(overview){
+ overview.dataset.navCategory='planning';
+ overview.dataset.navLabel='Обзор 90-дневных маршрутов';
+ overview.addEventListener('click',()=>{
+  nav.querySelectorAll('.nav-btn[data-view="route-90"]').forEach(x=>x.classList.toggle('active',x===overview));
+ });
+}
+// The former daughter-route duplicate pointed to the same screen without selecting
+// a domain. Remove only that redundant navigation entry; its actual domain remains.
+nav.querySelector('.nav-btn[data-view="route-90"][data-domain="daughter"]')?.remove();
+const routeLabels={
+ body:'Здоровье · 90 дней',self:'Внутренняя опора · 90 дней',
+ career:'Работа и проекты · 90 дней',daughter:'Отношения с дочерью · 90 дней',
+ parents:'Родители и границы · 90 дней',family:'Близкие и общение · 90 дней',
+ social:'Дружба и окружение · 90 дней',finance:'Финансовая самостоятельность · 90 дней',
+ relationships:'Личная жизнь и отношения · 90 дней',home:'Дом и режим · 90 дней'
+};
+const routeCategories={
+ body:'health',self:'growth',career:'work',daughter:'relations',
+ parents:'relations',family:'relations',social:'relations',
+ finance:'finance',relationships:'relations',home:'home'
+};
+if(routeView){
+ document.querySelectorAll('#routesDomainNav [data-domain]').forEach(tab=>{
+  const domain=tab.dataset.domain;
+  if(nav.querySelector('[data-nav-domain="'+domain+'"]'))return;
+  const b=document.createElement('button');
+  b.type='button';b.className='nav-btn';b.dataset.view='route-90';
+  b.dataset.navDomain=domain;b.dataset.navCategory=routeCategories[domain]||'planning';
+  b.dataset.navLabel=routeLabels[domain]||tab.querySelector('b')?.textContent||domain;
+  b.addEventListener('click',()=>{
+   window.diaryShowView?.('route-90');
+   document.querySelector('#routesDomainNav [data-domain="'+domain+'"]')?.click();
+   nav.querySelectorAll('.nav-btn[data-view="route-90"]').forEach(x=>x.classList.toggle('active',x===b));
+  });
+  nav.append(b);
+ });
+}
+// The daughter-time screen exists only in the personal edition; expose it directly.
+if(document.getElementById('view-daughter-time')&&!nav.querySelector('[data-view="daughter-time"]')){
+ const b=document.createElement('button');b.type='button';b.className='nav-btn';
+ b.dataset.view='daughter-time';b.dataset.navCategory='relations';
+ b.dataset.navLabel='Совместное время с дочерью';
+ b.addEventListener('click',()=>window.diaryShowView?.('daughter-time'));
+ nav.append(b);
+}
+// Cleaning is a distinct task inside the apartment planner, so expose a shortcut.
 const apartmentButton=nav.querySelector('.nav-btn[data-view="home-vision"]');
 if(apartmentButton&&!nav.querySelector('[data-nav-shortcut="cleaning"]')){
  const cleaningButton=document.createElement('button');
  cleaningButton.type='button';cleaningButton.className='nav-btn';
  cleaningButton.dataset.view='home-vision';cleaningButton.dataset.navLabel='Уборка помещений';
- cleaningButton.dataset.navShortcut='cleaning';cleaningButton.textContent='Уборка помещений';
+ cleaningButton.dataset.navShortcut='cleaning';cleaningButton.dataset.navCategory='home';
  cleaningButton.addEventListener('click',()=>{
   window.diaryShowView?.('home-vision');
   document.querySelector('[data-ltt="cleaning"]')?.click();
  });
- apartmentButton.after(cleaningButton);
+ nav.append(cleaningButton);
 }
 const items=[...nav.querySelectorAll('.nav-btn')];
 const icon=(key)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.7');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.innerHTML=paths[key]||paths.results;return s};
@@ -48,7 +99,7 @@ const print=items.find(x=>x.classList.contains('print-nav-link'));
 nav.replaceChildren();
 if(home){home.classList.add('nav-home-item');nav.append(home)}
 groups.forEach((g,index)=>{
- const members=items.filter(x=>g.views.includes(x.dataset.view)&&x!==home&&x!==print);
+ const members=items.filter(x=>(x.dataset.navCategory?x.dataset.navCategory===g.key:g.views.includes(x.dataset.view))&&x!==home&&x!==print);
  if(!members.length)return;
  const d=document.createElement('details');d.className='nav-group';d.dataset.group=g.key;
  const summary=document.createElement('summary');summary.append(icon(g.icon));const title=document.createElement('span');title.textContent=g.title;summary.append(title);
