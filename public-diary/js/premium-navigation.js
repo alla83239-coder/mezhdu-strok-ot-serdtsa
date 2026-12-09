@@ -17,6 +17,7 @@ const icons={
  'inner-work':'<path d="M9 4a3 3 0 0 0-5 2 3 3 0 0 0 0 5 3 3 0 0 0 2 5 3 3 0 0 0 5 3 3 3 0 0 0 5-3 3 3 0 0 0 2-5 3 3 0 0 0 0-5 3 3 0 0 0-5-2 3 3 0 0 0-4 0Z"/><path d="M12 4v16m-4-11 4 2 4-2m-8 6 4-2 4 2"/>',
  'ai-assistant':'<path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/>',
  results:'<path d="M4 19V5m0 14h17"/><rect x="7" y="11" width="3" height="5" rx=".5"/><rect x="12" y="8" width="3" height="8" rx=".5"/><rect x="17" y="4" width="3" height="12" rx=".5"/>',
+ 'route-90':'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l7.8-7.5a5.5 5.5 0 0 0 1-8.9Z"/>',
  'home-vision':'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M7 11h10"/>',
  'balance-wheel':'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6.4 6.4M12 12l6.4 6.4"/>',
  'advent-calendar':'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-10 4h2m-2 4h2"/>',
