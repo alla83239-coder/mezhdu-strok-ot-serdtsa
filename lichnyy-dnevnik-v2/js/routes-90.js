@@ -1,6 +1,15 @@
 (()=>{'use strict';
 const KEY='diary_personal_routes_90_v2', OLD='diary_personal_route_90_v1';
 const $=id=>document.getElementById(id);
+const REL_KEY='diary_relationship_14day_v2';
+let relationshipState={people:{},outcome:'',activePerson:'nikolay'};
+try{relationshipState=Object.assign(relationshipState,JSON.parse(localStorage.getItem(REL_KEY)||'{}')||{})}catch(e){}
+relationshipState.people=relationshipState.people||{};
+['nikolay','slava','vova'].forEach(person=>{const p=relationshipState.people[person]||{};p.reflection=p.reflection||{};p.notes=p.notes||{};p.done=p.done||{};relationshipState.people[person]=p});
+const relationshipTitles={nikolay:'Коля · отдельная история',slava:'Слава · отдельная история',vova:'Вова · отдельная история'};
+function saveRelationshipState(){try{localStorage.setItem(REL_KEY,JSON.stringify(relationshipState));const e=$('routesSaveStatus');if(e)e.textContent='Данные маршрутов и личных историй сохранены на этом устройстве.'}catch(e){const n=$('routesSaveStatus');if(n)n.textContent='Не удалось сохранить личное досье. Экспортируйте резервную копию.'}}
+function renderRelationshipWorkspace(){const host=$('routesRelationshipWorkspace');if(!host)return;host.hidden=state.active!=='relationships';if(host.hidden)return;const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person]||{reflection:{},notes:{},done:{}};$('routesRelationshipName').textContent=relationshipTitles[person];$('routesRelationshipProgress').textContent=Object.values(p.done||{}).filter(Boolean).length+' отметок прежнего маршрута сохранено';$('routesRelationshipTabs').querySelectorAll('[data-relationship-person]').forEach(b=>b.classList.toggle('active',b.dataset.relationshipPerson===person));host.querySelectorAll('[data-rel-field]').forEach(el=>{el.value=p.reflection[el.dataset.relField]||''});host.querySelectorAll('[data-rel-legacy]').forEach(el=>{el.value=p.reflection[el.dataset.relLegacy]||''});$('routesRelationshipOutcome').value=relationshipState.outcome||''}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
 const domains=[
@@ -171,6 +180,7 @@ function render(){
  $('routesCalendar').innerHTML=Array.from({length:90},(_,i)=>{const n=i+1,v=m.days[n]||{};return '<button type="button" class="routes-calendar-day '+(n===selectedDay?'active ':'')+(v.done?'done':'')+'" data-day="'+n+'" aria-label="День '+n+'">'+n+'</button>'}).join('');
  $('routesOverall').innerHTML=domains.map(x=>{const q=progress(state.maps[x.id]);return '<div class="routes-overall-row"><span>'+esc(x.title)+'</span><div><i style="width:'+q.pct+'%"></i></div><b>'+q.pct+'%</b></div>'}).join('');
  $('routesNotes').value=m.notes.general||'';
+ renderRelationshipWorkspace();
 }
 function icon(n){const p={activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-11a3 3 0 0 1 0 6m2 5v-1a5 5 0 0 0-3-4"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 4h2"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l7.8-7.5a5.5 5.5 0 0 0 1-8.9Z"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>'};return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p[n]+'</svg>'}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-domain],[data-day],[data-week-day]');if(!t)return;if(t.dataset.domain){state.active=t.dataset.domain;selectedDay=1}else if(t.dataset.day)selectedDay=+t.dataset.day;else if(t.dataset.weekDay)selectedDay=+t.dataset.weekDay;render()});
@@ -182,6 +192,9 @@ $('routesWeekNote').addEventListener('input',e=>{const m=state.maps[state.active
 $('routesMonths').addEventListener('change',e=>{const t=e.target;if(t.matches('[data-month]')){const m=state.maps[state.active],k=t.dataset.month;m.months[k]=Object.assign({},m.months[k],{done:t.checked});save();render()}});
 $('routesMonths').addEventListener('input',e=>{const t=e.target;if(t.matches('[data-month-note]')){const m=state.maps[state.active],k=t.dataset.monthNote;m.months[k]=Object.assign({},m.months[k],{note:t.value});save()}});
 $('routesNotes').addEventListener('input',e=>{state.maps[state.active].notes.general=e.target.value;save()});
+$('routesRelationshipTabs').addEventListener('click',e=>{const b=e.target.closest('[data-relationship-person]');if(!b)return;relationshipState.activePerson=b.dataset.relationshipPerson;saveRelationshipState();renderRelationshipWorkspace()});
+$('routesRelationshipWorkspace').addEventListener('input',e=>{const el=e.target;if(el.matches('[data-rel-field]')){relationshipState.people[relationshipState.activePerson].reflection[el.dataset.relField]=el.value;saveRelationshipState()}else if(el.id==='routesRelationshipOutcome'){relationshipState.outcome=el.value;saveRelationshipState()}});
+
 $('routesStartDate').addEventListener('change',e=>{state.startDate=e.target.value||today();save();render()});
 $('routesExport').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vosem-marshrutov-90-dney.json';a.click();URL.revokeObjectURL(a.href)});
 $('routesPrint').addEventListener('click',()=>window.open('print.html#routes90','_blank','noopener'));
