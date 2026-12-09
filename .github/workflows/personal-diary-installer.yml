@@ -4,15 +4,14 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'personal-v*'
     paths:
       - 'package.json'
       - 'desktop/main-personal.js'
       - 'desktop/personal-builder.yml'
       - '.github/workflows/personal-diary-installer.yml'
   workflow_dispatch:
-  push:
-    tags:
-      - 'personal-v*'
 
 permissions:
   contents: write
