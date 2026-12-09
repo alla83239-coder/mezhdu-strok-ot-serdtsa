@@ -8,7 +8,26 @@ relationshipState.people=relationshipState.people||{};
 ['nikolay','slava','vova'].forEach(person=>{const p=relationshipState.people[person]||{};p.reflection=p.reflection||{};p.notes=p.notes||{};p.done=p.done||{};relationshipState.people[person]=p});
 const relationshipTitles={nikolay:'Коля · отдельная история',slava:'Слава · отдельная история',vova:'Вова · отдельная история'};
 function saveRelationshipState(){try{localStorage.setItem(REL_KEY,JSON.stringify(relationshipState));const e=$('routesSaveStatus');if(e)e.textContent='Данные маршрутов и личных историй сохранены на этом устройстве.'}catch(e){const n=$('routesSaveStatus');if(n)n.textContent='Не удалось сохранить личное досье. Экспортируйте резервную копию.'}}
-function renderRelationshipWorkspace(){const host=$('routesRelationshipWorkspace');if(!host)return;host.hidden=state.active!=='relationships';if(host.hidden)return;const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person]||{reflection:{},notes:{},done:{}};$('routesRelationshipName').textContent=relationshipTitles[person];$('routesRelationshipProgress').textContent=Object.values(p.done||{}).filter(Boolean).length+' отметок прежнего маршрута сохранено';$('routesRelationshipTabs').querySelectorAll('[data-relationship-person]').forEach(b=>b.classList.toggle('active',b.dataset.relationshipPerson===person));host.querySelectorAll('[data-rel-field]').forEach(el=>{el.value=p.reflection[el.dataset.relField]||''});host.querySelectorAll('[data-rel-legacy]').forEach(el=>{el.value=p.reflection[el.dataset.relLegacy]||''});$('routesRelationshipOutcome').value=relationshipState.outcome||''}
+function renderRelationshipWorkspace(){
+ const host=$('routesRelationshipWorkspace');if(!host)return;host.hidden=state.active!=='relationships';if(host.hidden)return;
+ const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person]||{reflection:{},notes:{},done:{}};
+ $('routesRelationshipName').textContent=relationshipTitles[person];
+ const savedNotes=p.notes||{},savedDone=p.done||{},savedIndices=Array.from({length:14},(_,i)=>i).filter(i=>!!savedDone[String(i)]||String(savedNotes[String(i)]||'').trim());
+ $('routesRelationshipProgress').textContent=Object.values(savedDone).filter(Boolean).length+' отметок прежнего маршрута сохранено · '+Object.values(savedNotes).filter(v=>String(v||'').trim()).length+' заметок';
+ $('routesRelationshipTabs').querySelectorAll('[data-relationship-person]').forEach(b=>b.classList.toggle('active',b.dataset.relationshipPerson===person));
+ host.querySelectorAll('[data-rel-field]').forEach(el=>{el.value=p.reflection?.[el.dataset.relField]||''});
+ host.querySelectorAll('[data-rel-legacy]').forEach(el=>{el.value=p.reflection?.[el.dataset.relLegacy]||''});
+ $('routesRelationshipOutcome').value=relationshipState.outcome||'';
+ const archive=$('routesRelationshipArchiveContent');
+ if(archive){
+  const safe=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const startDate=p.startDate||'';
+  archive.innerHTML=savedIndices.length?savedIndices.map(i=>{
+   let date='';if(startDate){const d=new Date(startDate+'T12:00:00');d.setDate(d.getDate()+i);date=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
+   return '<article class="routes-relationship-archive-item"><strong>Шаг '+(i+1)+' из 14'+(date?' · '+safe(date):'')+'</strong><span>'+(savedDone[String(i)]?'Выполнено':'Не отмечено')+'</span>'+(String(savedNotes[String(i)]||'').trim()?'<p>'+safe(savedNotes[String(i)]).replace(/\n/g,'<br>')+'</p>':'<p class="routes-relationship-archive-empty">Заметка не сохранена</p>')+'</article>';
+  }).join(''):'<p>В старом маршруте пока нет отметок и заметок. Новые записи сохраняются в полях досье выше.</p>';
+ }
+}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
