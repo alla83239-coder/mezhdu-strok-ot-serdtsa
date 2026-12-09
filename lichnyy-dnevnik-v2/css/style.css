@@ -838,3 +838,36 @@ body{
  .culture-summary>div{min-width:60px}
  .culture-event-actions{flex-wrap:wrap}
 }
+
+/* Cultural calendar visibility and category colour system */
+#view-culture .culture-layout-calendar{display:grid!important;grid-template-columns:minmax(245px,.68fr) minmax(0,1.32fr)!important;gap:14px!important;align-items:stretch!important}
+#view-culture .culture-calendar-panel{display:block!important;visibility:visible!important;min-width:0!important;min-height:360px!important;opacity:1!important;position:relative!important;z-index:1!important}
+#view-culture .culture-calendar{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;min-height:210px}
+#view-culture .culture-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#view-culture .culture-calendar-day{display:flex!important;min-height:58px!important;visibility:visible!important;opacity:1!important}
+#view-culture .culture-legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+#view-culture .culture-legend span{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;font-size:8px;color:#574535;background:#f4eee5;border:1px solid #e8ddce}
+#view-culture .culture-legend span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--legend-color,#b99a72)}
+#view-culture .legend-daughter:before{--legend-color:#d58b9c!important}
+#view-culture .legend-mother:before{--legend-color:#9c8ac4!important}
+#view-culture .legend-friends:before{--legend-color:#6e9e9a!important}
+#view-culture .legend-art:before{--legend-color:#d49a54!important}
+#view-culture .legend-dance:before{--legend-color:#7e9bc4!important}
+#view-culture .legend-culture:before{--legend-color:#b77d57!important}
+#view-culture .legend-tarot:before{--legend-color:#9271a8!important}
+#view-culture .legend-other:before{--legend-color:#9b9b91!important}
+#view-culture .culture-calendar-day.event-type-daughter{background:#fbe9ed;border-color:#e8b8c4}
+#view-culture .culture-calendar-day.event-type-mother{background:#f0ebfa;border-color:#c9b9e3}
+#view-culture .culture-calendar-day.event-type-friends{background:#e8f4f1;border-color:#acd1c9}
+#view-culture .culture-calendar-day.event-type-art{background:#fff1dc;border-color:#e9c48e}
+#view-culture .culture-calendar-day.event-type-dance{background:#eaf1fb;border-color:#b7c9e6}
+#view-culture .culture-calendar-day.event-type-film{background:#f8e9df;border-color:#e2b9a2}
+#view-culture .culture-calendar-day.event-type-books{background:#edf1df;border-color:#c5d0a4}
+#view-culture .culture-calendar-day.event-type-culture{background:#f7e9df;border-color:#dfb99d}
+#view-culture .culture-calendar-day.event-type-tarot{background:#f1e9f7;border-color:#cdb6dd}
+#view-culture .culture-calendar-day.event-type-other{background:#efefeb;border-color:#cecec4}
+#view-culture .culture-calendar-day.multi-type{background:repeating-linear-gradient(135deg,#fbe9ed 0 10px,#f0ebfa 10px 20px,#e8f4f1 20px 30px,#fff1dc 30px 40px)!important;border-color:#b69c7b}
+#view-culture .culture-calendar-day.selected{outline:2px solid #65472f;outline-offset:1px;box-shadow:0 0 0 3px rgba(101,71,47,.09)}
+#view-culture .culture-calendar-day.all-done{filter:saturate(.75)}
+@media(max-width:900px){#view-culture .culture-layout-calendar{grid-template-columns:1fr!important}}
+@media(max-width:560px){#view-culture .culture-calendar-day{min-height:48px!important}}
