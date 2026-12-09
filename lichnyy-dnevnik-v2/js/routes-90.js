@@ -134,10 +134,12 @@ function migrate(){
  let old={};try{old=JSON.parse(localStorage.getItem(OLD)||'{}')||{}}catch(e){}
  const s=fresh();s.startDate=old.startDate||today();s.active='finance';
  const finance=s.maps.finance={days:{},weeks:{},months:{},notes:{}};
- (old.tasks?Object.entries(old.tasks):[]).forEach(([k,v])=>{if(v)finance.notes['legacy-'+k]='Старая отметка: выполнен опорный шаг '+k});
- (old.weekly||[]).forEach((v,i)=>{if(v)finance.weeks[i+1]={note:v,done:false}});
- (old.entries||[]).forEach((e,i)=>{finance.notes['legacy-entry-'+i]=[e.date,e.title,e.text].filter(Boolean).join(' · ')});
- if(old.priorities?.length)finance.notes.legacyPriorities=old.priorities.join(' | ');
+ const legacy=[];
+ (old.tasks?Object.entries(old.tasks):[]).forEach(([k,v])=>{if(v)legacy.push('Выполненный прежний опорный шаг '+k)});
+ (old.weekly||[]).forEach((v,i)=>{if(v){finance.weeks[i+1]={note:v,done:false};legacy.push('Неделя '+(i+1)+': '+v)}});
+ (old.entries||[]).forEach(e=>{legacy.push([e.date,e.title,e.text].filter(Boolean).join(' · '))});
+ if(old.priorities?.length)legacy.push('Прежние приоритеты: '+old.priorities.join(' | '));
+ if(legacy.length)finance.notes.general='Перенесённые записи прежнего маршрута\\n'+legacy.join('\\n');
  return s;
 }
 try{state=JSON.parse(localStorage.getItem(KEY)||'null')||migrate()}catch(e){state=migrate()}
