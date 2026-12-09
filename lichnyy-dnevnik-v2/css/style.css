@@ -645,7 +645,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 /* Visual refresh · larger type, calmer surfaces, clearer navigation */
 :root{--ui-font:14px;--ui-small:12px;--ui-label:13px}
-body{font-size:var(--ui-font);background:linear-gradient(135deg,rgba(244,238,230,.97),rgba(250,247,241,.96) 48%,rgba(235,225,213,.97)),url('https://cs2.livemaster.ru/storage/11/67/3546ad3b9fa28dd7c04e2bee34kz--kartiny-i-panno-kartina-na-holste-obereg-mandala-lyubvi-50-70.jpg') center/cover fixed}
+body{font-size:var(--ui-font);background:linear-gradient(135deg,rgba(244,238,230,.78),rgba(250,247,241,.82) 48%,rgba(235,225,213,.78)),url('../assets/diary-atmosphere.svg') center/cover fixed}
 .app-shell{max-width:1280px;padding:24px clamp(16px,3vw,34px) 48px}
 .main-nav{position:sticky;top:0;z-index:50;gap:8px;padding:10px 12px 12px;margin:0 -12px 18px;background:rgba(248,244,238,.92);border:1px solid rgba(226,215,201,.85);border-radius:0 0 16px 16px;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(48,35,25,.07);scrollbar-width:thin}
 .nav-btn{font-size:12px;padding:12px 16px;flex:0 0 auto}
