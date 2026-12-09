@@ -1,4 +1,4 @@
-(()=>{'use strict';
+(()=>{'use strict';try{
 const KEY='diary_personal_routes_90_v2', OLD='diary_personal_route_90_v1';
 const $=id=>document.getElementById(id);
 const REL_KEY='diary_relationship_14day_v2';
@@ -228,4 +228,4 @@ $('routesStartDate').addEventListener('change',e=>{state.startDate=e.target.valu
 $('routesExport').addEventListener('click',()=>{const backup={...state,relationshipDossiers:relationshipState};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vosem-marshrutov-90-dney.json';a.click();URL.revokeObjectURL(a.href)});
 $('routesPrint').addEventListener('click',()=>window.open('print.html#routes90','_blank','noopener'));
 render();
-})();
+}}catch(error){console.error('90-day routes initialization failed:',error);const host=document.getElementById('routesDomainNav');if(host){host.innerHTML='<div class="routes-init-error"><strong>Не удалось загрузить маршруты.</strong><p></p><button type="button" id="routesInitRetry">Повторить запуск</button></div>';const p=host.querySelector('p');if(p)p.textContent=String(error&&error.message||error);document.getElementById('routesInitRetry')?.addEventListener('click',()=>location.reload())}const title=document.getElementById('routesTitle');if(title)title.textContent='Ошибка загрузки маршрутов';const goal=document.getElementById('routesGoal');if(goal)goal.textContent='Техническая ошибка: '+String(error&&error.message||error);const stories=document.querySelector('[data-route-panel="stories"]');if(stories){stories.classList.add('active');const workspace=document.getElementById('routesRelationshipWorkspace');if(workspace)workspace.hidden=false}}})();
