@@ -338,7 +338,7 @@ $('exportWord').addEventListener('click',exportDiaryWord);
 const cultureLabels={daughter:'С Алькой',mother:'С мамой',friends:'С друзьями / знакомыми',art:'Рисование и творчество',dance:'Танцы и движение',film:'Кино',books:'Книги',culture:'Театр, выставки, концерты',tarotSelf:'Таро — для себя',tarotClient:'Таро — на заказ',other:'Другое'};
 const monthInput=$('cultureMonth'),cultureDate=$('cultureDate');
 const cultureCalendar=$('cultureCalendar');
-let cultureSelectedDate=new Date().toISOString().slice(0,10),cultureEditingId=null;
+let cultureSelectedDate=isoToday(),cultureEditingId=null;
 state.culture=state.culture||{};state.culture.events=Array.isArray(state.culture.events)?state.culture.events:[];
 function cultureMonthKey(date){return date.slice(0,7)}
 function cultureShiftMonth(value,delta){const parts=value.split('-').map(Number),d=new Date(parts[0],parts[1]-1+delta,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
@@ -347,12 +347,12 @@ function cultureSelectDate(date){cultureSelectedDate=date;const key=cultureMonth
 function cultureResetForm(){cultureEditingId=null;$('cultureFormHeading').textContent='Добавить событие';$('addCultureEvent').textContent='Добавить в календарь →';$('cancelCultureEdit').hidden=true;$('cultureTitle').value='';$('culturePlace').value='';$('cultureDate').value=cultureSelectedDate;$('cultureFormHint').textContent='Выбери день в календаре или укажи дату вручную.'}
 function cultureEditEvent(event){cultureEditingId=event.id;$('cultureFormHeading').textContent='Изменить событие';$('addCultureEvent').textContent='Сохранить изменения';$('cancelCultureEdit').hidden=false;$('cultureTitle').value=event.title||'';$('cultureDate').value=event.date;$('cultureType').value=event.type||'other';$('culturePlace').value=event.place||'';$('cultureFormHint').textContent='Изменения сохранятся в календаре после нажатия кнопки.';$('cultureTitle').focus()}
 function renderCulture(){
- const month=monthInput.value||new Date().toISOString().slice(0,7);
+ const month=monthInput.value||cultureMonthKey(cultureSelectedDate);
  if(!monthInput.value)monthInput.value=month;
  const events=state.culture.events.filter(e=>e&&typeof e.date==='string'&&e.date.startsWith(month)).sort((x,y)=>x.date.localeCompare(y.date));
  $('cultureTotal').textContent=events.length;
  $('cultureDone').textContent=events.filter(e=>e.done).length;
- $('cultureUpcoming').textContent=events.filter(e=>!e.done&&e.date>=new Date().toISOString().slice(0,10)).length;
+ $('cultureUpcoming').textContent=events.filter(e=>!e.done&&e.date>=isoToday()).length;
  $('cultureCalendarTitle').textContent=cultureMonthName(month);
  const [year,monthNumber]=month.split('-').map(Number),first=new Date(year,monthNumber-1,1),days=new Date(year,monthNumber,0).getDate(),offset=(first.getDay()+6)%7,total=Math.ceil((offset+days)/7)*7;
  cultureCalendar.innerHTML='';
