@@ -182,7 +182,7 @@ const daughterDailyPlan=["Начни с наблюдения: в какие мо
 function daily(d,day){const w=weekFor(day),slot=(day-1)%7,week=d.weeks[w-1],action=d.id==='daughter'?daughterDailyPlan[day-1]:dayActions[d.id][slot];return action+' Контекст недели: '+week[0].toLowerCase()+'.'}
 function phase(day){return day<=30?0:day<=60?1:2}
 function progress(m){let done=Object.values(m.days).filter(x=>x?.done).length;return {done,pct:Math.round(done/90*100)}}
-function setRouteScreen(screen){currentRouteScreen=screen;document.querySelectorAll('[data-route-panel]').forEach(p=>p.classList.toggle('active',p.dataset.routePanel===screen));document.querySelectorAll('[data-route-screen]').forEach(b=>b.classList.toggle('active',b.dataset.routeScreen===screen));}
+function setRouteScreen(screen){currentRouteScreen=screen;document.querySelectorAll('[data-route-panel]').forEach(p=>p.classList.toggle('active',p.dataset.routePanel===screen));document.querySelectorAll('[data-route-screen]').forEach(b=>b.classList.toggle('active',b.dataset.routeScreen===screen));if(screen==='stories'&&state.active==='relationships')renderRelationshipWorkspace();}
 function render(){
  const d=current(),m=state.maps[d.id],p=progress(m),elapsed=Math.max(0,Math.floor((new Date(today())-new Date(state.startDate+'T00:00:00'))/86400000));
  $('routesStartDate').value=state.startDate;$('routesElapsed').textContent=Math.min(90,elapsed)+' / 90';$('routesDomainCount').textContent=domains.length;
