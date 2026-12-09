@@ -6,64 +6,8 @@ let relationshipState={people:{},outcome:'',activePerson:'nikolay'};
 try{relationshipState=Object.assign(relationshipState,JSON.parse(localStorage.getItem(REL_KEY)||'{}')||{})}catch(e){}
 relationshipState.people=relationshipState.people||{};
 ['nikolay','slava','vova'].forEach(person=>{const p=relationshipState.people[person]||{};p.reflection=p.reflection||{};p.notes=p.notes||{};p.done=p.done||{};relationshipState.people[person]=p});
-const relationshipSteps={
- nikolay:{title:'Коля · нормальное общение и границы',conditional:false,steps:[
- ['Зафиксировать своё решение','Честно записать, какой формат общения подходит: уважение, спокойствие и взаимодействие по вопросам дочери — без романтических ожиданий и попыток сближения.'],
- ['Разделить прошлое и настоящее','Разделить обычное человеческое общение и романтическое сближение. Сохранять нормальный контакт, не создавая обещаний и ожиданий, которых нет.'],
- ['Определить личные границы','Сформулировать для себя, какой контакт комфортен, а какой уже нет. Не нужно превращать это в список претензий.'],
- ['Не поддерживать старый сценарий','Не создавать поводов для романтического сближения и не поддерживать двусмысленность, если хочется сохранить только нормальные отношения.'],
- ['Сохранить спокойный тон','Общаться доброжелательно и по делу. Не провоцировать конфликт, не демонстрировать холодность и не использовать молчание как наказание.'],
- ['Совместные планы — только если они актуальны','Если появляется совместное приглашение или план, оценить его по собственному комфорту и обстоятельствам. Не воспринимать отдельное событие как обещание возвращения прежнего формата.'],
- ['Не назначать обязательный разговор','Не превращать разговор о границах в конфронтацию по расписанию. Если тема возникнет естественно — спокойно обозначить свою позицию; если нет — подтверждать решение поступками.'],
- ['Разделить родительское и личное','Сохранять нормальное взаимодействие по вопросам дочери, не вовлекая её в личные отношения взрослых.'],
- ['Не объясняться бесконечно','Не доказывать, что имеешь право изменить формат. Короткого спокойного объяснения достаточно, если оно вообще потребуется.'],
- ['Поддерживать предсказуемость','Не менять решение под влиянием внезапного предложения, одиночества или эмоционального момента. Давать себе время на ответ.'],
- ['Замечать собственные реакции','Записать, что помогает сохранять спокойствие, а что возвращает в прежнюю неопределённость. Выбрать один практический способ поддержки себя.'],
- ['Вернуть время себе','Запланировать личное занятие, отдых или встречу, не оставляя свободное время в ожидании его инициативы.'],
- ['Проверить новый формат','Оценить, стало ли общение спокойнее и понятнее. При необходимости уточнить границы без обвинений.'],
- ['Закрепить уважительные отношения','Зафиксировать подходящий формат общения с Колей: нормальный, уважительный, спокойный, без романтического сближения.']
- ]},
- slava:{title:'Слава · душевная связь и естественное восстановление контакта',conditional:true,steps:[
- ['Оставить пространство для его инициативы','Не писать первой ради проверки, не подталкивать и не создавать искусственных поводов. Этот маршрут начинается только если Слава сам выходит на связь.'],
- ['Ответить естественно','Если он позвонил или написал, ответить в удобное время — тепло и спокойно, без демонстративного безразличия и без спешки.'],
- ['Услышать сегодняшнего человека','Поддержать разговор о том, как он живёт сейчас. Не пытаться сразу восстановить всю историю за один разговор.'],
- ['Сохранить душевную открытость','Не отрицать значимость вашей связи, но и не требовать немедленных определений или обещаний.'],
- ['Не заполнять паузы за двоих','Если после разговора наступила тишина, не отправлять дополнительные сообщения из тревоги. Оставить пространство для его собственного шага.'],
- ['Замечать взаимный интерес','Обратить внимание, задаёт ли он вопросы, помнит ли детали, возвращается ли к разговору и проявляет ли инициативу.'],
- ['Говорить о важном без давления','Если общение становится устойчивым, можно спокойно поделиться тем, что эта душевная связь для тебя значима.'],
- ['Узнавать друг друга заново','Обсуждать нынешние интересы, планы и обстоятельства, не строя отношения только на воспоминаниях о прошлом.'],
- ['Обозначить комфортный ритм','Если контакт развивается, обсудить, какой формат общения удобен обоим. Не требовать постоянной доступности.'],
- ['Дать место живой встрече','Если оба этого хотят, обсудить конкретный звонок или встречу. Не превращать предложение в проверку чувств.'],
- ['Сверить ожидания','Мягко понять, одинаково ли вы воспринимаете эту связь и чего каждый ждёт от дальнейшего общения.'],
- ['Сохранить собственную жизнь','Продолжать свои планы, работу, творчество и общение независимо от частоты его сообщений.'],
- ['Оценить поступки и ощущения','Отметить, приносит ли контакт тепло и ясность, есть ли взаимность и уважение к границам.'],
- ['Выбрать дальнейший формат','Оставить в жизни тот формат душевной связи, который действительно складывается между вами, без попыток удерживать его одной.']
- ]},
- vova:{title:'Вова · взаимные отношения и совместный выбор',conditional:true,steps:[
- ['Открыться контакту, если он проявился','Маршрут начинается, если Вова сам выходит из дистанции. Ответить тепло и спокойно, не скрывая радости, но не пытаясь за один разговор решить всё.'],
- ['Восстановить естественный диалог','Поддержать разговор о настоящем: самочувствии, делах, поездках и том, что важно каждому сейчас.'],
- ['Не торопить развитие','Дать общению развиваться постепенно. Не требовать немедленных объяснений за всё время тишины.'],
- ['Узнавать друг друга сегодняшних','Интересоваться нынешними обстоятельствами и взглядами, а не только опираться на прошлые представления.'],
- ['Замечать встречную инициативу','Отмечать, возвращается ли Вова к разговору, звонит ли сам, интересуется ли тобой и предлагает ли продолжить общение.'],
- ['Позволить себе тепло','Не изображать равнодушие. Если хочется, можно искренне показать, что разговор был приятен и контакт важен.'],
- ['Дать место конкретной встрече','Если общение взаимное, обсудить удобное время для звонка или встречи. Не отменять ради этого собственные обязательства.'],
- ['Говорить о чувствах постепенно','Когда появится спокойный контакт, поделиться тем, что чувствуешь, без требования немедленного ответа.'],
- ['Обсудить желания каждого','Выяснить, чего каждый хочет от общения и насколько совпадают ваши ожидания.'],
- ['Обозначить основу отношений','Обсудить взаимность, уважение, доверие, личную свободу и возможность говорить о сложном, не уходя в молчание.'],
- ['Согласовать комфортный ритм','Договориться о понятном обоим формате связи и не превращать частоту сообщений в контроль.'],
- ['Подтвердить слова поступками','Посмотреть, становятся ли договорённости реальными: есть ли последовательность, забота и участие с обеих сторон.'],
- ['Создавать общие моменты','Если оба выбирают продолжение отношений, постепенно находить место совместным планам, встречам и тёплым повседневным моментам.'],
- ['Зафиксировать взаимный выбор','Записать, что уже складывается между вами и какие следующие шаги вы выбираете вместе. Не подменять взаимность односторонним ожиданием.']
- ]}
-};
 const relationshipTitles={nikolay:'Коля · отдельная история',slava:'Слава · отдельная история',vova:'Вова · отдельная история'};
 function saveRelationshipState(){try{localStorage.setItem(REL_KEY,JSON.stringify(relationshipState));const e=$('routesSaveStatus');if(e)e.textContent='Данные маршрутов и личных историй сохранены на этом устройстве.'}catch(e){const n=$('routesSaveStatus');if(n)n.textContent='Не удалось сохранить личное досье. Экспортируйте резервную копию.'}}
-
-function renderRelationshipStep(person,p){
- const root=$('routesRelationshipStep');if(!root)return;
- const plan=relationshipSteps[person],index=p.stepIndex||0,step=plan.steps[index],key=String(index);
- root.innerHTML='<div class="rel-step-top"><div><span class="eyebrow">ЛИЧНЫЙ МАРШРУТ · 14 ШАГОВ</span><h5>'+esc(plan.title)+'</h5><p>Отметки и заметки каждой истории сохраняются отдельно.</p></div><strong>Шаг '+(index+1)+' / 14</strong></div><div class="rel-step-progress"><i style="width:'+((Object.values(p.done||{}).filter(Boolean).length)/14*100)+'%"></i></div><article class="rel-step-card"><span>ШАГ '+String(index+1).padStart(2,'0')+' ИЗ 14</span><h6>'+esc(step[0])+'</h6><p>'+esc(step[1])+'</p><label><input type="checkbox" data-rel-step-done '+(p.done?.[key]?'checked':'')+'> Отметить шаг выполненным</label><label class="rel-step-note">Мои наблюдения и результат<textarea rows="3" data-rel-step-note placeholder="Что произошло? Что я заметила? Какой вывод сделала?">'+esc(p.notes?.[key]||'')+'</textarea></label></article><div class="rel-step-controls"><button type="button" class="routes-button" data-rel-step-prev '+(index===0?'disabled':'')+'>← Предыдущий шаг</button><span>'+Object.values(p.done||{}).filter(Boolean).length+' из 14 отмечено</span><button type="button" class="routes-button primary" data-rel-step-next '+(index===13?'disabled':'')+'>Следующий шаг →</button></div>';
-}
 
 function renderRelationshipWorkspace(){
  const host=$('routesRelationshipWorkspace');if(!host)return;host.hidden=state.active!=='relationships';if(host.hidden)return;
@@ -76,7 +20,6 @@ function renderRelationshipWorkspace(){
  host.querySelectorAll('[data-rel-field]').forEach(el=>{el.value=p.reflection?.[el.dataset.relField]||''});
  host.querySelectorAll('[data-rel-legacy]').forEach(el=>{el.value=p.reflection?.[el.dataset.relLegacy]||''});
  $('routesRelationshipOutcome').value=relationshipState.outcome||'';
- renderRelationshipStep(person,p);
  const archive=$('routesRelationshipArchiveContent');
  if(archive){
   const safe=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -263,7 +206,7 @@ function render(){
  renderRelationshipWorkspace();
 }
 function icon(n){const p={activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-11a3 3 0 0 1 0 6m2 5v-1a5 5 0 0 0-3-4"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 4h2"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l7.8-7.5a5.5 5.5 0 0 0 1-8.9Z"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>'};return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p[n]+'</svg>'}
-document.addEventListener('click',e=>{const storyEntry=e.target.closest('[data-open-stories]');if(storyEntry){document.querySelectorAll('.main-nav [data-view="route-90"]').forEach(b=>b.classList.toggle('active',b===storyEntry));state.active='relationships';selectedDay=1;currentRouteScreen='stories';render();return}if(e.target.closest('.main-nav [data-view="route-90"]')||e.target.closest('[data-domain]')){document.querySelectorAll('.main-nav [data-open-stories]').forEach(b=>b.classList.remove('active'))}const screen=e.target.closest('[data-route-screen]');if(screen){setRouteScreen(screen.dataset.routeScreen);return}const t=e.target.closest('[data-domain],[data-day],[data-week-day]');if(!t)return;if(t.dataset.domain){state.active=t.dataset.domain;selectedDay=1;currentRouteScreen=t.dataset.relationshipPerson?'stories':'day';if(t.dataset.relationshipPerson){relationshipState.activePerson=t.dataset.relationshipPerson;saveRelationshipState()}}else if(t.dataset.day)selectedDay=+t.dataset.day;else if(t.dataset.weekDay)selectedDay=+t.dataset.weekDay;render()});
+document.addEventListener('click',e=>{const screen=e.target.closest('[data-route-screen]');if(screen){setRouteScreen(screen.dataset.routeScreen);return}const t=e.target.closest('[data-domain],[data-day],[data-week-day]');if(!t)return;if(t.dataset.domain){state.active=t.dataset.domain;selectedDay=1;currentRouteScreen=t.dataset.relationshipPerson?'stories':'day';if(t.dataset.relationshipPerson){relationshipState.activePerson=t.dataset.relationshipPerson;saveRelationshipState()}}else if(t.dataset.day)selectedDay=+t.dataset.day;else if(t.dataset.weekDay)selectedDay=+t.dataset.weekDay;render()});
 $('routesPrevDay').addEventListener('click',()=>{selectedDay=Math.max(1,selectedDay-1);render()});$('routesNextDay').addEventListener('click',()=>{selectedDay=Math.min(90,selectedDay+1);render()});
 $('routesDayDone').addEventListener('change',e=>{const m=state.maps[state.active],v=m.days[selectedDay]||{};v.done=e.target.checked;v.updated=today();m.days[selectedDay]=v;save();render()});
 $('routesDayNote').addEventListener('input',e=>{const m=state.maps[state.active],v=m.days[selectedDay]||{};v.note=e.target.value;m.days[selectedDay]=v;save()});
@@ -273,11 +216,6 @@ $('routesMonths').addEventListener('change',e=>{const t=e.target;if(t.matches('[
 $('routesMonths').addEventListener('input',e=>{const t=e.target;if(t.matches('[data-month-note]')){const m=state.maps[state.active],k=t.dataset.monthNote;m.months[k]=Object.assign({},m.months[k],{note:t.value});save()}});
 $('routesNotes').addEventListener('input',e=>{state.maps[state.active].notes.general=e.target.value;save()});
 $('routesRelationshipTabs').addEventListener('click',e=>{const b=e.target.closest('[data-relationship-person]');if(!b)return;relationshipState.activePerson=b.dataset.relationshipPerson;saveRelationshipState();renderRelationshipWorkspace()});
-$('routesRelationshipStep').addEventListener('input',e=>{const p=relationshipState.people[relationshipState.activePerson],i=String(p.stepIndex||0);if(e.target.matches('[data-rel-step-note]')){p.notes[i]=e.target.value;saveRelationshipState()}});
-$('routesRelationshipStep').addEventListener('change',e=>{if(e.target.matches('[data-rel-step-done]')){const p=relationshipState.people[relationshipState.activePerson];p.done[String(p.stepIndex||0)]=e.target.checked;saveRelationshipState();renderRelationshipWorkspace()}});
-$('routesRelationshipStep').addEventListener('click',e=>{const p=relationshipState.people[relationshipState.activePerson];if(e.target.closest('[data-rel-step-prev]'))p.stepIndex=Math.max(0,(p.stepIndex||0)-1);else if(e.target.closest('[data-rel-step-next]'))p.stepIndex=Math.min(13,(p.stepIndex||0)+1);else return;saveRelationshipState();renderRelationshipWorkspace()});
-$('routesRelationshipWorkspace').addEventListener('input',e=>{const el=e.target;if(el.matches('[data-rel-field]')){relationshipState.people[relationshipState.activePerson].reflection[el.dataset.relField]=el.value;saveRelationshipState()}else if(el.id==='routesRelationshipOutcome'){relationshipState.outcome=el.value;saveRelationshipState()}});
-
 $('routesStartDate').addEventListener('change',e=>{state.startDate=e.target.value||today();save();render()});
 $('routesExport').addEventListener('click',()=>{const backup={...state,relationshipDossiers:relationshipState};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vosem-marshrutov-90-dney.json';a.click();URL.revokeObjectURL(a.href)});
 $('routesPrint').addEventListener('click',()=>window.open('print.html#routes90','_blank','noopener'));
