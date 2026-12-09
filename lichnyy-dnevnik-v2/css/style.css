@@ -792,3 +792,49 @@ body{
  #view-daughter-time .challenge-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  #view-daughter-time .challenge-tab{width:100%;padding:8px 6px;font-size:9px}
 }
+
+/* CULTURAL PROGRAMME · responsive monthly event calendar */
+.culture-month-switch{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:7px;align-items:center}
+.culture-month-switch button{height:36px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--coffee);font-size:21px;cursor:pointer}
+.culture-month-switch input{min-width:0;width:100%;height:36px;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#fffdf9;color:var(--ink);font:10px Montserrat}
+.culture-layout-calendar{grid-template-columns:minmax(245px,.68fr) minmax(0,1.32fr);align-items:start}
+.culture-form-actions{display:grid;gap:8px;margin-top:14px}
+.culture-form-actions .primary-button{margin-top:0}
+.culture-cancel-edit{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffdf9;color:var(--muted);font:10px Montserrat;cursor:pointer}
+.culture-form-hint{margin:10px 0 0;color:var(--muted);font-size:9px;line-height:1.55}
+.culture-calendar-panel{min-width:0}
+.culture-calendar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:17px 0 10px}
+.culture-calendar-head h3{margin:0;color:var(--coffee);font-size:16px;text-transform:capitalize}
+.culture-calendar-head>span{font-size:9px;color:var(--muted)}
+.culture-weekdays,.culture-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.culture-weekdays{margin-bottom:6px}
+.culture-weekdays span{text-align:center;color:var(--muted);font-size:9px;font-weight:700}
+.culture-calendar-day,.culture-calendar-blank{position:relative;min-width:0;min-height:64px;border:1px solid var(--line);border-radius:10px;background:#fffefa}
+.culture-calendar-day{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:8px;color:var(--ink);font:600 11px Montserrat;cursor:pointer;transition:border-color .15s,background .15s}
+.culture-calendar-day:hover{border-color:var(--gold);background:#faf3e8}
+.culture-calendar-day.selected{border:2px solid var(--coffee);background:#f1e7d9;padding:7px}
+.culture-calendar-day.has-events:after{content:"";position:absolute;right:8px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.culture-calendar-day.all-done:after{background:#78906c}
+.culture-day-number{font-size:11px}
+.culture-day-count{align-self:flex-end;display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:20px;background:#eee3d2;color:var(--coffee);font-size:9px}
+.culture-selected-day{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.culture-selected-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.culture-selected-head h3{margin:0;color:var(--coffee);font-size:13px;text-transform:capitalize}
+.culture-selected-head button{border:1px solid var(--line);border-radius:20px;padding:8px 11px;background:#fffdf9;color:var(--coffee);font:9px Montserrat;cursor:pointer}
+.culture-event-actions button{padding:5px 3px}
+.culture-event-actions button:hover{color:var(--coffee);text-decoration:underline}
+.culture-event-actions label{white-space:nowrap}
+.culture-summary{gap:20px;flex-wrap:wrap}
+.culture-summary>div{min-width:70px}
+@media(max-width:900px){.culture-layout-calendar{grid-template-columns:1fr}}
+@media(max-width:560px){
+ .culture-calendar-day,.culture-calendar-blank{min-height:49px}
+ .culture-calendar-day{padding:6px}
+ .culture-calendar-day.selected{padding:5px}
+ .culture-calendar-head{align-items:flex-start;flex-direction:column;gap:5px}
+ .culture-selected-head{align-items:flex-start;flex-direction:column}
+ .culture-selected-head button{width:100%}
+ .culture-summary{gap:12px;justify-content:space-between}
+ .culture-summary>div{min-width:60px}
+ .culture-event-actions{flex-wrap:wrap}
+}
