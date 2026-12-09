@@ -203,7 +203,7 @@ add('ИТОГИ И ПЛАНИРОВАНИЕ','Еженедельные и мес
 /* Universal 90-day routes printout */
 if(location.hash==='#routes90'){
  let routeState={};try{routeState=JSON.parse(localStorage.getItem('diary_public_routes_90_v1')||'{}')||{}}catch(e){}
- const names={body:'Внешность и тело',self:'Внутренняя опора и самостоятельность',career:'Профессиональная реализация',family:'Близкие и общение',finance:'Финансовая самостоятельность',relationships:'Отношения и общение',home:'Пространство, порядок и режим'};
+ const names={body:'Внешность и тело',self:'Внутренняя опора и самостоятельность',career:'Профессиональная реализация',family:'Близкие и общение',social:'Дружба и окружение',finance:'Финансовая самостоятельность',relationships:'Отношения и общение',home:'Пространство, порядок и режим'};
  Object.keys(names).forEach(id=>{
   const m=routeState.maps?.[id]||{days:{},weeks:{},months:{},notes:{}};
   const completed=Object.values(m.days||{}).filter(x=>x&&x.done).length;
