@@ -739,3 +739,22 @@ body{
   .direction-grid{grid-template-columns:1fr}
   .direction-card{min-height:140px}
 }
+
+
+/* Backup and transfer · consistent with the warm editorial diary system */
+.backup-panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.8fr);gap:22px;align-items:center;margin:24px 0;padding:clamp(20px,2.4vw,30px);border:1px solid #e5d8c8;border-radius:20px;background:linear-gradient(125deg,rgba(255,253,249,.98),rgba(244,236,225,.96));box-shadow:0 12px 30px rgba(48,35,25,.055)}
+.backup-panel-copy h3{margin:7px 0 9px;color:#49382c;font-size:clamp(19px,2vw,24px)}
+.backup-panel-copy>p{margin:7px 0;color:#6f6256;font-size:13px;line-height:1.7}
+.backup-panel-copy>small{display:block;color:#8a7968;font-size:11px;line-height:1.6}
+.backup-status{padding:10px 12px;border-left:3px solid #b99a72;border-radius:0 9px 9px 0;background:#f3ece2;color:#6d563d!important;font-size:11px!important}
+.backup-panel .backup-row{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:0}
+.backup-panel .backup-row>*{width:100%;justify-content:center;text-align:center;min-height:44px}
+.backup-panel .file-button{display:flex;align-items:center;position:relative;cursor:pointer}
+.backup-panel .file-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+:where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:3px solid rgba(164,125,82,.48);outline-offset:3px}
+.app-shell-sidebar>.main-nav{max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.app-shell-sidebar>.main-nav .nav-btn{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.app-shell-sidebar>.main-nav .nav-btn:hover{background:#eee5da}
+.app-shell-sidebar>.main-nav .nav-btn.active{background:linear-gradient(110deg,#5b4332,#806044);color:#fffaf3}
+@media(max-width:900px){.backup-panel{grid-template-columns:1fr}.backup-panel .backup-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.backup-panel{padding:17px}.backup-panel .backup-row{grid-template-columns:1fr}.backup-panel-copy>p{font-size:12px}}
