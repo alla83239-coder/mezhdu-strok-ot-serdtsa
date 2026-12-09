@@ -75,10 +75,13 @@ for(let start=0;start<100;start+=10){
  add('100-ДНЕВНЫЙ ТРЕКЕР · '+(start+1)+'–'+Math.min(100,start+10),'Маленькие действия, которые складываются в результат',table(['День','Готово','Действие / заметка','Факт / результат'],rows,'compact-table')+prompt('Итог этих десяти дней',3));
 }
 /* Culture and experiences */
-add('КУЛЬТУРНАЯ ПРОГРАММА','Мои впечатления и события','<p>Записывай запланированные и состоявшиеся события: культурные мероприятия, творчество, книги, кино, встречи, прогулки и другие впечатления.</p>'+table(['Дата','Событие / занятие','Категория','Место / с кем','□ План / □ Было'],Array.from({length:18},()=>['','','','','']),'compact-table')+prompt('Что я хочу попробовать в ближайший месяц?',3)+prompt('Какие впечатления хочу сохранить?',3));
+const savedCultureEvents=(diaryState.culture?.events||[]).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+add('КУЛЬТУРНАЯ ПРОГРАММА','Мои впечатления и события','<p>Планы, встречи и впечатления из электронного календаря. Отметки «Состоялось» помогают сохранить историю, а не только список будущих дел.</p>'+table(['Дата','Событие / занятие','Категория','Место / с кем','Статус'],savedCultureEvents.length?savedCultureEvents.map(e=>[esc(e.date||''),esc(e.title||''),esc(e.type||''),esc(e.place||''),e.done?'✓ Состоялось':'□ Запланировано']):Array.from({length:18},()=>['','','','','']),'compact-table')+prompt('Что я хочу попробовать в ближайший месяц?',3)+prompt('Какие впечатления хочу сохранить?',3));
 for(let m=0;m<2;m++){
  const month=m===0?'Декабрь 2026':'Январь 2027';
- add('КУЛЬТУРНАЯ ПРОГРАММА · '+month.toUpperCase(),'Календарь впечатлений',table(['Дата','План / событие','Категория','Состоялось'],Array.from({length:m===0?31:10},(_,i)=>[String(i+1),'','','□']),'compact-table')+prompt('Итоги месяца: что запомнилось?',3));
+ const prefix=m===0?'2026-12':'2027-01';
+ const rows=savedCultureEvents.filter(e=>String(e.date||'').startsWith(prefix)).map(e=>[esc(String(e.date).slice(-2)),esc(e.title||''),esc(e.type||''),e.done?'✓':'□']);
+ add('КУЛЬТУРНАЯ ПРОГРАММА · '+month.toUpperCase(),'Календарь впечатлений',table(['Дата','Событие','Категория','Состоялось'],rows.length?rows:Array.from({length:m===0?31:10},(_,i)=>[String(i+1),'','','□']),'compact-table')+prompt('Итоги месяца: что запомнилось?',3));
 }
 /* Walk tracker */
 add('ПРОГУЛКИ И ДВИЖЕНИЕ','Мои ориентиры и цели','<p>Отмечай прогулки, длительность и шаги. Цель должна учитывать самочувствие, погоду, безопасность и доступное время.</p>'+prompt('Моя комфортная цель прогулок на неделю',2)+prompt('Маршруты, которые я хочу освоить',3)+prompt('Что помогает выходить на прогулку?',2));
@@ -218,5 +221,18 @@ add('ИТОГИ И ПЛАНИРОВАНИЕ','Еженедельные и мес
  const wheelHistory=(balance.history||[]).slice(-8).reverse().map(x=>[esc(x.date?dateLabel(new Date(x.date)):'Без даты'),esc(Number(x.avg||0).toFixed(1))+'/10']);
  add('КОЛЕСО БАЛАНСА','Оценка восьми сфер жизни','<p>Средняя оценка: '+(scores.length===8?(scores.reduce((a,b)=>a+(Number(b)||0),0)/8).toFixed(1)+'/10':'замер ещё не сохранён')+'. Это субъективная точка наблюдения, а не тест.</p>'+table(['Сфера','Оценка'],wheelRows,'compact-table')+(balance.notes?'<p><strong>Наблюдения:</strong> '+esc(balance.notes)+'</p>':'')+(wheelHistory.length?'<h3>История замеров</h3>'+table(['Дата','Средняя оценка'],wheelHistory,'compact-table'):''));
 
+
+
+/* Universal 90-day routes printout */
+if(location.hash==='#routes90'){
+ let routeState={};try{routeState=JSON.parse(localStorage.getItem('diary_public_routes_90_v1')||'{}')||{}}catch(e){}
+ const names={body:'Внешность и тело',self:'Внутренняя опора и самостоятельность',career:'Профессиональная реализация',daughter:'Родительство и отношения с ребёнком',parents:'Семья и отношения с близкими',finance:'Финансовая самостоятельность',relationships:'Партнёрство и личные отношения',home:'Пространство, порядок и режим'};
+ Object.keys(names).forEach(id=>{
+  const m=routeState.maps?.[id]||{days:{},weeks:{},months:{},notes:{}};
+  const completed=Object.values(m.days||{}).filter(x=>x&&x.done).length;
+  const rows=Array.from({length:13},(_,i)=>{const w=m.weeks?.[i+1]||{};return ['Неделя '+(i+1),w.done?'✓ Выполнена':'□',esc(w.note||'')]});
+  add('МАРШРУТ 90 ДНЕЙ · '+names[id].toUpperCase(),names[id],'<p>Дата начала: '+esc(routeState.startDate||'не указана')+'. Выполнено дней: '+completed+' из 90.</p>'+table(['Этап','Статус','Заметки'],rows,'compact-table')+(m.notes?.general?'<p><b>Общие выводы:</b> '+esc(m.notes.general)+'</p>':'')+prompt('Следующий шаг',2));
+ });
+}
 
 })();
