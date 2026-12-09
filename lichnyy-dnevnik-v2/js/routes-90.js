@@ -173,13 +173,14 @@ function migrate(){
 try{state=JSON.parse(localStorage.getItem(KEY)||'null')||migrate()}catch(e){state=migrate()}
 state.maps=state.maps||{};
 domains.forEach(d=>state.maps[d.id]=Object.assign({days:{},weeks:{},months:{},notes:{}},state.maps[d.id]||{}));
-let selectedDay=1;
+let selectedDay=1;let currentRouteScreen='day';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));const e=$('routesSaveStatus');if(e)e.textContent='Сохранено на этом устройстве · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});window.dispatchEvent(new CustomEvent('diary:routes-saved',{detail:state}));return true}catch(e){const n=$('routesSaveStatus');if(n)n.textContent='Не удалось сохранить: проверьте свободное место браузера.';return false}}
 function current(){return domains.find(d=>d.id===state.active)||domains[0]}
 function weekFor(day){return Math.min(13,Math.floor((day-1)/7)+1)}
 function daily(d,day){const w=weekFor(day),slot=(day-1)%7,week=d.weeks[w-1],action=dayActions[d.id][slot];return action+' Контекст недели: '+week[0].toLowerCase()+'.'}
 function phase(day){return day<=30?0:day<=60?1:2}
 function progress(m){let done=Object.values(m.days).filter(x=>x?.done).length;return {done,pct:Math.round(done/90*100)}}
+function setRouteScreen(screen){currentRouteScreen=screen;document.querySelectorAll('[data-route-panel]').forEach(p=>p.classList.toggle('active',p.dataset.routePanel===screen));document.querySelectorAll('[data-route-screen]').forEach(b=>b.classList.toggle('active',b.dataset.routeScreen===screen));}
 function render(){
  const d=current(),m=state.maps[d.id],p=progress(m),elapsed=Math.max(0,Math.floor((new Date(today())-new Date(state.startDate+'T00:00:00'))/86400000));
  $('routesStartDate').value=state.startDate;$('routesElapsed').textContent=Math.min(90,elapsed)+' / 90';$('routesDomainCount').textContent=domains.length;
@@ -199,10 +200,11 @@ function render(){
  $('routesCalendar').innerHTML=Array.from({length:90},(_,i)=>{const n=i+1,v=m.days[n]||{};return '<button type="button" class="routes-calendar-day '+(n===selectedDay?'active ':'')+(v.done?'done':'')+'" data-day="'+n+'" aria-label="День '+n+'">'+n+'</button>'}).join('');
  $('routesOverall').innerHTML=domains.map(x=>{const q=progress(state.maps[x.id]);return '<div class="routes-overall-row"><span>'+esc(x.title)+'</span><div><i style="width:'+q.pct+'%"></i></div><b>'+q.pct+'%</b></div>'}).join('');
  $('routesNotes').value=m.notes.general||'';
+ $('routesStoriesTab').hidden=d.id!=='relationships';if(d.id!=='relationships'&&currentRouteScreen==='stories')currentRouteScreen='day';setRouteScreen(currentRouteScreen);
  renderRelationshipWorkspace();
 }
 function icon(n){const p={activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-11a3 3 0 0 1 0 6m2 5v-1a5 5 0 0 0-3-4"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 4h2"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l7.8-7.5a5.5 5.5 0 0 0 1-8.9Z"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>'};return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p[n]+'</svg>'}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-domain],[data-day],[data-week-day]');if(!t)return;if(t.dataset.domain){state.active=t.dataset.domain;selectedDay=1;if(t.dataset.relationshipPerson){relationshipState.activePerson=t.dataset.relationshipPerson;saveRelationshipState()}}else if(t.dataset.day)selectedDay=+t.dataset.day;else if(t.dataset.weekDay)selectedDay=+t.dataset.weekDay;render()});
+document.addEventListener('click',e=>{const screen=e.target.closest('[data-route-screen]');if(screen){setRouteScreen(screen.dataset.routeScreen);return}const t=e.target.closest('[data-domain],[data-day],[data-week-day]');if(!t)return;if(t.dataset.domain){state.active=t.dataset.domain;selectedDay=1;currentRouteScreen=t.dataset.relationshipPerson?'stories':'day';if(t.dataset.relationshipPerson){relationshipState.activePerson=t.dataset.relationshipPerson;saveRelationshipState()}}else if(t.dataset.day)selectedDay=+t.dataset.day;else if(t.dataset.weekDay)selectedDay=+t.dataset.weekDay;render()});
 $('routesPrevDay').addEventListener('click',()=>{selectedDay=Math.max(1,selectedDay-1);render()});$('routesNextDay').addEventListener('click',()=>{selectedDay=Math.min(90,selectedDay+1);render()});
 $('routesDayDone').addEventListener('change',e=>{const m=state.maps[state.active],v=m.days[selectedDay]||{};v.done=e.target.checked;v.updated=today();m.days[selectedDay]=v;save();render()});
 $('routesDayNote').addEventListener('input',e=>{const m=state.maps[state.active],v=m.days[selectedDay]||{};v.note=e.target.value;m.days[selectedDay]=v;save()});
