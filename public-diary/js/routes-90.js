@@ -132,7 +132,7 @@ let state;
 function fresh(){return {version:2,startDate:today(),active:'body',maps:{}}}
 function migrate(){
  let old={};try{old=JSON.parse(localStorage.getItem(OLD)||'{}')||{}}catch(e){}
- const s=fresh();s.startDate=old.startDate||today();s.active='finance';
+ const s=fresh();s.startDate=old.startDate||today();s.active='body';
  const finance=s.maps.finance={days:{},weeks:{},months:{},notes:{}};
  const legacy=[];
  (old.tasks?Object.entries(old.tasks):[]).forEach(([k,v])=>{if(v)legacy.push('Выполненный прежний опорный шаг '+k)});
