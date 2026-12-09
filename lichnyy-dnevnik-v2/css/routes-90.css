@@ -67,3 +67,5 @@
 .routes-daughter-actions span,.routes-daughter-save{font-size:10px;color:#8a7b6c;line-height:1.5}
 .routes-daughter-save{margin:0}
 @media(max-width:650px){.routes-daughter-fields{grid-template-columns:1fr}.routes-daughter-fields label{padding:10px}.routes-daughter-intro,.routes-daughter-review{padding:12px}}
+
+.individual-route-cover{width:100%;margin:0 0 18px;border:1px solid #d9c6ad;border-radius:20px;overflow:hidden;background:#e8d9cb;box-shadow:0 12px 30px rgba(58,42,30,.10)}.individual-route-cover img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;object-position:center}@media(max-width:600px){.individual-route-cover{border-radius:13px;margin-bottom:12px}.individual-route-cover img{min-height:180px;object-fit:cover}}@media print{.individual-route-cover{break-inside:avoid;box-shadow:none}}
