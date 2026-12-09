@@ -75,12 +75,12 @@ for(let start=0;start<100;start+=10){
  add('100-ДНЕВНЫЙ ТРЕКЕР · '+(start+1)+'–'+Math.min(100,start+10),'Маленькие действия, которые складываются в результат',table(['День','Готово','Действие / заметка','Факт / результат'],rows,'compact-table')+prompt('Итог этих десяти дней',3));
 }
 /* Culture and experiences */
-const savedCultureEvents=(diaryState.culture?.events||[]).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
-add('КУЛЬТУРНАЯ ПРОГРАММА','Мои впечатления и события','<p>Планы, встречи и впечатления из электронного календаря. Отметки «Состоялось» помогают сохранить историю, а не только список будущих дел.</p>'+table(['Дата','Событие / занятие','Категория','Место / с кем','Статус'],savedCultureEvents.length?savedCultureEvents.map(e=>[esc(e.date||''),esc(e.title||''),esc(e.type||''),esc(e.place||''),e.done?'✓ Состоялось':'□ Запланировано']):Array.from({length:18},()=>['','','','','']),'compact-table')+prompt('Что я хочу попробовать в ближайший месяц?',3)+prompt('Какие впечатления хочу сохранить?',3));
+const savedCultureEvents=(diaryState.culture?.events||[]).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));\nconst culturePrintLabels={daughter:'С семьёй',mother:'С близкими',friends:'С друзьями',art:'Творчество',dance:'Движение',film:'Кино',books:'Книги',culture:'Театр / выставка / концерт',personal:'Личное время',volunteer:'Помощь другим',other:'Другое'};
+add('КУЛЬТУРНАЯ ПРОГРАММА','Мои впечатления и события','<p>Планы, встречи и впечатления из электронного календаря. Отметки «Состоялось» помогают сохранить историю, а не только список будущих дел.</p>'+table(['Дата','Событие / занятие','Категория','Место / с кем','Статус'],savedCultureEvents.length?savedCultureEvents.map(e=>[esc(e.date||''),esc(e.title||''),esc(culturePrintLabels[e.type]||e.type||''),esc(e.place||''),e.done?'✓ Состоялось':'□ Запланировано']):Array.from({length:18},()=>['','','','','']),'compact-table')+prompt('Что я хочу попробовать в ближайший месяц?',3)+prompt('Какие впечатления хочу сохранить?',3));
 for(let m=0;m<2;m++){
  const month=m===0?'Декабрь 2026':'Январь 2027';
  const prefix=m===0?'2026-12':'2027-01';
- const rows=savedCultureEvents.filter(e=>String(e.date||'').startsWith(prefix)).map(e=>[esc(String(e.date).slice(-2)),esc(e.title||''),esc(e.type||''),e.done?'✓':'□']);
+ const rows=savedCultureEvents.filter(e=>String(e.date||'').startsWith(prefix)).map(e=>[esc(String(e.date).slice(-2)),esc(e.title||''),esc(culturePrintLabels[e.type]||e.type||''),e.done?'✓':'□']);
  add('КУЛЬТУРНАЯ ПРОГРАММА · '+month.toUpperCase(),'Календарь впечатлений',table(['Дата','Событие','Категория','Состоялось'],rows.length?rows:Array.from({length:m===0?31:10},(_,i)=>[String(i+1),'','','□']),'compact-table')+prompt('Итоги месяца: что запомнилось?',3));
 }
 /* Walk tracker */
