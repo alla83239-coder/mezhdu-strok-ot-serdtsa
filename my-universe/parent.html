@@ -110,7 +110,14 @@ body{background:linear-gradient(115deg,#f8eaffcc,#fcecf8c9),url('https://www.tou
 
 .role-gateway .role-choice{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.role-gateway .role-choice .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.demo-banner{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fff2d9;color:#795a2d;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center}
 .profile-setup-grid,.relationship-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.relationship-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-field{display:flex;flex-direction:column;gap:7px;margin:12px 0;font-size:13px;font-weight:700;color:#57436e}.relationship-workspace h3{margin:24px 0 8px;color:#39265b}.relationship-intro,.relationship-foot{padding:14px 16px;border-radius:14px;background:#f8f0fb;color:#6e5c7c;font-size:13px;line-height:1.6;margin:14px 0}.goal-chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.goal-chips label{cursor:pointer}.goal-chips input{position:absolute;opacity:0}.goal-chips span{display:inline-block;padding:9px 13px;border:1px solid #e6d6ee;border-radius:22px;background:#fff;color:#6e557f;font-size:12px}.goal-chips input:checked+span{background:#eadcf5;border-color:#a77ac5;color:#4e2e69}.reflection-list{display:grid;gap:9px;margin-top:14px}.reflection-item{border:1px solid #eadff0;border-radius:13px;padding:13px 15px;background:#fff}.reflection-item summary{cursor:pointer;color:#4b3760;font-size:13px;line-height:1.5}.reflection-item p{color:#85768e;font-size:12px;line-height:1.5}.reflection-answer{margin-top:8px}.relationship-actions{align-items:center;margin-top:18px}.relationship-foot{font-size:11px}.relationship-workspace{grid-column:1/-1;min-width:0;width:100%}@media(max-width:720px){.profile-setup-grid,.relationship-grid{grid-template-columns:1fr}}
-.emoji-svg{width:1.12em;height:1.12em;display:inline-block;vertical-align:-.19em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.metric-icon .emoji-svg{width:1.1em;height:1.1em}</style>
+.emoji-svg{width:1.12em;height:1.12em;display:inline-block;vertical-align:-.19em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.metric-icon .emoji-svg{width:1.1em;height:1.1em}
+/* MY UNIVERSE parent neutral visual system */
+:root{--accent:#5366b8;--accent2:#388f98}
+body{background:linear-gradient(120deg,#edf2ff,#f1f5f8 55%,#e8f3f2)!important;color:#26334d}
+.sidebar,.side{background:linear-gradient(180deg,#263d68,#365d82 58%,#397f88)!important}
+.btn-primary,.action,.primary{background:linear-gradient(110deg,#526bb4,#398f98)!important}
+.pink,.rose{color:#344b70}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -341,14 +348,14 @@ $('#fpFoodTotal').textContent=fpRub(food);$('#fpGrandTotal').textContent=fpRub(s
 if(render)$('#fpMenuItems').innerHTML=fpDishes.length?fpDishes.map((d,i)=>'<div class="fp-menu-row"><input class="field" data-fp-name="'+i+'" aria-label="Название блюда" value="'+scenarioEsc(d.name)+'"><input class="field" data-fp-price="'+i+'" aria-label="Цена порции" type="number" min="0" step="1" value="'+Number(d.price||0)+'"><small>'+fpRub(guests*Number(d.price||0))+'</small><button type="button" data-fp-remove="'+i+'" aria-label="Удалить блюдо">×</button></div>'+(d.recipe?'<details class="fp-recipe-detail"><summary>Ингредиенты на '+guests+' гостей и рецепт</summary><ul>'+d.recipe.map(x=>'<li>'+scenarioEsc(x[0])+': '+(x[1]*guests).toLocaleString('ru-RU',{maximumFractionDigits:2})+' '+x[2]+'</li>').join('')+'</ul><p>'+scenarioEsc(d.steps||'')+'</p></details>':'')).join(''):'<div class="empty">Пока блюда не добавлены.</div>';fpSave()}
 
 const fpRecipeBank=[
-{name:'Фруктовые шпажки «Радуга»',tags:['день рождения','лето','радуга','принцесса','единорог','семейный','универс'],ingredients:[['Банан',0.04,'кг'],['Яблоко',0.05,'кг'],['Виноград',0.05,'кг'],['Мандарин',0.05,'кг'],['Шпажки',1,'шт']],steps:'Вымыть фрукты, нарезать кусочками, нанизать на шпажки, чередуя цвета. Хранить в холодильнике до подачи.'},
+{name:'Фруктовые шпажки «Радуга»',tags:['день рождения','лето','радуга','праздник','фантазия','семейный','универс'],ingredients:[['Банан',0.04,'кг'],['Яблоко',0.05,'кг'],['Виноград',0.05,'кг'],['Мандарин',0.05,'кг'],['Шпажки',1,'шт']],steps:'Вымыть фрукты, нарезать кусочками, нанизать на шпажки, чередуя цвета. Хранить в холодильнике до подачи.'},
 {name:'Мини-бутерброды «Звёздочки»',tags:['космос','звезды','новый год','зима','день рождения','универс'],ingredients:[['Хлеб тостовый',2,'ломтика'],['Сыр',0.03,'кг'],['Огурец',0.03,'кг'],['Творожный сыр',0.02,'кг']],steps:'Вырезать формочкой звёзды из хлеба и сыра, смазать творожным сыром, украсить огурцом.'},
 {name:'Овощные кораблики',tags:['пираты','море','приключение','лето','универс'],ingredients:[['Огурец',0.5,'шт'],['Творожный сыр',0.025,'кг'],['Морковь',0.03,'кг'],['Зубочистки',2,'шт'],['Бумага для парусов',1,'шт']],steps:'Разрезать огурец вдоль, сделать небольшие лодочки, наполнить сыром. Из моркови вырезать детали, бумажные паруса закрепить на зубочистках.'},
 {name:'Пицца-улыбка на мини-лепёшке',tags:['пираты','супергерои','кино','вечеринка','день рождения','универс'],ingredients:[['Мини-лепёшка',1,'шт'],['Томатный соус',0.025,'кг'],['Сыр',0.04,'кг'],['Помидор',0.04,'кг'],['Кукуруза',0.02,'кг']],steps:'Смазать лепёшку соусом, выложить сыр и овощи в виде улыбки. Запечь 6–8 минут при 180 °C до расплавления сыра.'},
 {name:'Печенье «Сокровища»',tags:['пираты','сокровища','приключение','день рождения','универс'],ingredients:[['Песочное печенье',2,'шт'],['Шоколад',0.02,'кг'],['Посыпка',0.005,'кг']],steps:'Растопить шоколад, нанести узоры на печенье, украсить посыпкой и дать застыть.'},
 {name:'Лимонад «Морской бриз»',tags:['пираты','море','лето','пляж','универс'],ingredients:[['Вода питьевая',0.25,'л'],['Лимон',0.03,'кг'],['Ягоды',0.04,'кг'],['Мята',1,'веточка']],steps:'Смешать охлаждённую воду с лимонным соком, добавить ягоды и мяту. Подавать охлаждённым. Сахар — по вкусу.'},
 {name:'Сырные шарики',tags:['зима','новый год','уютный','вечеринка','универс'],ingredients:[['Твёрдый сыр',0.04,'кг'],['Творожный сыр',0.03,'кг'],['Кунжут',0.01,'кг'],['Зелень',0.005,'кг']],steps:'Натереть сыр, смешать с творожным сыром, сформировать небольшие шарики и обвалять в кунжуте или зелени.'},
-{name:'Йогуртовые стаканчики с ягодами',tags:['лето','единорог','принцесса','радуга','уютный','универс'],ingredients:[['Йогурт натуральный',0.12,'кг'],['Ягоды',0.06,'кг'],['Гранола',0.02,'кг'],['Мёд',0.01,'кг']],steps:'В прозрачные стаканчики выложить слоями йогурт, ягоды и гранолу. Мёд подать отдельно.'}
+{name:'Йогуртовые стаканчики с ягодами',tags:['лето','фантазия','праздник','радуга','уютный','универс'],ingredients:[['Йогурт натуральный',0.12,'кг'],['Ягоды',0.06,'кг'],['Гранола',0.02,'кг'],['Мёд',0.01,'кг']],steps:'В прозрачные стаканчики выложить слоями йогурт, ягоды и гранолу. Мёд подать отдельно.'}
 ];
 const fpPropBank=[
 ['Пиратская вечеринка','Бумажные карты сокровищ','Повязки на глаз и пиратские банданы','Сундук из коробки','Золотые монетки из картона','Сине-белая фотозона'],
@@ -419,3 +426,5 @@ renderScenarioSaved();
 
 </script>
 </body></html>
+
+[executed on device: Alla (2b93dc07-d9ae-4992-958e-f730273f8065)]
