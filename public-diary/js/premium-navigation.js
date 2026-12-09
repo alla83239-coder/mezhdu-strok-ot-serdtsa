@@ -21,10 +21,10 @@ const groups=[
 {key:'health',title:'Здоровье',icon:'health',views:['health']},
 {key:'relations',title:'Отношения',icon:'relationships',views:['route-90','release-practice']},
 {key:'finance',title:'Финансы',icon:'budget',views:['budget']},
-{key:'home',title:'Дом и быт',icon:'homevision',views:['home-vision','advent-calendar']},
-{key:'work',title:'Работа и проекты',icon:'work',views:[]},
-{key:'leisure',title:'Досуг и впечатления',icon:'culture',views:['culture','shared-time']},
-{key:'growth',title:'Саморазвитие',icon:'growth',views:['wish-map','inner-work','ai-assistant']},
+{key:'home',title:'Дом и быт',icon:'homevision',views:['home-vision']},
+
+{key:'leisure',title:'Досуг и совместное время',icon:'culture',views:['culture','shared-time','advent-calendar']},
+{key:'growth',title:'Саморазвитие',icon:'growth',views:['wish-map','inner-work','release-practice','ai-assistant']},
 {key:'results',title:'Результаты',icon:'results',views:['results']}
 ];
 const items=[...nav.querySelectorAll('.nav-btn')];
