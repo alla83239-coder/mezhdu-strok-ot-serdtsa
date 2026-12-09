@@ -302,12 +302,72 @@ Object.keys(state.dailyActions||{}).forEach(key=>{const x=state.dailyActions[key
 const doc='<html><head><meta charset="utf-8"><style>body{font-family:Arial}h1{color:#594234}table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9aa98;padding:6px;vertical-align:top;font-size:9pt}th{background:#eee5d9}</style></head><body><h1>Освободить место для нового — результаты дневника</h1><p>Экспортировано: '+new Date().toLocaleDateString('ru-RU')+'</p><table><tr><th>Раздел</th><th>День / дата</th><th>Действие / событие</th><th>Подробности</th><th>Статус</th><th>Заметки</th></tr>'+rows+'</table></body></html>';const blob=new Blob(['\\ufeff',doc],{type:'application/msword'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Dnevnik_41_den_rezultaty.doc';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportWord').addEventListener('click',exportDiaryWord);
 
-// Cultural programme
-const cultureLabels={daughter:'С семьёй',mother:'С близкими',friends:'С друзьями / знакомыми',art:'Рисование и творчество',dance:'Танцы и движение',film:'Кино',books:'Книги',culture:'Театр, выставки, концерты',other:'Другое'};
+// Cultural programme · interactive calendar
+const cultureLabels={daughter:'С семьёй',mother:'С близкими',friends:'С друзьями / знакомыми',art:'Рисование и творчество',dance:'Танцы и движение',film:'Кино',books:'Книги',culture:'Театр, выставки, концерты',personal:'Личное время',volunteer:'Помощь другим',other:'Другое'};
 const monthInput=$('cultureMonth'),cultureDate=$('cultureDate');
-function renderCulture(){const month=monthInput.value,events=(state.culture.events||[]).filter(e=>e.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date));$('cultureTotal').textContent=events.length;$('cultureDone').textContent=events.filter(e=>e.done).length;$('cultureEvents').innerHTML='';$('cultureEmpty').hidden=events.length>0;events.forEach(e=>{const card=document.createElement('article');card.className='culture-event'+(e.done?' completed':'');const head=document.createElement('div');head.className='culture-event-head';const date=document.createElement('span');date.textContent=new Date(e.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});const tag=document.createElement('span');tag.textContent=cultureLabels[e.type]||cultureLabels.other;head.append(date,tag);const title=document.createElement('h4');title.textContent=e.title;const detail=document.createElement('p');detail.textContent=e.place||'';const actions=document.createElement('div');actions.className='culture-event-actions';const done=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!e.done;cb.addEventListener('change',()=>{e.done=cb.checked;save();renderCulture()});done.append(cb,document.createTextNode(' Состоялось'));const del=document.createElement('button');del.type='button';del.textContent='Удалить';del.addEventListener('click',()=>{state.culture.events=state.culture.events.filter(x=>x.id!==e.id);save();renderCulture()});actions.append(done,del);card.append(head,title,detail,actions);$('cultureEvents').append(card)})}
-$('addCultureEvent').addEventListener('click',()=>{const title=$('cultureTitle').value.trim(),date=cultureDate.value;if(!title||!date){alert('Укажи название события и дату.');return}state.culture.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,type:$('cultureType').value,place:$('culturePlace').value.trim(),done:false});monthInput.value=date.slice(0,7);$('cultureTitle').value='';$('culturePlace').value='';cultureDate.value='';save();renderCulture()});
-monthInput.addEventListener('change',renderCulture);renderCulture();
+const cultureCalendar=$('cultureCalendar');
+let cultureSelectedDate=isoToday(),cultureEditingId=null;
+state.culture=state.culture||{};state.culture.events=Array.isArray(state.culture.events)?state.culture.events:[];
+function cultureMonthKey(date){return date.slice(0,7)}
+function cultureShiftMonth(value,delta){const parts=value.split('-').map(Number),d=new Date(parts[0],parts[1]-1+delta,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function cultureMonthName(value){const [y,m]=value.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}
+function cultureSelectDate(date){cultureSelectedDate=date;const key=cultureMonthKey(date);if(monthInput.value!==key)monthInput.value=key;cultureDate.value=date;renderCulture()}
+function cultureResetForm(){cultureEditingId=null;$('cultureFormHeading').textContent='Добавить событие';$('addCultureEvent').textContent='Добавить в календарь →';$('cancelCultureEdit').hidden=true;$('cultureTitle').value='';$('culturePlace').value='';$('cultureDate').value=cultureSelectedDate;$('cultureFormHint').textContent='Выбери день в календаре или укажи дату вручную.'}
+function cultureEditEvent(event){cultureEditingId=event.id;$('cultureFormHeading').textContent='Изменить событие';$('addCultureEvent').textContent='Сохранить изменения';$('cancelCultureEdit').hidden=false;$('cultureTitle').value=event.title||'';$('cultureDate').value=event.date;$('cultureType').value=event.type||'other';$('culturePlace').value=event.place||'';$('cultureFormHint').textContent='Изменения сохранятся в календаре после нажатия кнопки.';$('cultureTitle').focus()}
+function renderCulture(){
+ const month=monthInput.value||cultureMonthKey(cultureSelectedDate);
+ if(!monthInput.value)monthInput.value=month;
+ const events=state.culture.events.filter(e=>e&&typeof e.date==='string'&&e.date.startsWith(month)).sort((x,y)=>x.date.localeCompare(y.date));
+ $('cultureTotal').textContent=events.length;
+ $('cultureDone').textContent=events.filter(e=>e.done).length;
+ $('cultureUpcoming').textContent=events.filter(e=>!e.done&&e.date>=isoToday()).length;
+ $('cultureCalendarTitle').textContent=cultureMonthName(month);
+ const [year,monthNumber]=month.split('-').map(Number),first=new Date(year,monthNumber-1,1),days=new Date(year,monthNumber,0).getDate(),offset=(first.getDay()+6)%7,total=Math.ceil((offset+days)/7)*7;
+ cultureCalendar.innerHTML='';
+ for(let cell=0;cell<total;cell++){
+  const day=cell-offset+1;
+  if(day<1||day>days){const blank=document.createElement('span');blank.className='culture-calendar-blank';blank.setAttribute('aria-hidden','true');cultureCalendar.append(blank);continue}
+  const date=year+'-'+String(monthNumber).padStart(2,'0')+'-'+String(day).padStart(2,'0'),dayEvents=events.filter(e=>e.date===date);
+  const button=document.createElement('button');button.type='button';button.className='culture-calendar-day'+(date===cultureSelectedDate?' selected':'')+(dayEvents.length?' has-events':'')+(dayEvents.length&&dayEvents.every(e=>e.done)?' all-done':'');const eventTypes=[...new Set(dayEvents.map(e=>e.type||'other'))];eventTypes.forEach(type=>button.classList.add('event-type-'+({daughter:'daughter',mother:'mother',friends:'friends',art:'art',dance:'dance',film:'film',books:'books',culture:'culture',personal:'personal',volunteer:'volunteer',other:'other'}[type]||'other')));if(eventTypes.length>1)button.classList.add('multi-type');
+  button.setAttribute('aria-label',new Date(date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+(dayEvents.length?', событий: '+dayEvents.length:''));button.setAttribute('aria-pressed',String(date===cultureSelectedDate));
+  const number=document.createElement('span');number.className='culture-day-number';number.textContent=day;button.append(number);
+  if(dayEvents.length){const count=document.createElement('span');count.className='culture-day-count';count.textContent=dayEvents.length>9?'9+':String(dayEvents.length);button.append(count)}
+  button.addEventListener('click',()=>cultureSelectDate(date));cultureCalendar.append(button)
+ }
+ const selectedEvents=state.culture.events.filter(e=>e&&e.date===cultureSelectedDate).sort((x,y)=>(x.title||'').localeCompare(y.title||''));
+ $('cultureSelectedTitle').textContent=new Date(cultureSelectedDate+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ $('cultureEvents').innerHTML='';$('cultureEmpty').hidden=selectedEvents.length>0;
+ selectedEvents.forEach(e=>{
+  const card=document.createElement('article');card.className='culture-event'+(e.done?' completed':'');
+  const head=document.createElement('div');head.className='culture-event-head';
+  const tag=document.createElement('span');tag.textContent=cultureLabels[e.type]||cultureLabels.other;head.append(tag);
+  const title=document.createElement('h4');title.textContent=e.title||'Без названия';
+  const detail=document.createElement('p');detail.textContent=e.place||'Место или подробности не указаны';
+  const actions=document.createElement('div');actions.className='culture-event-actions';
+  const done=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!e.done;cb.addEventListener('change',()=>{e.done=cb.checked;save();renderCulture()});done.append(cb,document.createTextNode(' Состоялось'));
+  const edit=document.createElement('button');edit.type='button';edit.textContent='Изменить';edit.addEventListener('click',()=>cultureEditEvent(e));
+  const del=document.createElement('button');del.type='button';del.textContent='Удалить';del.addEventListener('click',()=>{if(!confirm('Удалить это событие из календаря?'))return;state.culture.events=state.culture.events.filter(x=>x.id!==e.id);if(cultureEditingId===e.id)cultureResetForm();save();renderCulture()});
+  actions.append(done,edit,del);card.append(head,title,detail,actions);$('cultureEvents').append(card)
+ });
+}
+$('addCultureEvent').addEventListener('click',()=>{
+ const title=$('cultureTitle').value.trim(),date=cultureDate.value;
+ if(!title||!date){alert('Укажи название события и дату.');return}
+ const dateParts=date.split('-').map(Number),dateCheck=new Date(dateParts[0],dateParts[1]-1,dateParts[2]);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||dateCheck.getFullYear()!==dateParts[0]||dateCheck.getMonth()!==dateParts[1]-1||dateCheck.getDate()!==dateParts[2]){alert('Проверь дату события.');return}
+ if(cultureEditingId){const event=state.culture.events.find(e=>e.id===cultureEditingId);if(event)Object.assign(event,{title,date,type:$('cultureType').value,place:$('culturePlace').value.trim()});}
+ else state.culture.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,type:$('cultureType').value,place:$('culturePlace').value.trim(),done:false});
+ cultureSelectedDate=date;monthInput.value=cultureMonthKey(date);save();cultureResetForm();renderCulture();
+});
+$('cancelCultureEdit').addEventListener('click',cultureResetForm);
+$('culturePrevMonth').addEventListener('click',()=>{monthInput.value=cultureShiftMonth(monthInput.value,-1);cultureSelectedDate=monthInput.value+'-01';cultureResetForm();renderCulture()});
+$('cultureNextMonth').addEventListener('click',()=>{monthInput.value=cultureShiftMonth(monthInput.value,1);cultureSelectedDate=monthInput.value+'-01';cultureResetForm();renderCulture()});
+$('cultureAddSelected').addEventListener('click',()=>{$('cultureDate').value=cultureSelectedDate;$('cultureTitle').focus()});
+monthInput.addEventListener('change',()=>{if(!monthInput.value)return;cultureSelectedDate=monthInput.value+'-01';cultureResetForm();renderCulture()});
+cultureDate.addEventListener('change',()=>{if(cultureDate.value)cultureSelectDate(cultureDate.value)});
+if(!monthInput.value)monthInput.value=cultureMonthKey(cultureSelectedDate);
+cultureSelectedDate=monthInput.value+'-'+String(Number(cultureSelectedDate.slice(8,10))||1).padStart(2,'0');
+if(cultureMonthKey(cultureSelectedDate)!==monthInput.value)cultureSelectedDate=monthInput.value+'-01';
+cultureResetForm();renderCulture();
 
 renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();renderRoutine();updateProgress();renderHomeDashboard();
 window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShowView=showView;
