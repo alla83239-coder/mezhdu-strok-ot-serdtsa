@@ -65,6 +65,7 @@ if(routeView){
   b.addEventListener('click',()=>{
    window.diaryShowView?.('route-90');
    document.querySelector('#routesDomainNav [data-domain="'+domain+'"]')?.click();
+   if(domain==='relationships')document.querySelector('[data-route-screen="stories"]')?.click();
    nav.querySelectorAll('.nav-btn[data-view="route-90"]').forEach(x=>x.classList.toggle('active',x===b));
   });
   nav.append(b);
