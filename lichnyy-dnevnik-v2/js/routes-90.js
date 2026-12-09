@@ -12,10 +12,9 @@ function saveRelationshipState(){try{localStorage.setItem(REL_KEY,JSON.stringify
 function renderRelationshipWorkspace(){
  const host=$('routesRelationshipWorkspace');if(!host)return;host.hidden=state.active!=='relationships';if(host.hidden)return;
  const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person]||{reflection:{},notes:{},done:{}};
- p.stepIndex=Math.max(0,Math.min(13,Number(p.stepIndex)||0));
  $('routesRelationshipName').textContent=relationshipTitles[person];
  const savedNotes=p.notes||{},savedDone=p.done||{},savedIndices=Array.from({length:14},(_,i)=>i).filter(i=>!!savedDone[String(i)]||String(savedNotes[String(i)]||'').trim());
- $('routesRelationshipProgress').textContent=Object.values(savedDone).filter(Boolean).length+' отметок прежнего маршрута сохранено · '+Object.values(savedNotes).filter(v=>String(v||'').trim()).length+' заметок';
+ $('routesRelationshipProgress').textContent=Object.values(savedDone).filter(Boolean).length+' отметок прежнего 14-дневного маршрута в архиве · '+Object.values(savedNotes).filter(v=>String(v||'').trim()).length+' заметок';
  $('routesRelationshipTabs').querySelectorAll('[data-relationship-person]').forEach(b=>b.classList.toggle('active',b.dataset.relationshipPerson===person));
  host.querySelectorAll('[data-rel-field]').forEach(el=>{el.value=p.reflection?.[el.dataset.relField]||''});
  host.querySelectorAll('[data-rel-legacy]').forEach(el=>{el.value=p.reflection?.[el.dataset.relLegacy]||''});
