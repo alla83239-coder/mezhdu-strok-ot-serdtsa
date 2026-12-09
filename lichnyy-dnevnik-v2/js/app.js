@@ -385,7 +385,7 @@ function renderCulture(){
 $('addCultureEvent').addEventListener('click',()=>{
  const title=$('cultureTitle').value.trim(),date=cultureDate.value;
  if(!title||!date){alert('Укажи название события и дату.');return}
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(new Date(date+'T12:00:00').getTime())){alert('Проверь дату события.');return}
+ const dateParts=date.split('-').map(Number),dateCheck=new Date(dateParts[0],dateParts[1]-1,dateParts[2]);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||dateCheck.getFullYear()!==dateParts[0]||dateCheck.getMonth()!==dateParts[1]-1||dateCheck.getDate()!==dateParts[2]){alert('Проверь дату события.');return}
  if(cultureEditingId){const event=state.culture.events.find(e=>e.id===cultureEditingId);if(event)Object.assign(event,{title,date,type:$('cultureType').value,place:$('culturePlace').value.trim()});}
  else state.culture.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,type:$('cultureType').value,place:$('culturePlace').value.trim(),done:false});
  cultureSelectedDate=date;monthInput.value=cultureMonthKey(date);save();cultureResetForm();renderCulture();
