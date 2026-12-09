@@ -196,7 +196,7 @@ $('routesRelationshipTabs').addEventListener('click',e=>{const b=e.target.closes
 $('routesRelationshipWorkspace').addEventListener('input',e=>{const el=e.target;if(el.matches('[data-rel-field]')){relationshipState.people[relationshipState.activePerson].reflection[el.dataset.relField]=el.value;saveRelationshipState()}else if(el.id==='routesRelationshipOutcome'){relationshipState.outcome=el.value;saveRelationshipState()}});
 
 $('routesStartDate').addEventListener('change',e=>{state.startDate=e.target.value||today();save();render()});
-$('routesExport').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vosem-marshrutov-90-dney.json';a.click();URL.revokeObjectURL(a.href)});
+$('routesExport').addEventListener('click',()=>{const backup={...state,relationshipDossiers:relationshipState};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vosem-marshrutov-90-dney.json';a.click();URL.revokeObjectURL(a.href)});
 $('routesPrint').addEventListener('click',()=>window.open('print.html#routes90','_blank','noopener'));
 render();
 })();
