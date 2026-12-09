@@ -606,3 +606,5 @@ body.auth-locked #view-home-vision,body.auth-locked #view-balance-wheel,body.aut
 #view-culture .culture-calendar-day.all-done{filter:saturate(.75)}
 @media(max-width:900px){#view-culture .culture-layout-calendar{grid-template-columns:1fr!important}}
 @media(max-width:560px){#view-culture .culture-calendar-day{min-height:48px!important}}
+
+.account-local-mode{grid-column:1/-1;width:100%;margin-top:4px}
