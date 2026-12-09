@@ -758,3 +758,14 @@ body{
 .app-shell-sidebar>.main-nav .nav-btn.active{background:linear-gradient(110deg,#5b4332,#806044);color:#fffaf3}
 @media(max-width:900px){.backup-panel{grid-template-columns:1fr}.backup-panel .backup-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.backup-panel{padding:17px}.backup-panel .backup-row{grid-template-columns:1fr}.backup-panel-copy>p{font-size:12px}}
+
+
+/* Mobile navigation: compact horizontal rail instead of a tall sidebar */
+@media(max-width:720px){
+ .app-shell.app-shell-sidebar{display:block}
+ .app-shell-sidebar>.main-nav{position:sticky;top:0;z-index:70;display:flex;flex-direction:row;align-items:center;gap:6px;max-height:none;max-width:calc(100vw - 24px);overflow-x:auto;overflow-y:hidden;padding:8px 6px;margin:0 0 14px;border:1px solid rgba(226,215,201,.9);border-right:1px solid rgba(226,215,201,.9);border-radius:0 0 14px 14px;background:rgba(248,244,238,.96);box-shadow:0 8px 20px rgba(48,35,25,.07);scroll-snap-type:x proximity;scrollbar-width:thin}
+ .app-shell-sidebar>.main-nav .nav-btn{width:auto;min-width:max-content;min-height:40px;flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-size:11px;scroll-snap-align:start}
+ .app-shell-sidebar>.main-nav .nav-btn span{white-space:nowrap}
+ .app-shell-sidebar>.main-nav .nav-btn svg{width:16px;height:16px;flex-basis:16px}
+ .app-shell-sidebar>main{min-width:0}
+}
