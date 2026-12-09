@@ -1,0 +1,25 @@
+appId: ru.mezhdustrok.diary.personal
+productName: Между строк — Личный дневник
+directories:
+  output: desktop-dist-personal
+asar: true
+extraMetadata:
+  main: desktop/main-personal.js
+files:
+  - desktop/main-personal.js
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Mezhdu-Strok-Personal-Diary-Setup-${version}.${ext}
+  verifyUpdateCodeSignature: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Между строк — Личный дневник
+  deleteAppDataOnUninstall: false
