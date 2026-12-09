@@ -1,8 +1,8 @@
 {
   "name": "mezhdu-strok-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "Windows desktop app for the shared Between the Lines diary",
+  "description": "Windows desktop app for the personal Between the Lines diary",
   "main": "desktop/main.js",
   "scripts": {
     "start": "electron .",
