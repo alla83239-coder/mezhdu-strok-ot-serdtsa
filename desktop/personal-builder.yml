@@ -23,3 +23,10 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: Между строк — Личный дневник
   deleteAppDataOnUninstall: false
+publish:
+  provider: github
+  owner: alla83239-coder
+  repo: mezhdu-strok-ot-serdtsa
+  channel: personal
+  tagNamePrefix: personal-v
+  releaseType: release
