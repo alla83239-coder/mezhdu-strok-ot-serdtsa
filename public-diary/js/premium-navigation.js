@@ -26,5 +26,7 @@ const icons={
 };
 function icon(path){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.innerHTML=path;return svg}
 nav.querySelectorAll('.nav-btn').forEach(item=>{const key=item.dataset.view||'print';const label=(item.dataset.navLabel||item.textContent||'').replace(/[\u2197\u2192\u2190\u21BB]/g,'').trim();item.dataset.navLabel=label;item.classList.add('premium-nav-item');item.replaceChildren(icon(icons[key]||icons.results));const span=document.createElement('span');span.textContent=label;item.append(span);item.setAttribute('aria-label',label);if(item.classList.contains('active'))item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')});
-nav.addEventListener('click',()=>{nav.querySelectorAll('.nav-btn').forEach(item=>{if(item.classList.contains('active'))item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')})});
+const syncCurrent=()=>nav.querySelectorAll('.nav-btn').forEach(item=>{if(item.classList.contains('active'))item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')});
+new MutationObserver(syncCurrent).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+syncCurrent();
 })();
