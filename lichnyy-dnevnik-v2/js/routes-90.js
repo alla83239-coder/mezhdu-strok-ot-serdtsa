@@ -6,7 +6,7 @@ let relationshipState={people:{},outcome:'',activePerson:'nikolay'};
 try{relationshipState=Object.assign(relationshipState,JSON.parse(localStorage.getItem(REL_KEY)||'{}')||{})}catch(e){}
 relationshipState.people=relationshipState.people||{};
 ['nikolay','slava','vova'].forEach(person=>{const p=relationshipState.people[person]||{};p.reflection=p.reflection||{};p.notes=p.notes||{};p.done=p.done||{};relationshipState.people[person]=p});
-relationshipSteps={
+const relationshipSteps={
  nikolay:{title:'Коля · нормальное общение и границы',conditional:false,steps:[
  ['Зафиксировать своё решение','Честно записать, какой формат общения подходит: уважение, спокойствие и взаимодействие по вопросам дочери — без романтических ожиданий и попыток сближения.'],
  ['Разделить прошлое и настоящее','Разделить обычное человеческое общение и романтическое сближение. Сохранять нормальный контакт, не создавая обещаний и ожиданий, которых нет.'],
