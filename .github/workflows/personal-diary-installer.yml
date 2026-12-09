@@ -1,4 +1,4 @@
-name: Build personal diary Windows installer
+name: Build and publish personal diary Windows installer
 
 on:
   push:
@@ -10,9 +10,12 @@ on:
       - 'desktop/personal-builder.yml'
       - '.github/workflows/personal-diary-installer.yml'
   workflow_dispatch:
+  push:
+    tags:
+      - 'personal-v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-personal-installer:
@@ -27,11 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build personal diary installer
-        run: npx electron-builder --win nsis --x64 --config desktop/personal-builder.yml --publish never
+        run: npx electron-builder --win nsis --x64 --config desktop/personal-builder.yml --publish ${{ startsWith(github.ref, 'refs/tags/personal-v') && 'always' || 'never' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload personal diary installer
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mezhdu-strok-personal-diary-windows
           path: desktop-dist-personal/*.exe
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
