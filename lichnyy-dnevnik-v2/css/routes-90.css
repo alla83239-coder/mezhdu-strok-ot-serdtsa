@@ -20,3 +20,33 @@
 .routes-relationship-workspace{margin-top:22px;padding:17px;border:1px solid #d9c7af;border-radius:15px;background:#fcf8f2}.routes-relationship-workspace[hidden]{display:none!important}.routes-relationship-heading h4{font-size:17px;color:#4e3b2b;margin:5px 0}.routes-relationship-heading p,.routes-relationship-prompt,.routes-relationship-bottom p{font-size:11px;line-height:1.7;color:#817263}.routes-relationship-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.routes-relationship-tabs button{border:1px solid #ddcfbd;border-radius:20px;padding:8px 18px;background:#fff;color:#654e37;font:600 11px Montserrat;cursor:pointer}.routes-relationship-tabs button.active{background:#5b4432;color:#fff;border-color:#5b4432}.routes-relationship-profile{padding:15px;border:1px solid #e6d9c9;border-radius:12px;background:#fff}.routes-relationship-profile-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.routes-relationship-profile-head h5{margin:4px 0;font-size:16px;color:#49382b}.routes-relationship-profile-head>span{font-size:10px;color:#8b765f}.routes-relationship-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}.routes-relationship-fields label,.routes-relationship-bottom label{display:grid;gap:6px;font-size:10px;font-weight:700;color:#68543f}.routes-relationship-fields textarea,.routes-relationship-bottom textarea{width:100%;box-sizing:border-box;min-height:75px;border:1px solid #e5d9ca;border-radius:8px;padding:9px;font:11px/1.6 Montserrat;color:#49382b;background:#fffdfa;resize:vertical}.routes-relationship-wide{grid-column:1/-1}.routes-relationship-legacy{margin-top:14px;padding-top:12px;border-top:1px solid #eee4d8}.routes-relationship-legacy summary{font-size:11px;color:#81684c;cursor:pointer}.routes-relationship-legacy p{font-size:10px;color:#8b7b6b}.routes-relationship-bottom{margin-top:13px;padding:13px;border-radius:10px;background:#f4ede3}.routes-relationship-bottom textarea{background:#fff}@media(max-width:620px){.routes-relationship-fields{grid-template-columns:1fr}.routes-relationship-wide{grid-column:auto}}
 
 .routes-relationship-archive-item{padding:10px 0;border-top:1px solid #eee4d8}.routes-relationship-archive-item strong{font-size:11px;color:#604a35}.routes-relationship-archive-item>span{float:right;font-size:10px;color:#8b765f}.routes-relationship-archive-item p{margin:7px 0 0;font-size:11px;line-height:1.65;color:#594b3d;white-space:normal}.routes-relationship-archive-empty{color:#a39789!important;font-style:italic}
+
+
+/* Compact route screens */
+.routes-screen-tabs{position:sticky;top:66px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:10px;margin:12px 0 16px;border:1px solid #e6d9c9;border-radius:14px;background:rgba(255,253,249,.94);backdrop-filter:blur(12px)}
+.routes-screen-tabs button{border:1px solid #e6d9c9;border-radius:22px;padding:11px 17px;background:#fff;color:#6b5948;font:600 13px Montserrat;cursor:pointer}
+.routes-screen-tabs button.active{background:#5b4432;color:#fff;border-color:#5b4432}
+.routes-screen-tabs button[hidden]{display:none}
+.routes-screen-panel{display:none}
+.routes-screen-panel.active{display:block;animation:routeScreenIn .18s ease}
+@keyframes routeScreenIn{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.routes-main-card{padding:clamp(18px,2.4vw,28px)}
+.routes-main-card h3{font-size:clamp(22px,2.5vw,28px)}
+.routes-main-card p,.routes-goal{font-size:14px;line-height:1.75}
+.routes-daily-task{font-size:15px;line-height:1.75;padding:19px}
+.routes-daily-controls label,.routes-note-label,.routes-week-card label{font-size:13px}
+.routes-main-card textarea{font-size:14px;min-height:84px}
+.routes-domain-tab{padding:13px;grid-template-columns:36px 1fr;gap:4px 10px}
+.routes-domain-tab b{font-size:13px}
+.routes-domain-tab small{font-size:11px}
+.routes-domain-tab>span{width:34px;height:34px}
+.routes-section-title{font-size:17px}
+.routes-week-item b,.routes-week-item span{font-size:12px}
+.routes-week-item small{font-size:11px}
+.routes-month b{font-size:14px}
+.routes-month p,.routes-month .routes-check{font-size:12px}
+.routes-relationship-fields label,.routes-relationship-bottom label{font-size:12px}
+.routes-relationship-fields textarea,.routes-relationship-bottom textarea{font-size:13px}
+.routes-relationship-heading p,.routes-relationship-prompt,.routes-relationship-bottom p{font-size:13px}
+@media(max-width:850px){.routes-screen-tabs{top:58px}.routes-domain-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.routes-screen-tabs{top:56px}.routes-screen-tabs button{flex:1;padding:10px 8px;font-size:12px}.routes-domain-tab b{font-size:12px}}
