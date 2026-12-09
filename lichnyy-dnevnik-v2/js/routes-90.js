@@ -5,14 +5,46 @@ const REL_KEY='diary_relationship_14day_v2';
 let relationshipState={people:{},outcome:'',activePerson:'nikolay'};
 try{relationshipState=Object.assign(relationshipState,JSON.parse(localStorage.getItem(REL_KEY)||'{}')||{})}catch(e){}
 relationshipState.people=relationshipState.people||{};
-['nikolay','slava','vova'].forEach(person=>{const p=relationshipState.people[person]||{};p.reflection=p.reflection||{};p.notes=p.notes||{};p.done=p.done||{};relationshipState.people[person]=p});
+['nikolay','slava','vova'].forEach(person=>{const p=relationshipState.people[person]||{};p.reflection=p.reflection||{};p.notes=p.notes||{};p.done=p.done||{};p.diagnostic=p.diagnostic||{answers:{},history:[]};p.diagnostic.answers=p.diagnostic.answers||{};p.diagnostic.history=p.diagnostic.history||[];relationshipState.people[person]=p});
 const relationshipTitles={nikolay:'Коля · отдельная история',slava:'Слава · отдельная история',vova:'Вова · отдельная история'};
+
+const relationshipDiagnosticItems=[
+['safety','Безопасность и уважение','Я могу спокойно сказать «нет», обозначить границу или выразить несогласие без страха давления, унижения или наказания.'],
+['consistency','Последовательность','Слова и поступки человека в целом совпадают; договорённости не меняются произвольно.'],
+['reciprocity','Взаимность','Инициатива, внимание и усилия в контакте исходят не только от меня.'],
+['communication','Общение','Мы можем обсуждать важные темы прямо, без постоянных догадок и игр в молчание.'],
+['reliability','Надёжность','На человека можно рассчитывать в тех вопросах, в которых он сам обещал участие.'],
+['boundaries','Личные границы','Мои время, потребности, личное пространство и решения принимаются всерьёз.'],
+['emotional','Эмоциональное состояние','После контакта я чаще чувствую ясность и спокойствие, а не истощение, тревогу или вину.'],
+['conflict','Конфликты и восстановление','После разногласий возможны признание своей части ответственности, разговор и реальные изменения.'],
+['clarity','Ясность отношений','Мне в целом понятно, что между нами происходит и на какой формат взаимодействия можно рассчитывать.'],
+['support','Поддержка','В сложных ситуациях есть уважительное участие, а не только требования и ожидания от меня.'],
+['autonomy','Свобода быть собой','В этом контакте я могу сохранять собственные интересы, связи, решения и самостоятельность.'],
+['alignment','Совпадение ожиданий','То, чего я хочу от этих отношений, в существенной части совпадает с тем, что реально происходит.']
+];
+function relationshipDiagnosticMarkup(person,p){
+ const d=p.diagnostic||(p.diagnostic={answers:{},history:[]}),answers=d.answers||{},history=d.history||[];
+ const count=relationshipDiagnosticItems.filter(x=>answers[x[0]]!==undefined&&answers[x[0]]!==''&&answers[x[0]]!=='0').length;
+ const avg=count?relationshipDiagnosticItems.reduce((s,x)=>s+(Number(answers[x[0]])||0),0)/count:0;
+ const label=avg?avg>=4.2?'Устойчивая и поддерживающая динамика':avg>=3.4?'В целом рабочая, с отдельными зонами внимания':avg>=2.6?'Неоднородная динамика: важно уточнить потребности и границы':'Есть выраженные трудности, требующие внимания':'Пока недостаточно ответов';
+ const prev=history.length?history[history.length-1]:null;
+ const diff=prev&&avg?avg-Number(prev.score):null;
+ const options='<option value="">Выбери оценку</option><option value="5">5 · Почти всегда</option><option value="4">4 · Чаще да</option><option value="3">3 · По-разному</option><option value="2">2 · Чаще нет</option><option value="1">1 · Почти никогда</option><option value="0">Не могу оценить</option>';
+ const rows=relationshipDiagnosticItems.map((x,i)=>'<label class="rel-diag-question"><span><b>'+String(i+1).padStart(2,'0')+'. '+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span><select data-rel-diag-answer="'+x[0]+'" aria-label="'+esc(x[1])+'">'+options.replace('value="'+(answers[x[0]]??'__none__')+'"','value="'+(answers[x[0]]??'__none__')+'"')+'</select></label>').join('');
+ const hist=history.slice().reverse().map(x=>'<article class="rel-diag-history-item"><b>'+esc(x.date||'Дата не указана')+'</b><span>'+Number(x.score).toFixed(1)+'/5 · '+esc(x.label||'Замер')+'</span><small>'+Number(x.count||0)+'/12 ответов</small></article>').join('');
+ return '<section class="rel-diagnostic" aria-label="Диагностика динамики и качества отношений"><div class="rel-diag-head"><span class="eyebrow">ДИАГНОСТИКА · ЛИЧНЫЙ ЗАМЕР</span><h5>Динамика и качество отношений</h5><p>Оценивай не личность человека, а то, как реально складывается ваше взаимодействие и как ты себя в нём чувствуешь. Отвечай по фактам последних 2–3 месяцев или за период, который хочешь исследовать.</p></div><div class="rel-diag-scale"><span>1 — почти никогда</span><span>3 — по-разному</span><span>5 — почти всегда</span></div><div class="rel-diag-questions">'+rows+'</div><div class="rel-diag-result"><div><small>ТЕКУЩИЙ СРЕДНИЙ ПОКАЗАТЕЛЬ</small><strong>'+(avg?avg.toFixed(1).replace('.',',')+'/5':'—')+'</strong></div><div><b>'+esc(label)+'</b><small>'+count+' из 12 пунктов учтено'+(diff===null?'': ' · '+(diff>0?'+':'')+diff.toFixed(1).replace('.',',')+' к предыдущему замеру')+'</small></div></div>'+(answers.safety&&Number(answers.safety)<=2?'<p class="rel-diag-safety">Важно: низкая оценка безопасности — не просто «зона роста». Если ты боишься реакции человека, сталкиваешься с угрозами, принуждением или нарушением границ, в первую очередь позаботься о безопасности и поддержке.</p>':'')+'<div class="rel-diag-actions"><button type="button" class="routes-button primary" data-rel-diag-save '+(count<8?'disabled':'')+'>Сохранить замер</button><button type="button" class="routes-button" data-rel-diag-clear>Очистить текущие ответы</button></div><p class="rel-diag-footnote">Для сохранения результата нужно ответить минимум на 8 пунктов. Это авторский инструмент саморефлексии, не психологический тест, не диагноз и не объективная оценка другого человека.</p>'+(history.length?'<details class="rel-diag-history"><summary>История замеров · '+history.length+'</summary>'+hist+'</details>':'')+'</section>';
+}
+function renderRelationshipDiagnostic(person,p){
+ const host=$('relationshipDiagnostics');if(host)host.innerHTML=relationshipDiagnosticMarkup(person,p);
+}
+
 function saveRelationshipState(){try{localStorage.setItem(REL_KEY,JSON.stringify(relationshipState));const e=$('routesSaveStatus');if(e)e.textContent='Данные маршрутов и личных историй сохранены на этом устройстве.'}catch(e){const n=$('routesSaveStatus');if(n)n.textContent='Не удалось сохранить личное досье. Экспортируйте резервную копию.'}}
 
 function renderRelationshipWorkspace(){
  const host=$('routesRelationshipWorkspace');if(!host)return;host.hidden=state.active!=='relationships';if(host.hidden)return;
  const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person]||{reflection:{},notes:{},done:{}};
  $('routesRelationshipName').textContent=relationshipTitles[person];
+ renderRelationshipDiagnostic(person,p);
  const savedNotes=p.notes||{},savedDone=p.done||{},savedIndices=Array.from({length:14},(_,i)=>i).filter(i=>!!savedDone[String(i)]||String(savedNotes[String(i)]||'').trim());
  $('routesRelationshipProgress').textContent=Object.values(savedDone).filter(Boolean).length+' отметок прежнего 14-дневного маршрута в архиве · '+Object.values(savedNotes).filter(v=>String(v||'').trim()).length+' заметок';
  $('routesRelationshipTabs').querySelectorAll('[data-relationship-person]').forEach(b=>b.classList.toggle('active',b.dataset.relationshipPerson===person));
@@ -220,6 +252,9 @@ $('routesWeekNote').addEventListener('input',e=>{const m=state.maps[state.active
 $('routesMonths').addEventListener('change',e=>{const t=e.target;if(t.matches('[data-month]')){const m=state.maps[state.active],k=t.dataset.month;m.months[k]=Object.assign({},m.months[k],{done:t.checked});save();render()}});
 $('routesMonths').addEventListener('input',e=>{const t=e.target;if(t.matches('[data-month-note]')){const m=state.maps[state.active],k=t.dataset.monthNote;m.months[k]=Object.assign({},m.months[k],{note:t.value});save()}});
 $('routesNotes').addEventListener('input',e=>{state.maps[state.active].notes.general=e.target.value;save()});
+
+$('routesRelationshipWorkspace').addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-rel-diag-answer]'))return;const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person];p.diagnostic=p.diagnostic||{answers:{},history:[]};p.diagnostic.answers=p.diagnostic.answers||{};p.diagnostic.answers[el.dataset.relDiagAnswer]=el.value;saveRelationshipState();renderRelationshipDiagnostic(person,p)});
+$('routesRelationshipWorkspace').addEventListener('click',e=>{const saveBtn=e.target.closest('[data-rel-diag-save]'),clearBtn=e.target.closest('[data-rel-diag-clear]');if(!saveBtn&&!clearBtn)return;const person=relationshipState.activePerson||'nikolay',p=relationshipState.people[person];p.diagnostic=p.diagnostic||{answers:{},history:[]};const d=p.diagnostic;d.answers=d.answers||{};d.history=d.history||[];if(clearBtn){d.answers={};saveRelationshipState();renderRelationshipDiagnostic(person,p);return}const answered=relationshipDiagnosticItems.filter(x=>d.answers[x[0]]!==undefined&&d.answers[x[0]]!==''&&d.answers[x[0]]!=='0');if(answered.length<8)return;const score=answered.reduce((s,x)=>s+Number(d.answers[x[0]]),0)/answered.length;const label=score>=4.2?'Устойчивая и поддерживающая динамика':score>=3.4?'В целом рабочая, с отдельными зонами внимания':score>=2.6?'Неоднородная динамика: важно уточнить потребности и границы':'Есть выраженные трудности, требующие внимания';d.history.push({date:today(),score:Number(score.toFixed(2)),count:answered.length,label,answers:{...d.answers}});d.answers={};saveRelationshipState();renderRelationshipDiagnostic(person,p)});
 $('routesRelationshipTabs').addEventListener('click',e=>{const b=e.target.closest('[data-relationship-person]');if(!b)return;relationshipState.activePerson=b.dataset.relationshipPerson;saveRelationshipState();renderRelationshipWorkspace()});
 $('routesRelationshipWorkspace').addEventListener('input',e=>{const el=e.target;if(!el.matches('[data-rel-field]'))return;const person=relationshipState.activePerson||'nikolay';const p=relationshipState.people[person]||(relationshipState.people[person]={reflection:{},notes:{},done:{}});p.reflection=p.reflection||{};p.reflection[el.dataset.relField]=el.value;saveRelationshipState()});
 $('routesRelationshipOutcome').addEventListener('input',e=>{relationshipState.outcome=e.target.value;saveRelationshipState()});
