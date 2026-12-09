@@ -195,7 +195,8 @@ function migrate(){
  const finance=s.maps.finance={days:{},weeks:{},months:{},notes:{}};
  const legacy=[];
  (old.tasks?Object.entries(old.tasks):[]).forEach(([k,v])=>{if(v)legacy.push('Выполненный прежний опорный шаг '+k)});
- (old.weekly||[]).forEach((v,i)=>{if(v){finance.weeks[i+1]={note:v,done:false};legacy.push('Неделя '+(i+1)+': '+v)}});
+ const weekly=Array.isArray(old.weekly)?old.weekly:(old.weekly&&typeof old.weekly==='object'?Object.values(old.weekly):(old.weekly==null?[]:[old.weekly]));
+ weekly.forEach((v,i)=>{if(v){finance.weeks[i+1]={note:String(v),done:false};legacy.push('Неделя '+(i+1)+': '+String(v))}});
  (old.entries||[]).forEach(e=>{legacy.push([e.date,e.title,e.text].filter(Boolean).join(' · '))});
  if(old.priorities?.length)legacy.push('Прежние приоритеты: '+old.priorities.join(' | '));
  if(legacy.length)finance.notes.general='Перенесённые записи прежнего маршрута\\n'+legacy.join('\\n');
