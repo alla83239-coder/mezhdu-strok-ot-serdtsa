@@ -641,3 +641,32 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 /* Wish map: practical intention-setting guide */
 .il-wish-guide{margin:18px 0 22px;border:1px solid #dfd1bd;border-radius:18px;background:linear-gradient(145deg,#fffdf9,#f4eee5);box-shadow:0 10px 28px rgba(48,35,25,.045);overflow:hidden}.il-wish-guide>summary{display:flex;align-items:center;gap:12px;padding:17px 19px;cursor:pointer;list-style:none;color:#514033}.il-wish-guide>summary::-webkit-details-marker{display:none}.il-guide-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #e4d7c6;border-radius:50%;background:#fffaf2;color:#987b58}.il-guide-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.il-wish-guide summary b{display:block;font:700 13px Montserrat,sans-serif}.il-wish-guide summary small{display:block;margin-top:4px;color:#8a7966;font:500 10px/1.5 Montserrat,sans-serif}.il-guide-chevron{margin-left:auto;color:#987b58;font-size:20px;transition:transform .2s}.il-wish-guide[open] .il-guide-chevron{transform:rotate(180deg)}.il-guide-content{padding:0 20px 20px;color:#5e5144;font:500 11px/1.8 Montserrat,sans-serif}.il-guide-content p{margin:8px 0}.il-guide-intro{padding:12px 14px;border-left:2px solid #b99a72;background:#f8f2e9;border-radius:0 10px 10px 0}.il-guide-content ol{padding-left:21px;margin:14px 0}.il-guide-content li{padding:0 0 8px 4px}.il-guide-content li::marker{color:#987b58;font-weight:700}.il-guide-template{margin:15px 0;padding:15px;border:1px solid #e5d8c6;border-radius:13px;background:#fffdf9}.il-guide-template>b,.il-guide-examples>b{display:block;margin-bottom:6px;color:#745737;font-size:11px}.il-guide-template p{font-size:11px}.il-guide-template button{margin-top:7px;padding:8px 12px;border:1px solid #cdb99e;border-radius:8px;background:#f4eadb;color:#654c31;font:700 10px Montserrat;cursor:pointer}.il-guide-examples{margin:15px 0}.il-guide-examples p{padding:9px 11px;border-bottom:1px solid #e9dfd3}.il-guide-examples strong{color:#765a3a}.il-guide-note{padding:11px 13px;border-radius:10px;background:#eee8df;color:#776858;font-size:10px}@media(max-width:600px){.il-wish-guide>summary{padding:14px}.il-guide-content{padding:0 14px 16px}.il-guide-mark{width:32px;height:32px;flex-basis:32px}}
+
+
+/* Visual refresh · larger type, calmer surfaces, clearer navigation */
+:root{--ui-font:14px;--ui-small:12px;--ui-label:13px}
+body{font-size:var(--ui-font);background:linear-gradient(135deg,rgba(244,238,230,.97),rgba(250,247,241,.96) 48%,rgba(235,225,213,.97)),url('https://cs2.livemaster.ru/storage/11/67/3546ad3b9fa28dd7c04e2bee34kz--kartiny-i-panno-kartina-na-holste-obereg-mandala-lyubvi-50-70.jpg') center/cover fixed}
+.app-shell{max-width:1280px;padding:24px clamp(16px,3vw,34px) 48px}
+.main-nav{position:sticky;top:0;z-index:50;gap:8px;padding:10px 12px 12px;margin:0 -12px 18px;background:rgba(248,244,238,.92);border:1px solid rgba(226,215,201,.85);border-radius:0 0 16px 16px;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(48,35,25,.07);scrollbar-width:thin}
+.nav-btn{font-size:12px;padding:12px 16px;flex:0 0 auto}
+.view{scroll-margin-top:88px}
+.view-heading{margin:14px 0 24px;padding:20px 22px;border-radius:18px;background:linear-gradient(110deg,rgba(255,253,249,.94),rgba(246,239,229,.84));border:1px solid rgba(231,221,209,.9);box-shadow:0 10px 28px rgba(48,35,25,.045)}
+.view-heading p,.welcome-card p,.home-command-head p{font-size:14px;line-height:1.75}
+p{font-size:14px;line-height:1.75}
+.eyebrow{font-size:10px;letter-spacing:.16em}
+label,.field-label,.done-toggle,.home-quick-links button{font-size:13px}
+textarea,input,select{font-size:14px}
+textarea{line-height:1.65;padding:13px;min-height:96px}
+button,.nav-btn,.primary-button,.outline-button,.text-button{font-size:12px}
+.welcome-card,.progress-card,.goal-card,.day-card,.question-card{padding:clamp(20px,2.4vw,30px);box-shadow:0 10px 30px rgba(48,35,25,.055)}
+.direction-card{background:linear-gradient(145deg,rgba(255,253,249,.97),rgba(247,241,232,.94));min-height:170px;padding:22px}
+.direction-card h3{font-size:17px}
+.direction-card p{font-size:13px;line-height:1.6}
+.home-command-card p,.result-row p{font-size:13px}
+.home-person-card{min-height:230px}
+.home-person-title{font-size:19px}
+.section-heading{margin-top:32px}
+.progress-track,.home-progress-track{height:9px}
+.main-nav .nav-btn.active{box-shadow:0 3px 12px rgba(48,35,25,.08)}
+@media(max-width:760px){.app-shell{padding:12px 12px 32px}.main-nav{top:0;margin:0 -4px 14px;padding:8px 6px 10px;border-radius:0 0 13px 13px}.nav-btn{font-size:12px;padding:11px 14px}.view-heading{padding:16px}.direction-card{min-height:150px}.view{scroll-margin-top:70px}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}.main-nav *{transition:none!important}}
