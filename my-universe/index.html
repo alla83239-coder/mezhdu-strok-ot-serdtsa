@@ -583,7 +583,7 @@ renderList('#diaryList',state.diary,(el,x)=>{const s=document.createElement('str
 q('#dreamGrid').innerHTML='';state.dreams.forEach((x,i)=>{const d=document.createElement('div');d.className='dream';if(x.image){const img=document.createElement('img');img.src=x.image;img.alt='Иллюстрация мечты';d.append(img)}const sphere=document.createElement('small');sphere.className='tag';sphere.textContent=x.sphere||'Мои мечты';const h=document.createElement('strong');h.textContent='✨ '+x.title;const p=document.createElement('p');p.className='mini';p.textContent=x.step||'Первый шаг ещё предстоит придумать';const del=document.createElement('button');del.className='soft-btn';del.textContent='Убрать';del.onclick=()=>{state.dreams.splice(i,1);save();renderAll()};d.append(sphere,h,p,del);q('#dreamGrid').append(d)});
 q('#galleryGrid').innerHTML='';state.gallery.forEach((x,i)=>{const d=document.createElement('div');d.className='gallery-item';const img=document.createElement('img');img.src=x.data;img.alt='Моя работа: '+x.name;const b=document.createElement('button');b.textContent='×';b.onclick=()=>{state.gallery.splice(i,1);save();renderAll()};d.append(img,b);q('#galleryGrid').append(d)});
 qa('#moodPicker .mood').forEach(b=>b.classList.toggle('selected',b.dataset.mood===state.mood));qa('#diaryMood .mood').forEach(b=>b.classList.toggle('selected',b.dataset.feel===state.feel))}
-const BACKUP_KEYS=['myUniverse.v1','myUniverse.familyProfile.v1','myUniverse.relationshipWork.v1','myUniverse.familyWorkspace.v1','myUniverse.parent.scenarios.v1','myUniverse.parent.secretKitchen.v2','myUniverse.parent.secretKitchen.custom.v1','myUniverse.parent.secretKitchen.v1'];
+const BACKUP_KEYS=['myUniverse.v1','myUniverse.familyProfile.v1','myUniverse.relationshipWork.v1','myUniverse.familyWorkspace.v1','myUniverse.parent.scenarios.v1','myUniverse.parent.secretKitchen.v2','myUniverse.parent.secretKitchen.custom.v1','myUniverse.parent.secretKitchen.v1','myUniverse.wishBoard.v1','myUniverse.wishBoard.v2','myUniverse.kitchenLab.v1','myUniverse.kitchenLab.v2','myUniverseFamilyToolsV1'];
 function makeLocalBackup(){const storage={};BACKUP_KEYS.forEach(key=>{const raw=localStorage.getItem(key);if(raw!==null){try{storage[key]=JSON.parse(raw)}catch{storage[key]=raw}}});return {format:'MY_UNIVERSE_LOCAL_BACKUP',version:1,createdAt:new Date().toISOString(),storage}}
 function downloadLocalBackup(){const blob=new Blob([JSON.stringify(makeLocalBackup(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-universe-family-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Резервная копия семьи готова')}
 q('#backupBtn').onclick=downloadLocalBackup;
@@ -657,6 +657,7 @@ q('#authClose')?.addEventListener('click',()=>showAuth(false));
 showAuth(true);
 setAuthStatus('Локальный режим · записи сохраняются на этом устройстве.');
 loadFamilyChildFeatures();
+window.addEventListener('storage',event=>{if(event.key===LOCAL_FAMILY_KEY)renderLocalChildFamily();});
 (function(){
  const key='myUniverse.wishBoard.v2',el=id=>document.getElementById(id);
  const legacyKey='myUniverse.wishBoard.v1';
