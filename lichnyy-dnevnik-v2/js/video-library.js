@@ -1,0 +1,13 @@
+(()=>{'use strict';
+const init=()=>{
+ const main=document.querySelector('main'),nav=document.querySelector('.main-nav');
+ if(!main||!nav||document.getElementById('view-video-library'))return;
+ const view=document.createElement('section');view.className='view';view.id='view-video-library';
+ view.innerHTML='<div class="view-heading"><span class="eyebrow">МОЯ МЕДИАТЕКА</span><h2>Видео и практики</h2><p>Видеоматериалы по дому, движению и заботе о себе.</p></div><div class="video-library-grid"><article class="health-card"><span class="eyebrow">ДОМ И ПРОСТРАНСТВО</span><h3>Организация дома</h3><p>Исходное видео о порядке и пространстве.</p><div class="video-missing">Исходный видеофайл пока не прикреплён к опубликованной версии.</div></article><article class="health-card"><span class="eyebrow">ЗДОРОВЬЕ И ТЕЛО · 1</span><h3>Зарядка</h3><p>Первая из трёх практик движения.</p><div class="video-missing">Исходный видеофайл пока не прикреплён к опубликованной версии.</div></article><article class="health-card"><span class="eyebrow">ЗДОРОВЬЕ И ТЕЛО · 2</span><h3>Зарядка</h3><p>Вторая практика движения.</p><div class="video-missing">Исходный видеофайл пока не прикреплён к опубликованной версии.</div></article><article class="health-card"><span class="eyebrow">ЗДОРОВЬЕ И ТЕЛО · 3</span><h3>Зарядка</h3><p>Третья практика движения.</p><div class="video-missing">Исходный видеофайл пока не прикреплён к опубликованной версии.</div></article></div><p class="health-privacy">Карточки восстановлены по назначению исходных материалов. Сами четыре MP4 не входят в текущую ветку репозитория, поэтому здесь не подставлены посторонние ролики или выдуманные ссылки.</p>';
+ main.append(view);
+ const style=document.createElement('style');style.textContent='#view-video-library .video-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}#view-video-library .video-missing{padding:14px;border:1px dashed #c9b8a4;border-radius:12px;background:#faf6f0;color:#806b58;font-size:.92rem}';document.head.append(style);
+ const b=document.createElement('button');b.type='button';b.className='nav-btn';b.dataset.view='video-library';b.dataset.navCategory='leisure';b.dataset.navLabel='Видео и практики';b.textContent='Видео и практики';b.addEventListener('click',()=>window.diaryShowView?.('video-library'));
+ const group=nav.querySelector('.nav-group[data-group="leisure"] .nav-group-items');(group||nav).append(b);
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
