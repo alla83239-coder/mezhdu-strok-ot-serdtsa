@@ -47,7 +47,7 @@ jobs:
             pages[file] = { html, script: scripts.join('\n') };
             console.log(file + ': JavaScript syntax, ' + ids.length + ' unique IDs and ' + bindings.length + ' event bindings — OK');
           }
-
+          
           const child = pages['my-universe/index.html'];
           const parent = pages['my-universe/parent.html'];
           const childFamilyKey = child.script.match(/const LOCAL_FAMILY_KEY=['"]([^'"]+)['"]/);
@@ -56,45 +56,45 @@ jobs:
             throw new Error('Child and parent cabinets must use the same local family workspace key');
           }
           const profileStoreKey = 'myUniverse.familyProfile.v1';
-const hydrationCode = child.script.match(/let profileChanged=false;[\s\S]*?if\(profileChanged\)localStorage\.setItem\(KEY,JSON\.stringify\(state\)\)/);
-if (!hydrationCode) throw new Error('Child profile hydration code not found');
-const newChildState = { playerName: '', playerAge: '', playerGender: 'neutral', playerGenderExplicit: false };
-let savedChildProfile = null;
-vm.runInNewContext(hydrationCode[0], {
-  state: newChildState,
-  familyProfile: { childName: 'Тестовый ребёнок', childAge: '10', childGender: 'female' },
-  localStorage: { setItem: (key, value) => { savedChildProfile = { key, value: JSON.parse(value) }; } },
-  KEY: 'myUniverse.v1'
-});
-if (newChildState.playerName !== 'Тестовый ребёнок' || newChildState.playerAge !== '10' ||
-    newChildState.playerGender !== 'female' || !savedChildProfile || savedChildProfile.key !== 'myUniverse.v1') {
-  throw new Error('Empty child profile did not inherit parent name, age and gender');
-}
-const existingChildState = { playerName: 'Своё имя', playerAge: '12', playerGender: 'male', playerGenderExplicit: true };
-let overwriteCount = 0;
-vm.runInNewContext(hydrationCode[0], {
-  state: existingChildState,
-  familyProfile: { childName: 'Другое имя', childAge: '14', childGender: 'female' },
-  localStorage: { setItem: () => { overwriteCount++; } },
-  KEY: 'myUniverse.v1'
-});
-if (existingChildState.playerName !== 'Своё имя' || existingChildState.playerAge !== '12' ||
-    existingChildState.playerGender !== 'male' || overwriteCount !== 0) {
-  throw new Error('Parent setup overwrote an already configured child profile');
-}
-if (!child.script.includes("event.key==='myUniverse.familyProfile.v1'")) {
-  throw new Error('An open child tab must accept parent profile updates without reload');
-}
-if (!child.script.includes('familyProfile.childName') || !child.script.includes('familyProfile.childAge') || !parent.script.includes(profileStoreKey)) {
-  throw new Error('Child cabinet must inherit the configured child name and age from the parent family profile');
-}
-if (!child.script.includes('event.key===LOCAL_FAMILY_KEY') || !parent.script.includes('event.key===LOCAL_FAMILY_KEY')) {
+          const hydrationCode = child.script.match(/let profileChanged=false;[\s\S]*?if\(profileChanged\)localStorage\.setItem\(KEY,JSON\.stringify\(state\)\)/);
+          if (!hydrationCode) throw new Error('Child profile hydration code not found');
+          const newChildState = { playerName: '', playerAge: '', playerGender: 'neutral', playerGenderExplicit: false };
+          let savedChildProfile = null;
+          vm.runInNewContext(hydrationCode[0], {
+            state: newChildState,
+            familyProfile: { childName: 'Тестовый ребёнок', childAge: '10', childGender: 'female' },
+            localStorage: { setItem: (key, value) => { savedChildProfile = { key, value: JSON.parse(value) }; } },
+            KEY: 'myUniverse.v1'
+          });
+          if (newChildState.playerName !== 'Тестовый ребёнок' || newChildState.playerAge !== '10' ||
+              newChildState.playerGender !== 'female' || !savedChildProfile || savedChildProfile.key !== 'myUniverse.v1') {
+            throw new Error('Empty child profile did not inherit parent name, age and gender');
+          }
+          const existingChildState = { playerName: 'Своё имя', playerAge: '12', playerGender: 'male', playerGenderExplicit: true };
+          let overwriteCount = 0;
+          vm.runInNewContext(hydrationCode[0], {
+            state: existingChildState,
+            familyProfile: { childName: 'Другое имя', childAge: '14', childGender: 'female' },
+            localStorage: { setItem: () => { overwriteCount++; } },
+            KEY: 'myUniverse.v1'
+          });
+          if (existingChildState.playerName !== 'Своё имя' || existingChildState.playerAge !== '12' ||
+              existingChildState.playerGender !== 'male' || overwriteCount !== 0) {
+            throw new Error('Parent setup overwrote an already configured child profile');
+          }
+          if (!child.script.includes("event.key==='myUniverse.familyProfile.v1'")) {
+            throw new Error('An open child tab must accept parent profile updates without reload');
+          }
+          if (!child.script.includes('familyProfile.childName') || !child.script.includes('familyProfile.childAge') || !parent.script.includes(profileStoreKey)) {
+            throw new Error('Child cabinet must inherit the configured child name and age from the parent family profile');
+          }
+          if (!child.script.includes('event.key===LOCAL_FAMILY_KEY') || !parent.script.includes('event.key===LOCAL_FAMILY_KEY')) {
             throw new Error('Both cabinets must refresh the shared family workspace after a storage event');
           }
           if (!parent.script.includes("event.key==='myUniverse.v1'")) {
             throw new Error('Parent dashboard must refresh progress when the child diary changes');
           }
-
+          
           const backupKeys = ['myUniverse.wishBoard.v2', 'myUniverse.kitchenLab.v2', 'myUniverseFamilyToolsV1'];
           for (const [file, source, declaration] of [
             ['child', child.html, /const BACKUP_KEYS=\[([^\]]+)\]/],
@@ -106,15 +106,15 @@ if (!child.script.includes('event.key===LOCAL_FAMILY_KEY') || !parent.script.inc
               throw new Error(file + ': backup omits ' + key);
             }
           }
-
+          
           if (!parent.script.includes("kgLetters').addEventListener('dragstart'") || !parent.script.includes("kgWord').addEventListener('drop'")) {
-  throw new Error('Kitchen word puzzle must support dragging letters into the answer field');
-}
-if (!parent.script.includes('scenarioEsc(x.time)')) {
-  throw new Error('Editable family-event duration must be escaped before rendering');
-}
-
-const moveFn = parent.script.match(/function moveKitchenStep\(from,to,after\)\{[^}]*\}/);
+            throw new Error('Kitchen word puzzle must support dragging letters into the answer field');
+          }
+          if (!parent.script.includes('scenarioEsc(x.time)')) {
+            throw new Error('Editable family-event duration must be escaped before rendering');
+          }
+          
+          const moveFn = parent.script.match(/function moveKitchenStep\(from,to,after\)\{[^}]*\}/);
           if (!moveFn) throw new Error('Kitchen quest step-reorder function not found');
           const context = { state: { steps: [2, 0, 1] } };
           vm.runInNewContext(moveFn[0], context);
