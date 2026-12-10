@@ -48,4 +48,5 @@ host.querySelector('[data-start-route]')?.addEventListener('click',()=>{const a=
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 document.addEventListener('click',e=>{if(e.target.closest('[data-view="home"]'))setTimeout(render,0)});
 window.addEventListener('diary:state-ready',render);
+window.addEventListener('diary:wheel-saved',render);
 })();
