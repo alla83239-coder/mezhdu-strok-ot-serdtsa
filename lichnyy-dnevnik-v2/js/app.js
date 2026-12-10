@@ -420,7 +420,10 @@ window.DIARY_41DAY_API={
  markAction:function(index,direction,done){state.dailyActions=state.dailyActions||{};const key=index+':'+direction;state.dailyActions[key]={...(state.dailyActions[key]||{}),done:!!done};save();return true},
  markRoutine:function(date,id,done){const d=state.routine?.days?.[date],x=d?.blocks?.find(v=>String(v.id)===String(id));if(!x)return false;x.done=!!done;d.updatedAt=new Date().toISOString();save();return true},
  markHabit:function(date,id,done){const d=state.routine?.days?.[date];if(!d)return false;d.habits=d.habits||{};d.habits[Number(id)]=!!done;d.updatedAt=new Date().toISOString();save();return true},
- markEvent:function(id,done){const x=(state.culture?.events||[]).find(v=>String(v.id)===String(id));if(!x)return false;x.done=!!done;save();return true}
+ markEvent:function(id,done){const x=(state.culture?.events||[]).find(v=>String(v.id)===String(id));if(!x)return false;x.done=!!done;save();return true},
+ openDay:function(index){state.day.index=Math.max(0,Math.min(40,Number(index)||0));renderDay();save();showView('program');return true},
+ openRoutine:function(date){if(routineDateInput){routineDateInput.value=date;renderRoutine()}showView('routine');return true},
+ openCulture:function(date){cultureSelectedDate=date;monthInput.value=cultureMonthKey(date);cultureDate.value=date;renderCulture();showView('culture');return true}
 };
 window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShowView=showView;
 })();
