@@ -7,8 +7,8 @@ const areas=[
  {id:'body',name:'Здоровье и тело',view:'route-90',route:'body'},
  {id:'agency',name:'Внутренняя опора',view:'route-90',route:'self'},
  {id:'work',name:'Работа и реализация',view:'route-90',route:'career'},
- {id:'children',name:'Семья и дети',view:'route-90',route:'daughter'},
- {id:'family',name:'Семейные отношения',view:'route-90',route:'parents'},
+ {id:'children',name:'Семья и дети',view:'route-90',route:mode==='public'?'family':'daughter'},
+ {id:'family',name:'Семейные отношения',view:'route-90',route:mode==='public'?'social':'parents'},
  {id:'finance',name:'Финансы',view:'route-90',route:'finance'},
  {id:'relationships',name:'Отношения и общение',view:'route-90',route:'relationships'},
  {id:'home',name:'Дом и пространство',view:'route-90',route:'home'}
