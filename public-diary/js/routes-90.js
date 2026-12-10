@@ -168,4 +168,15 @@ $('routesStartDate').addEventListener('change',e=>{state.startDate=e.target.valu
 $('routesExport').addEventListener('click',()=>{const backup={...state};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vosem-marshrutov-90-dney.json';a.click();URL.revokeObjectURL(a.href)});
 $('routesPrint').addEventListener('click',()=>window.open('print.html#routes90','_blank','noopener'));
 render();
+window.DIARY_ROUTES_API={
+ getPlan:function(dateValue){
+  const target=new Date((dateValue||today())+'T12:00:00'),start=new Date((state.startDate||today())+'T12:00:00');
+  const offset=Math.floor((target-start)/86400000)+1,currentDay=Math.max(1,Math.min(90,offset));
+  const active=offset>=1&&offset<=90?domains.map(d=>{const m=state.maps[d.id]||{days:{}};return {id:d.id,title:d.title,day:currentDay,action:daily(d,currentDay),done:!!m.days?.[currentDay]?.done}}):[];
+  const overdue=[];if(offset>1)domains.forEach(d=>{const m=state.maps[d.id]||{days:{}};for(let n=1;n<Math.min(90,offset-1)+1;n++)if(!m.days?.[n]?.done)overdue.push({id:d.id,title:d.title,day:n,action:daily(d,n),done:false})});
+  return {date:dateValue||today(),offset,currentDay,active,overdue,startDate:state.startDate};
+ },
+ mark:function(id,day,done){const m=state.maps[id];if(!m||!m.days)return false;const v=m.days[day]||{};v.done=!!done;v.updated=today();m.days[day]=v;save();render();return true},
+ open:function(id,day){if(!domains.some(d=>d.id===id))return false;state.active=id;selectedDay=Math.max(1,Math.min(90,Number(day)||1));currentRouteScreen='day';render();const b=document.querySelector('.nav-btn[data-view="route-90"]');if(b)b.click();return true}
+};
 })();
