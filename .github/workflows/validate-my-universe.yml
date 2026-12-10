@@ -17,29 +17,77 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate inline JavaScript and static HTML wiring
+      - name: Validate JavaScript, HTML wiring, family storage and kitchen interaction
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const vm = require('node:vm');
+          const pages = {};
           for (const file of ['my-universe/index.html', 'my-universe/parent.html']) {
             const html = fs.readFileSync(file, 'utf8');
-            const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
               .map(match => match[1]).filter(source => source.trim());
             if (!scripts.length) throw new Error(file + ': no inline JavaScript found');
             scripts.forEach((source, index) => new vm.Script(source, { filename: file + ':script-' + index }));
-            const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-            const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+            const markup = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '');
+            const ids = [...markup.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
             const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
             if (duplicates.length) throw new Error(file + ': duplicate static HTML ids: ' + duplicates.join(', '));
             const idSet = new Set(ids);
-            const bindings = [...html.matchAll(/(?:q|\$)\(['"]#([^'"]+)['"]\)(\?\.|\.)addEventListener/g)]
+            const bindings = [...html.matchAll(/(?:q|\\$)\\(['"]#([^'"]+)['"]\\)(\\?\\.|\\.)addEventListener/g)]
               .map(match => ({ id: match[1], optional: match[2] === '?.' }));
             const missing = bindings.filter(binding => !idSet.has(binding.id) && !binding.optional);
             if (missing.length) throw new Error(file + ': missing event targets: ' + missing.map(x => x.id).join(', '));
-            if (/SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|cdn.jsdelivr.net\/npm\/@supabase\/supabase-js/.test(html)) {
+            if (/SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|cdn.jsdelivr.net\\/npm\\/@supabase\\/supabase-js/.test(html)) {
               throw new Error(file + ': local-first build must not contain Supabase client credentials or SDK');
             }
-            console.log(file + ': JavaScript, ' + ids.length + ' static ids and ' + bindings.length + ' event bindings — OK');
+            if (/\\b(?:Алла|Коля|Слава|Вова|дочь|дочери|Александра)\\b/i.test(html)) {
+              throw new Error(file + ': universal MY UNIVERSE must not contain personal-story names or references');
+            }
+            pages[file] = { html, script: scripts.join('\\n') };
+            console.log(file + ': JavaScript syntax, ' + ids.length + ' unique IDs and ' + bindings.length + ' event bindings — OK');
           }
+
+          const child = pages['my-universe/index.html'];
+          const parent = pages['my-universe/parent.html'];
+          const childFamilyKey = child.script.match(/const LOCAL_FAMILY_KEY=['"]([^'"]+)['"]/);
+          const parentFamilyKey = parent.script.match(/const LOCAL_FAMILY_KEY=['"]([^'"]+)['"]/);
+          if (!childFamilyKey || !parentFamilyKey || childFamilyKey[1] !== parentFamilyKey[1]) {
+            throw new Error('Child and parent cabinets must use the same local family workspace key');
+          }
+          if (!child.script.includes('event.key===LOCAL_FAMILY_KEY') || !parent.script.includes('event.key===LOCAL_FAMILY_KEY')) {
+            throw new Error('Both cabinets must refresh the shared family workspace after a storage event');
+          }
+          if (!parent.script.includes("event.key==='myUniverse.v1'")) {
+            throw new Error('Parent dashboard must refresh progress when the child diary changes');
+          }
+
+          const backupKeys = ['myUniverse.wishBoard.v2', 'myUniverse.kitchenLab.v2', 'myUniverseFamilyToolsV1'];
+          for (const [file, source, declaration] of [
+            ['child', child.html, /const BACKUP_KEYS=\\[([^\\]]+)\\]/],
+            ['parent', parent.html, /const FAMILY_BACKUP_KEYS=\\[([^\\]]+)\\]/]
+          ]) {
+            const found = source.match(declaration);
+            if (!found) throw new Error(file + ': family backup key list not found');
+            for (const key of backupKeys) if (!found[1].includes(key)) {
+              throw new Error(file + ': backup omits ' + key);
+            }
+          }
+
+          const moveFn = parent.script.match(/function moveKitchenStep\\(from,to,after\\)\\{[^}]*\\}/);
+          if (!moveFn) throw new Error('Kitchen quest step-reorder function not found');
+          const context = { state: { steps: [2, 0, 1] } };
+          vm.runInNewContext(moveFn[0], context);
+          const assertOrder = (expected, label) => {
+            const actual = Array.from(context.state.steps);
+            if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+              throw new Error('Kitchen drag reorder failed (' + label + '): ' + actual.join(','));
+            }
+          };
+          context.moveKitchenStep(0, 2, true);
+          assertOrder([0, 1, 2], 'drag to the lower half of the last row');
+          context.state.steps = [2, 0, 1];
+          context.moveKitchenStep(2, 0, false);
+          assertOrder([1, 2, 0], 'drag to the upper half of the first row');
+          console.log('Shared family storage, backups, privacy scan and kitchen drag-reorder — OK');
           NODE
