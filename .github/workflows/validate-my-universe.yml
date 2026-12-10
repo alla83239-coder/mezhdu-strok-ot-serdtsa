@@ -111,12 +111,12 @@ jobs:
             throw new Error('Kitchen word puzzle must support dragging letters into the answer field');
           }
           if (parent.script.includes("$('#fpResources')")) {
-  throw new Error('Family-event prop suggestions must read from the actual scResources field');
-}
-if (!parent.script.includes("const cur=$('#scResources').value||''")) {
-  throw new Error('Family-event prop suggestions must deduplicate against scResources');
-}
-if (!parent.script.includes('scenarioEsc(x.time)')) {
+            throw new Error('Family-event prop suggestions must read from the actual scResources field');
+          }
+          if (!parent.script.includes("const cur=$('#scResources').value||''")) {
+            throw new Error('Family-event prop suggestions must deduplicate against scResources');
+          }
+          if (!parent.script.includes('scenarioEsc(x.time)')) {
             throw new Error('Editable family-event duration must be escaped before rendering');
           }
           
