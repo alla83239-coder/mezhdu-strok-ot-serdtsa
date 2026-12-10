@@ -55,7 +55,11 @@ jobs:
           if (!childFamilyKey || !parentFamilyKey || childFamilyKey[1] !== parentFamilyKey[1]) {
             throw new Error('Child and parent cabinets must use the same local family workspace key');
           }
-          if (!child.script.includes('event.key===LOCAL_FAMILY_KEY') || !parent.script.includes('event.key===LOCAL_FAMILY_KEY')) {
+          const profileStoreKey = 'myUniverse.familyProfile.v1';
+if (!child.script.includes('familyProfile.childName') || !child.script.includes('familyProfile.childAge') || !parent.script.includes(profileStoreKey)) {
+  throw new Error('Child cabinet must inherit the configured child name and age from the parent family profile');
+}
+if (!child.script.includes('event.key===LOCAL_FAMILY_KEY') || !parent.script.includes('event.key===LOCAL_FAMILY_KEY')) {
             throw new Error('Both cabinets must refresh the shared family workspace after a storage event');
           }
           if (!parent.script.includes("event.key==='myUniverse.v1'")) {
