@@ -13,7 +13,7 @@ budget:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 5V3h
 homevision:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',
 work:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/>',
 culture:'<path d="M4 5h16v14H4z"/><path d="M8 9h8m-8 4h5"/>',
-growth:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>',
+growth:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>'',
 results:'<path d="M4 19V5m0 14h17"/><rect x="7" y="11" width="3" height="5"/><rect x="12" y="8" width="3" height="8"/><rect x="17" y="4" width="3" height="12"/>',
 print:'<path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
 shopping:'<path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>'
@@ -25,8 +25,8 @@ const groups=[
 {key:'finance',title:'Финансы',icon:'budget',views:['budget']},
 {key:'home',title:'Дом и быт',icon:'homevision',views:['home-vision']},
 {key:'work',title:'Работа и проекты',icon:'work',views:[]},
-{key:'leisure',title:'Досуг и совместное время',icon:'culture',views:['culture','shared-time','advent-calendar']},
-{key:'growth',title:'Саморазвитие',icon:'growth',views:['wish-map','inner-work','release-practice','ai-assistant']},
+{key:'leisure',title:'Досуг и совместное время',icon:'culture',views:['culture','shared-time','advent-calendar','video-library']},
+{key:'growth',title:'Саморазвитие',icon:'growth',views:['wish-map','inner-work','release-practice','ai-assistant','feminine-energy']},
 {key:'results',title:'Результаты',icon:'results',views:['results']}
 ];
 // Keep the broad 90-day overview in Planning. The domain shortcuts below
@@ -98,7 +98,7 @@ if(apartmentButton&&!nav.querySelector('[data-nav-shortcut="shopping"]')){
  const shoppingButton=document.createElement('button');
  shoppingButton.type='button';shoppingButton.className='nav-btn';
  shoppingButton.dataset.view='home-vision';shoppingButton.dataset.navLabel='Список покупок';
- shoppingButton.dataset.navShortcut='shopping';shoppingButton.dataset.navStandalone='true';
+ shoppingButton.dataset.navShortcut='shopping';shoppingButton.dataset.navCategory='home';
  shoppingButton.addEventListener('click',()=>{
   window.diaryShowView?.('home-vision');
   document.querySelector('[data-ltt="shopping"]')?.click();
@@ -120,11 +120,29 @@ groups.forEach((g,index)=>{
  const summary=document.createElement('summary');summary.append(icon(g.icon));const title=document.createElement('span');title.textContent=g.title;summary.append(title);
  const active=members.some(x=>x.classList.contains('active'));if(active)d.open=true;
  d.append(summary);const list=document.createElement('div');list.className='nav-group-items';members.forEach(x=>list.append(x));d.append(list);nav.append(d);
- if(g.key==='home'){const shopping=items.find(x=>x.dataset.navShortcut==='shopping');if(shopping)nav.append(shopping)}
+ 
 });
 if(print){const wrap=document.createElement('div');wrap.className='nav-utility';wrap.append(print);nav.append(wrap)}
+const groupByKey=Object.fromEntries([...nav.querySelectorAll('.nav-group')].map(g=>[g.dataset.group,g.querySelector('.nav-group-items')]));
+const categoryFor=(b)=>{
+ if(b.dataset.navCategory)return b.dataset.navCategory;
+ const v=b.dataset.view||'';
+ const map={home:'',program:'planning',directions:'planning',challenges:'planning',goals:'planning',assessment:'planning','balance-wheel':'planning','route-start':'planning','route-90':'planning',health:'health',routine:'health',nutrition:'health','menstrual-cycle':'health','daughter-time':'relations',budget:'finance','home-vision':'home',culture:'leisure','shared-time':'leisure','advent-calendar':'leisure','video-library':'leisure','wish-map':'growth','inner-work':'growth','release-practice':'growth','ai-assistant':'growth','feminine-energy':'growth',results:'results'};
+ return map[v]||'growth';
+};
+const adoptLateItems=()=>{
+ nav.querySelectorAll(':scope > .nav-btn:not(.nav-home-item):not(.print-nav-link)').forEach(b=>{
+  const key=categoryFor(b),target=groupByKey[key]||groupByKey.growth;
+  if(!target)return;
+  if(!b.classList.contains('premium-nav-item'))label(b);
+  target.append(b);
+ });
+ sync();
+};
 const sync=()=>{nav.querySelectorAll('.nav-group').forEach(g=>{const active=g.querySelector('.nav-btn.active');if(active)g.open=true;g.classList.toggle('has-active',!!active)});nav.querySelectorAll('.nav-btn').forEach(x=>{if(x.classList.contains('active'))x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
-new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});sync();
+const observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'))adoptLateItems();else sync()});
+observer.observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+sync();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeNavigation,{once:true});
 else initializeNavigation();
