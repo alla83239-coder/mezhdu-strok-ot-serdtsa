@@ -13,7 +13,7 @@ budget:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 5V3h
 homevision:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',
 work:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/>',
 culture:'<path d="M4 5h16v14H4z"/><path d="M8 9h8m-8 4h5"/>',
-growth:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>'',
+growth:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>' ,
 results:'<path d="M4 19V5m0 14h17"/><rect x="7" y="11" width="3" height="5"/><rect x="12" y="8" width="3" height="8"/><rect x="17" y="4" width="3" height="12"/>',
 print:'<path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
 shopping:'<path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>'
