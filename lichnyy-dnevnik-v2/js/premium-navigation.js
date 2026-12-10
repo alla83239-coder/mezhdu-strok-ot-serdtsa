@@ -80,6 +80,17 @@ if(document.getElementById('view-daughter-time')&&!nav.querySelector('[data-view
  b.addEventListener('click',()=>window.diaryShowView?.('daughter-time'));
  nav.append(b);
 }
+// Give the existing achievement collection a direct, discoverable entry.
+if(document.getElementById('view-results')&&!nav.querySelector('[data-nav-shortcut="achievements"]')){
+ const b=document.createElement('button');b.type='button';b.className='nav-btn';
+ b.dataset.view='results';b.dataset.navCategory='results';b.dataset.navShortcut='achievements';
+ b.dataset.navLabel='Значки и достижения';
+ b.addEventListener('click',()=>{
+  window.diaryShowView?.('results');
+  window.setTimeout(()=>document.getElementById('achievementAnalytics')?.scrollIntoView({behavior:'smooth',block:'start'}),350);
+ });
+ nav.append(b);
+}
 // Cleaning and shopping are distinct destinations inside the apartment planner.
 // Expose both as direct shortcuts in the Home & household navigation group.
 const apartmentButton=nav.querySelector('.nav-btn[data-view="home-vision"]');
