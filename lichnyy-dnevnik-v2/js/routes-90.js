@@ -270,9 +270,10 @@ window.DIARY_ROUTES_API={
   const currentDay=Math.max(1,Math.min(90,offset));
   const selected=domains.find(d=>d.id===state.active)||domains[0],selectedMap=state.maps[selected.id]||{days:{}};
   const active=offset>=1&&offset<=90?[{id:selected.id,title:selected.title,day:currentDay,action:daily(selected,currentDay),done:!!selectedMap.days?.[currentDay]?.done}]:[];
-  const overdue=[];if(offset>1)for(let n=1;n<Math.min(90,offset-1)+1;n++)if(!selectedMap.days?.[n]?.done)overdue.push({id:selected.id,title:selected.title,day:n,action:daily(selected,n),done:false});
+  const overdue=[];if(offset>1)for(let n=1;n<Math.min(90,offset-1)+1;n++)const saved=selectedMap.days?.[n]||{};if(!saved.done&&!String(saved.note||'').trim())overdue.push({id:selected.id,title:selected.title,day:n,action:daily(selected,n),done:false,note:''});
   return {date:dateValue||today(),offset,currentDay,active,overdue,startDate:state.startDate,selectedRoute:selected.id,selectedTitle:selected.title,available:domains.map(d=>({id:d.id,title:d.title}))};
  },
+ select:function(id){if(!domains.some(d=>d.id===id))return false;state.active=id;selectedDay=1;currentRouteScreen='day';save();render();return true},
  mark:function(id,day,done){
   const m=state.maps[id];if(!m||!m.days)return false;
   const v=m.days[day]||{};v.done=!!done;v.updated=today();m.days[day]=v;save();render();return true;
