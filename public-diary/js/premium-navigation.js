@@ -78,7 +78,8 @@ if(document.getElementById('view-daughter-time')&&!nav.querySelector('[data-view
  b.addEventListener('click',()=>window.diaryShowView?.('daughter-time'));
  nav.append(b);
 }
-// Cleaning is a distinct task inside the apartment planner, so expose a shortcut.
+// Cleaning and shopping are distinct destinations inside the apartment planner.
+// Expose both as direct shortcuts in the Home & household navigation group.
 const apartmentButton=nav.querySelector('.nav-btn[data-view="home-vision"]');
 if(apartmentButton&&!nav.querySelector('[data-nav-shortcut="cleaning"]')){
  const cleaningButton=document.createElement('button');
@@ -90,6 +91,17 @@ if(apartmentButton&&!nav.querySelector('[data-nav-shortcut="cleaning"]')){
   document.querySelector('[data-ltt="cleaning"]')?.click();
  });
  nav.append(cleaningButton);
+}
+if(apartmentButton&&!nav.querySelector('[data-nav-shortcut="shopping"]')){
+ const shoppingButton=document.createElement('button');
+ shoppingButton.type='button';shoppingButton.className='nav-btn';
+ shoppingButton.dataset.view='home-vision';shoppingButton.dataset.navLabel='Список покупок';
+ shoppingButton.dataset.navShortcut='shopping';shoppingButton.dataset.navCategory='home';
+ shoppingButton.addEventListener('click',()=>{
+  window.diaryShowView?.('home-vision');
+  document.querySelector('[data-ltt="shopping"]')?.click();
+ });
+ nav.append(shoppingButton);
 }
 const items=[...nav.querySelectorAll('.nav-btn')];
 const icon=(key)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.7');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.innerHTML=paths[key]||paths.results;return s};
