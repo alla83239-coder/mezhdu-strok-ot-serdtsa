@@ -152,6 +152,16 @@ const adoptLateItems=()=>{
 const sync=()=>{nav.querySelectorAll('.nav-group').forEach(g=>{const active=g.querySelector('.nav-btn.active');if(active)g.open=true;g.classList.toggle('has-active',!!active)});nav.querySelectorAll('.nav-btn').forEach(x=>{if(x.classList.contains('active'))x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
 const observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'))adoptLateItems();else sync()});
 observer.observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+// Delegated fallback: navigation items mounted by late-loading modules must remain clickable.
+if(nav.dataset.delegatedNavigation!=='true'){
+ nav.dataset.delegatedNavigation='true';
+ nav.addEventListener('click',event=>{
+  const button=event.target.closest('button.nav-btn[data-view]');
+  if(!button||!nav.contains(button))return;
+  const target=button.dataset.view;
+  if(document.getElementById('view-'+target))window.diaryShowView?.(target);
+ });
+}
 sync();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeNavigation,{once:true});
