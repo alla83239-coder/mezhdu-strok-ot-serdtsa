@@ -15,7 +15,7 @@ const affirmations=[
 'Я заслуживаю отдыха так же, как заслуживаю результатов.'
 ];
 let store={name:'',days:{}};try{store={...store,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}store.days=store.days||{};
-const date=today(),dayLog=store.days[date]||{};
+const date=today();
 const shell=document.querySelector('.app-shell'),main=document.querySelector('main'),nav=document.querySelector('.main-nav');
 if(!shell||!main)return;
 const section=document.createElement('section');section.className='view daily-hub-view';section.id='view-daily-plan';section.innerHTML='<div id="dailyHubContent"></div>';main.insertBefore(section,main.firstChild);
@@ -25,8 +25,8 @@ function showPlan(){document.querySelectorAll('.view').forEach(v=>v.classList.to
 navButton.addEventListener('click',showPlan);
 function overlay(){
  const existing=document.getElementById('dailyWelcome');if(existing)existing.remove();
- const first=!String(store.name||'').trim();
- const selectedMood=dayLog.mood||'',selectedAff=dayLog.affirmation||affirmations[0];
+ const first=!String(store.name||'').trim(),currentLog=store.days[date]||{};
+ const selectedMood=currentLog.mood||'',selectedAff=currentLog.affirmation||affirmations[0];
  const layer=document.createElement('div');layer.id='dailyWelcome';layer.className='daily-welcome-backdrop';
  layer.innerHTML='<section class="daily-welcome-card" role="dialog" aria-modal="true" aria-labelledby="dailyWelcomeTitle"><div class="daily-welcome-kicker">ПРОСТРАНСТВО ДЛЯ ТВОЕГО ДНЯ</div><div class="daily-welcome-mark">✧</div><h1 id="dailyWelcomeTitle">'+(first?'Добро пожаловать!':'Хорошего дня!')+'</h1><p class="daily-welcome-date">'+new Date(date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p>'+(first?'<label class="daily-field-label" for="dailyName">Как к тебе обращаться?</label><input id="dailyName" class="daily-name-input" maxlength="40" autocomplete="given-name" placeholder="Твоё имя" required>':'<p class="daily-known-name">Рада видеть тебя, <strong>'+esc(store.name)+'</strong>.</p>')+'<div class="daily-welcome-section"><div class="daily-field-label">Как ты себя сегодня чувствуешь?</div><div class="daily-moods">'+moods.map(m=>'<button type="button" class="daily-mood '+(selectedMood===m[1]?'selected':'')+'" data-mood="'+esc(m[1])+'" aria-pressed="'+(selectedMood===m[1]?'true':'false')+'"><span>'+m[0]+'</span><small>'+m[1]+'</small></button>').join('')+'</div></div><div class="daily-welcome-section"><label class="daily-field-label" for="dailyAffirmation">Выбери аффирмацию на сегодня</label><select id="dailyAffirmation" class="daily-affirmation-select">'+affirmations.map(a=>'<option '+(selectedAff===a?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select><button type="button" class="daily-random-aff" id="dailyRandomAff">Подобрать другую ✧</button></div><button type="button" class="daily-start-button" id="dailyStart">Начать мой день</button><p class="daily-welcome-note">Настроение и аффирмация сохраняются с датой. Их можно будет изменить в течение дня.</p></section>';
  document.body.append(layer);let mood=selectedMood;
@@ -39,7 +39,7 @@ function taskCard(task,isDebt){return '<article class="daily-task '+(task.done?'
 function renderPlan(){
  const host=document.getElementById('dailyHubContent');if(!host)return;
  const data=routeData(),active=data.active||[],overdue=data.overdue||[],done=active.filter(x=>x.done).length;
- const mood=dayLog.mood||store.days[date]?.mood||'Не отмечено',aff=dayLog.affirmation||store.days[date]?.affirmation||'';
+ const currentLog=store.days[date]||{},mood=currentLog.mood||'Не отмечено',aff=currentLog.affirmation||'';
  host.innerHTML='<div class="daily-plan-head"><div><div class="daily-hub-eyebrow">МОЙ ДЕНЬ · МОИ ПРИОРИТЕТЫ</div><h1>План на сегодня</h1><p>'+new Date(date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p></div><button type="button" class="daily-edit-checkin" id="dailyEditCheckin">Настроение и аффирмация</button></div><div class="daily-focus-card"><div><span class="daily-hub-eyebrow">МОЯ АФФИРМАЦИЯ</span><blockquote>«'+esc(aff||'Сегодня я выбираю посильное движение вперёд.')+'»</blockquote><small>Настроение: '+esc(mood)+'</small></div></div><div class="daily-summary-grid"><div class="daily-summary-card"><strong>'+done+' / '+active.length+'</strong><span>задач на сегодня выполнено</span></div><div class="daily-summary-card"><strong>'+overdue.length+'</strong><span>незавершённых шагов за прошлые дни</span></div></div><section class="daily-plan-section"><div class="daily-section-heading"><div><span class="daily-hub-eyebrow">АКТУАЛЬНЫЕ ДЕЙСТВИЯ</span><h2>Приоритетный маршрут</h2><p>На каждый день выбирается один основной маршрут. Остальные направления доступны отдельно и не превращаются в обязательства.</p></div><button type="button" class="daily-edit-checkin" id="dailyChooseRoute">Выбрать маршрут</button></div>'+(active.length?active.map(t=>taskCard(t,false)).join(''):'<div class="daily-empty">На эту дату нет активных заданий 90-дневных маршрутов. Можно выбрать направление и запланировать следующий шаг.</div>')+'</section><section class="daily-plan-section daily-debts-section"><div class="daily-section-heading"><div><span class="daily-hub-eyebrow">БЕЗ САМООБВИНЕНИЙ</span><h2>Незавершённое с прошлых дней</h2><p>Это задачи, выполнение которых пока не отмечено. Они не считаются автоматически невыполненными.</p></div></div>'+(overdue.length?'<details class="daily-debts" open><summary>Показать незавершённые шаги · '+overdue.length+'</summary>'+overdue.map(t=>taskCard(t,true)).join('')+'</details>':'<div class="daily-empty">Незавершённых шагов за предыдущие дни нет. Так держать!</div>')+'</section><div class="daily-plan-footer"><button type="button" class="daily-secondary-button" id="dailyRefresh">Обновить план</button><span>Отметки сохраняются в соответствующих 90-дневных маршрутах.</span></div>';
  host.querySelectorAll('[data-task-check]').forEach(input=>input.addEventListener('change',()=>{window.DIARY_ROUTES_API?.mark(input.dataset.domain,Number(input.dataset.day),input.checked);renderPlan()}));
  host.querySelectorAll('[data-open-domain]').forEach(button=>button.addEventListener('click',()=>window.DIARY_ROUTES_API?.open(button.dataset.openDomain,Number(button.dataset.openDay))));
@@ -48,5 +48,5 @@ function renderPlan(){
 }
 document.addEventListener('diary:routes-saved',()=>{if(section.classList.contains('active'))renderPlan()});
 document.addEventListener('diary:saved',()=>{if(section.classList.contains('active'))renderPlan()});
-if(dayLog.mood&&dayLog.affirmation){showPlan()}else{overlay();showPlan()}
+if(store.days[date]?.mood&&store.days[date]?.affirmation){showPlan()}else{overlay();showPlan()}
 })();
