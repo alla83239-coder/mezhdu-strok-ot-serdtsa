@@ -286,7 +286,8 @@ function initWeightLossPlanner(){
  $('wjSaveDaily').addEventListener('click',()=>{dayLog[dayKey]={edema:$('wjEdema').checked,breathless:$('wjBreathless').checked,movementDone:$('wjMovementDone').checked,feeling:$('wjFeeling').value};save();});
 
  const historyHost=$('wjHistoryList');
- const pastWeeks=Object.entries(state.weightJourney.weeks||{}).filter(([k])=>k!==weekKey).sort((a,b)=>b[0].localeCompare(a[0]));
+ const careWeekKey=(()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return isoFor(d)})();
+ const pastWeeks=Object.entries(state.weightJourney.weeks||{}).filter(([k])=>k!==careWeekKey).sort((a,b)=>b[0].localeCompare(a[0]));
  historyHost.innerHTML=pastWeeks.length?'':'<p class="wj-history-empty">После завершения первой недели здесь появятся её итоги и динамика.</p>';
  pastWeeks.forEach(([key,item])=>{const box=document.createElement('div');box.className='wj-history-row';const title=document.createElement('strong');title.textContent=new Date(key+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});const done=Object.values(item.days||{}).filter(Boolean).length;const info=document.createElement('span');info.textContent=done+'/7 дней отмечено'+(item.startWeight&&item.endWeight?' · '+(Number(item.endWeight)-Number(item.startWeight)>0?'+':'')+(Number(item.endWeight)-Number(item.startWeight)).toFixed(1)+' кг':'');const note=document.createElement('small');note.textContent=item.note||'Без комментария';box.append(title,info,note);historyHost.append(box)});
 initWeightLossPlanner();
