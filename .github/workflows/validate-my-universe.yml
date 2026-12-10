@@ -5,7 +5,7 @@ on:
       - 'my-universe/**'
       - '.github/workflows/validate-my-universe.yml'
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - 'my-universe/**'
       - '.github/workflows/validate-my-universe.yml'
