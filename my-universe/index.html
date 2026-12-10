@@ -657,7 +657,7 @@ q('#authClose')?.addEventListener('click',()=>showAuth(false));
 showAuth(true);
 setAuthStatus('Локальный режим · записи сохраняются на этом устройстве.');
 loadFamilyChildFeatures();
-window.addEventListener('storage',event=>{if(event.key===LOCAL_FAMILY_KEY)renderLocalChildFamily();});
+window.addEventListener('storage',event=>{if(event.key===LOCAL_FAMILY_KEY)renderLocalChildFamily();if(event.key==='myUniverse.familyProfile.v1'&&event.newValue){try{const profile=JSON.parse(event.newValue);let changed=false;if(!state.playerName&&profile.childName){state.playerName=String(profile.childName);changed=true}if(!state.playerAge&&profile.childAge){state.playerAge=String(profile.childAge);changed=true}if(!state.playerGenderExplicit&&profile.childGender&&state.playerGender!==profile.childGender){state.playerGender=profile.childGender;changed=true}if(changed){localStorage.setItem(KEY,JSON.stringify(state));renderAll();toast('Профиль обновлён из семейных настроек.')}}catch(e){console.warn('Family profile update skipped',e)}}});
 (function(){
  const key='myUniverse.wishBoard.v2',el=id=>document.getElementById(id);
  const legacyKey='myUniverse.wishBoard.v1';
