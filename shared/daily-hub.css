@@ -6,3 +6,10 @@
 .daily-task-copy small{display:block;color:var(--muted,#81766b);font-size:10px;margin-top:5px}
 .daily-task-check input:focus-visible+.daily-checkmark,.daily-open-task:focus-visible,.daily-edit-checkin:focus-visible{outline:2px solid #b99762;outline-offset:3px}
 @media(max-width:620px){.daily-summary-grid{grid-template-columns:1fr 1fr}.daily-reset-section,.daily-debts-section{padding:15px}}
+
+.daily-reset-action{align-items:start}
+.daily-step-list{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid #eee4d8}
+.daily-step-item{display:flex;align-items:flex-start;gap:8px;font-size:10px;line-height:1.5;color:#67594c;cursor:pointer}
+.daily-step-item input{flex:0 0 auto;margin:2px 0 0;accent-color:#7d8b70}
+.daily-step-item:has(input:checked) span{text-decoration:line-through;color:#8b9183}
+.daily-reset-action .daily-task-copy>p{font-weight:600}
