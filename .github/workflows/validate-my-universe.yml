@@ -50,6 +50,9 @@ jobs:
           
           const child = pages['my-universe/index.html'];
           const parent = pages['my-universe/parent.html'];
+          if (!parent.html.includes('id="status"') || !parent.script.includes("function message(t){const el=$('#status')")) {
+            throw new Error('Parent setup validation messages must target an accessible status region');
+          }
           const childFamilyKey = child.script.match(/const LOCAL_FAMILY_KEY=['"]([^'"]+)['"]/);
           const parentFamilyKey = parent.script.match(/const LOCAL_FAMILY_KEY=['"]([^'"]+)['"]/);
           if (!childFamilyKey || !parentFamilyKey || childFamilyKey[1] !== parentFamilyKey[1]) {
