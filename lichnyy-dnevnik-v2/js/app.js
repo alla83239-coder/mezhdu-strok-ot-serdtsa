@@ -402,6 +402,26 @@ if(cultureMonthKey(cultureSelectedDate)!==monthInput.value)cultureSelectedDate=m
 cultureResetForm();renderCulture();
 
 renderStages();renderDirections('homeDirections');renderDirections('directionGrid');renderSteps();renderDay();renderHundred();renderLifeChallenges();renderRoutine();updateProgress();renderHomeDashboard();
+window.DIARY_41DAY_API={
+ getPlan:function(dateValue){
+  const date=dateValue||new Date().toISOString().slice(0,10);
+  const target=new Date(date+'T12:00:00');
+  const start=new Date(2026,11,1,12,0,0);
+  const index=Math.floor((target-start)/86400000);
+  if(index<0||index>=41)return {date,index:null,day:null,actions:[],routine:[],events:[]};
+  const d=window.DIARY_DAYS[index],actions=dailyDirectionNames.map((name,n)=>({direction:n,title:name,action:actionFor(n,index),done:!!state.dailyActions?.[index+':'+n]?.done,note:state.dailyActions?.[index+':'+n]?.note||''}));
+  const routine=state.routine?.days?.[date]||{};
+  const blocks=(routine.blocks||[]).map(x=>({id:x.id,time:x.time||'',title:x.title||'Блок распорядка',done:!!x.done}));
+  const habits=habitNames.map((title,n)=>({id:String(n),title,done:!!routine.habits?.[n],kind:'habit'}));
+  const events=(state.culture?.events||[]).filter(x=>x&&x.date===date).map(x=>({id:x.id,title:x.title||'Мероприятие',place:x.place||'',type:x.type||'other',done:!!x.done}));
+  return {date,index,day:{title:d[0],task:d[1],focus:d[2],done:!!state.day.done[index],note:state.day.notes[index]||''},actions,routine:blocks,habits,events};
+ },
+ markDay:function(index,done){state.day.done[index]=!!done;save();return true},
+ markAction:function(index,direction,done){state.dailyActions=state.dailyActions||{};const key=index+':'+direction;state.dailyActions[key]={...(state.dailyActions[key]||{}),done:!!done};save();return true},
+ markRoutine:function(date,id,done){const d=state.routine?.days?.[date],x=d?.blocks?.find(v=>String(v.id)===String(id));if(!x)return false;x.done=!!done;d.updatedAt=new Date().toISOString();save();return true},
+ markHabit:function(date,id,done){const d=state.routine?.days?.[date];if(!d)return false;d.habits=d.habits||{};d.habits[Number(id)]=!!done;d.updatedAt=new Date().toISOString();save();return true},
+ markEvent:function(id,done){const x=(state.culture?.events||[]).find(v=>String(v.id)===String(id));if(!x)return false;x.done=!!done;save();return true}
+};
 window.diarySaveNow=save;window.diaryExportWord=exportDiaryWord;window.diaryShowView=showView;
 })();
 ;
