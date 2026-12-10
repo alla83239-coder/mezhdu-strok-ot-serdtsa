@@ -892,3 +892,23 @@ body{
 @media(max-width:900px){.app-shell-grouped .main-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:7px}.app-shell-grouped .nav-home-item,.app-shell-grouped .nav-utility{grid-column:1/-1}.app-shell-grouped .nav-group>summary{min-height:46px}.app-shell-grouped .nav-group-items{padding-bottom:8px}}
 @media(max-width:520px){.app-shell-grouped .main-nav{grid-template-columns:1fr}.app-shell-grouped .nav-group,.app-shell-grouped .nav-home-item,.app-shell-grouped .nav-utility{grid-column:1}.app-shell-grouped .nav-group>summary{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.app-shell-grouped .nav-group>summary:after{transition:none}}
+
+/* RED TEAM · stable grouped navigation, including modules mounted after initial render */
+.app-shell-grouped>.main-nav{width:100%;height:auto;max-height:none;min-height:0;overflow:visible;overscroll-behavior:contain}
+.app-shell-grouped>.main-nav>.nav-group{width:100%;min-width:0}
+.app-shell-grouped>.main-nav .nav-group-items{min-width:0}
+.app-shell-grouped>.main-nav .nav-btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.app-shell-grouped>.main-nav .nav-btn span{min-width:0;white-space:normal;line-height:1.45}
+.app-shell-grouped>.main-nav .nav-utility{width:100%}
+@media(max-width:900px){
+ .app-shell-grouped>.main-nav{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 0 18px;overflow:visible}
+ .app-shell-grouped>.main-nav>.nav-group,.app-shell-grouped>.main-nav>.nav-home-item,.app-shell-grouped>.main-nav>.nav-utility{width:100%;grid-column:auto}
+ .app-shell-grouped>.main-nav .nav-group>summary{min-height:46px}
+ .app-shell-grouped>.main-nav .nav-group-items{display:grid;gap:3px;padding:2px 8px 9px}
+ .app-shell-grouped>.main-nav .nav-group .nav-btn{min-height:40px;padding:9px 10px}
+}
+@media(max-width:520px){
+ .app-shell-grouped>.main-nav{display:flex;flex-direction:column;gap:8px}
+ .app-shell-grouped>.main-nav .nav-group,.app-shell-grouped>.main-nav .nav-home-item,.app-shell-grouped>.main-nav .nav-utility{grid-column:auto}
+ .app-shell-grouped>.main-nav .nav-group-items{padding-left:8px;padding-right:8px}
+}
