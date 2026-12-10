@@ -115,7 +115,6 @@ nav.replaceChildren();
 if(home){home.classList.add('nav-home-item');nav.append(home)}
 groups.forEach((g,index)=>{
  const members=items.filter(x=>!x.dataset.navStandalone&&(x.dataset.navCategory?x.dataset.navCategory===g.key:g.views.includes(x.dataset.view))&&x!==home&&x!==print);
- if(!members.length)return;
  const d=document.createElement('details');d.className='nav-group';d.dataset.group=g.key;
  const summary=document.createElement('summary');summary.append(icon(g.icon));const title=document.createElement('span');title.textContent=g.title;summary.append(title);
  const active=members.some(x=>x.classList.contains('active'));if(active)d.open=true;
