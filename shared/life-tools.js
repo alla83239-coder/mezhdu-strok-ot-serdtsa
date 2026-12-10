@@ -62,7 +62,7 @@ $('lt-shop-add-category').onclick=function(){var input=$('lt-shop-new-category')
  function localISODate(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
  var transferDate=$('lt-shop-transfer-date');if(transferDate){transferDate.value=d.shopping.financeDate||localISODate();transferDate.onchange=function(){d.shopping.financeDate=transferDate.value;save()}}
  $('lt-shop-transfer').onclick=function(){
-  var date=transferDate&&transferDate.value;if(!date||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)){alert('Выбери корректную дату покупок.');return}
+  var date=transferDate&&transferDate.value;if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Выбери корректную дату покупок.');return}
   var items=[];d.shopping.categories.forEach(function(cat){cat.items.forEach(function(item){items.push({id:String(item.id||uid()),name:String(item.name||'Без названия'),categoryId:String(cat.id||''),categoryName:String(cat.name||'Другое'),quantity:Math.max(0,Number(item.quantity)||0),unit:String(item.unit||'шт.'),price:Math.max(0,Number(item.price)||0),done:!!item.done})})});
   if(!items.length){alert('Список пока пуст. Добавь хотя бы одну позицию.');return}
   if(typeof window.diaryFinanceImportShopping!=='function'){alert('Финансовый планировщик пока не готов принять список. Обнови страницу и попробуй снова.');return}
