@@ -78,7 +78,7 @@ function markTask(t){
 function openTask(t){if(t.kind==='route')window.DIARY_ROUTES_API?.open?.(t.routeId,t.day);else if(t.kind==='program-day'||t.kind==='program-action')window.DIARY_41DAY_API?.openDay?.(t.index);else if(t.kind==='routine')window.DIARY_41DAY_API?.openRoutine?.(t.date);else if(t.kind==='event')window.DIARY_41DAY_API?.openCulture?.(t.date);else open(t.view)}
 function render(){
  const home=document.getElementById('view-home');if(!home)return;
- let host=home.querySelector('.home-guide');if(!host){host=document.createElement('section');host.className='home-guide';const anchor=home.querySelector('.home-command,.home-dashboard,.home-content')||home.firstElementChild;if(anchor)anchor.insertAdjacentElement('afterend',host);else home.append(host)}
+ let host=home.querySelector('.home-guide');if(!host){host=document.createElement('section');host.className='home-guide';const anchor=home.querySelector('.welcome-grid')||home.querySelector('.home-command,.home-dashboard,.home-content')||home.firstElementChild;if(anchor)anchor.insertAdjacentElement('afterend',host);else home.append(host)}
  const date=today(),stage=firstStep(),low=lowest(),greeting=new Date().getHours()<12?'Доброе утро':new Date().getHours()<18?'Добрый день':'Добрый вечер';
  const mood=cfg.moodByDate[date]||'',energy=cfg.energyByDate[date]||'',affirmationIndex=Number(cfg.affirmationByDate[date]||0)%affirmations.length;
  const {tasks,all}=buildToday(),debts=buildDebts();
