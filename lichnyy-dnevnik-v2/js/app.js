@@ -408,13 +408,12 @@ window.DIARY_41DAY_API={
   const target=new Date(date+'T12:00:00');
   const start=new Date(2026,11,1,12,0,0);
   const index=Math.floor((target-start)/86400000);
-  if(index<0||index>=41)return {date,index:null,day:null,actions:[],routine:[],events:[]};
-  const d=window.DIARY_DAYS[index],actions=dailyDirectionNames.map((name,n)=>({direction:n,title:name,action:actionFor(n,index),done:!!state.dailyActions?.[index+':'+n]?.done,note:state.dailyActions?.[index+':'+n]?.note||''}));
+  const inCycle=index>=0&&index<41,d=inCycle?window.DIARY_DAYS[index]:null,actions=inCycle?dailyDirectionNames.map((name,n)=>({direction:n,title:name,action:actionFor(n,index),done:!!state.dailyActions?.[index+':'+n]?.done,note:state.dailyActions?.[index+':'+n]?.note||''})):[];
   const routine=state.routine?.days?.[date]||{};
   const blocks=(routine.blocks||[]).map(x=>({id:x.id,time:x.time||'',title:x.title||'Блок распорядка',done:!!x.done}));
-  const habits=habitNames.map((title,n)=>({id:String(n),title,done:!!routine.habits?.[n],kind:'habit'}));
+  const habits=routine.habits?habitNames.map((title,n)=>({id:String(n),title,done:!!routine.habits?.[n],kind:'habit'})):[];
   const events=(state.culture?.events||[]).filter(x=>x&&x.date===date).map(x=>({id:x.id,title:x.title||'Мероприятие',place:x.place||'',type:x.type||'other',done:!!x.done}));
-  return {date,index,day:{title:d[0],task:d[1],focus:d[2],done:!!state.day.done[index],note:state.day.notes[index]||''},actions,routine:blocks,habits,events};
+  return {date,index:inCycle?index:null,day:d?{title:d[0],task:d[1],focus:d[2],done:!!state.day.done[index],note:state.day.notes[index]||''}:null,actions,routine:blocks,habits,events};
  },
  markDay:function(index,done){state.day.done[index]=!!done;save();return true},
  markAction:function(index,direction,done){state.dailyActions=state.dailyActions||{};const key=index+':'+direction;state.dailyActions[key]={...(state.dailyActions[key]||{}),done:!!done};save();return true},
