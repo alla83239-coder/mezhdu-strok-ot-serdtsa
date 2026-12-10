@@ -152,15 +152,21 @@ const adoptLateItems=()=>{
 const sync=()=>{nav.querySelectorAll('.nav-group').forEach(g=>{const active=g.querySelector('.nav-btn.active');if(active)g.open=true;g.classList.toggle('has-active',!!active)});nav.querySelectorAll('.nav-btn').forEach(x=>{if(x.classList.contains('active'))x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
 const observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'))adoptLateItems();else sync()});
 observer.observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-// Delegated fallback: navigation items mounted by late-loading modules must remain clickable.
-if(nav.dataset.delegatedNavigation!=='true'){
- nav.dataset.delegatedNavigation='true';
+// Central capture-phase navigation: works for original and late-mounted menu items,
+// even when a feature module stops click bubbling or forgets its own handler.
+if(nav.dataset.delegatedNavigation!=='capture-v2'){
+ nav.dataset.delegatedNavigation='capture-v2';
  nav.addEventListener('click',event=>{
   const button=event.target.closest('button.nav-btn[data-view]');
   if(!button||!nav.contains(button))return;
   const target=button.dataset.view;
-  if(document.getElementById('view-'+target))window.diaryShowView?.(target);
- });
+  const view=document.getElementById('view-'+target);
+  if(!view){
+   console.warn('[diary navigation] target view is missing:',target,button);
+   return;
+  }
+  window.diaryShowView?.(target);
+ },true);
 }
 sync();
 };
