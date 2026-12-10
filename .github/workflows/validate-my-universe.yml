@@ -74,7 +74,14 @@ jobs:
             }
           }
 
-          const moveFn = parent.script.match(/function moveKitchenStep\(from,to,after\)\{[^}]*\}/);
+          if (!parent.script.includes("kgLetters').addEventListener('dragstart'") || !parent.script.includes("kgWord').addEventListener('drop'")) {
+  throw new Error('Kitchen word puzzle must support dragging letters into the answer field');
+}
+if (!parent.script.includes('scenarioEsc(x.time)')) {
+  throw new Error('Editable family-event duration must be escaped before rendering');
+}
+
+const moveFn = parent.script.match(/function moveKitchenStep\(from,to,after\)\{[^}]*\}/);
           if (!moveFn) throw new Error('Kitchen quest step-reorder function not found');
           const context = { state: { steps: [2, 0, 1] } };
           vm.runInNewContext(moveFn[0], context);
