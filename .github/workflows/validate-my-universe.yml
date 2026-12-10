@@ -56,6 +56,32 @@ jobs:
             throw new Error('Child and parent cabinets must use the same local family workspace key');
           }
           const profileStoreKey = 'myUniverse.familyProfile.v1';
+const hydrationCode = child.script.match(/let profileChanged=false;[\s\S]*?if\(profileChanged\)localStorage\.setItem\(KEY,JSON\.stringify\(state\)\)/);
+if (!hydrationCode) throw new Error('Child profile hydration code not found');
+const newChildState = { playerName: '', playerAge: '', playerGender: 'neutral', playerGenderExplicit: false };
+let savedChildProfile = null;
+vm.runInNewContext(hydrationCode[0], {
+  state: newChildState,
+  familyProfile: { childName: 'Тестовый ребёнок', childAge: '10', childGender: 'female' },
+  localStorage: { setItem: (key, value) => { savedChildProfile = { key, value: JSON.parse(value) }; } },
+  KEY: 'myUniverse.v1'
+});
+if (newChildState.playerName !== 'Тестовый ребёнок' || newChildState.playerAge !== '10' ||
+    newChildState.playerGender !== 'female' || !savedChildProfile || savedChildProfile.key !== 'myUniverse.v1') {
+  throw new Error('Empty child profile did not inherit parent name, age and gender');
+}
+const existingChildState = { playerName: 'Своё имя', playerAge: '12', playerGender: 'male', playerGenderExplicit: true };
+let overwriteCount = 0;
+vm.runInNewContext(hydrationCode[0], {
+  state: existingChildState,
+  familyProfile: { childName: 'Другое имя', childAge: '14', childGender: 'female' },
+  localStorage: { setItem: () => { overwriteCount++; } },
+  KEY: 'myUniverse.v1'
+});
+if (existingChildState.playerName !== 'Своё имя' || existingChildState.playerAge !== '12' ||
+    existingChildState.playerGender !== 'male' || overwriteCount !== 0) {
+  throw new Error('Parent setup overwrote an already configured child profile');
+}
 if (!child.script.includes("event.key==='myUniverse.familyProfile.v1'")) {
   throw new Error('An open child tab must accept parent profile updates without reload');
 }
