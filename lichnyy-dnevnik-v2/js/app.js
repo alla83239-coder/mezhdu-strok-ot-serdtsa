@@ -13,7 +13,27 @@ window.DIARY_DIRECTIONS=directions.map(d=>({title:d.title,chapters:d.chapters.ma
 const KEY='diary_41days_unified_v1',OLD='alla_personal_14day_journal_v1',OLD41='alla_41day_program_v1';
 const blank=()=>({version:2,day:{index:0,done:{},notes:{}},answers:{},chapterTrackers:{},dailyActions:{},routine:{days:{},tarotSelfSlots:'Вт / Чт / Вс · 20:00–20:45',tarotClientSlots:'Пн / Ср / Пт · 19:00–20:30'},goals:{main:'',steps:['','','']},hundred:{index:0,done:{},notes:{}},culture:{events:[]},daughter:{entries:[]},walks:[],health:[],habits:[],healthProfile:{},challenges:{},lifeChallenges:{},finance:{openingBalance:'',days:{},budgets:{}},videoPracticeProgress:{},updatedAt:null});
 let state=blank();window.diaryState=state;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state={...state,...saved,day:{...blank().day,...saved.day},answers:saved.answers||{},chapterTrackers:saved.chapterTrackers||{},dailyActions:saved.dailyActions||{},routine:{...blank().routine,...saved.routine,days:saved.routine?.days||{}},goals:{...blank().goals,...saved.goals},hundred:{...blank().hundred,...saved.hundred},culture:{...blank().culture,...saved.culture},daughter:{...blank().daughter,...saved.daughter,entries:saved.daughter?.entries||[]},walks:saved.walks||[],health:saved.health||[],habits:saved.habits||[],healthProfile:saved.healthProfile||{},challenges:saved.challenges||{},lifeChallenges:saved.lifeChallenges||{},finance:{...blank().finance,...saved.finance,days:saved.finance?.days||{}},videoPracticeProgress:saved.videoPracticeProgress||{}}}catch(e){}
-function migrate(){try{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o){Object.entries(o.answers||{}).forEach(([k,v])=>{if(state.answers['archive:'+k]===undefined)state.answers['archive:'+k]=v});state.goals.main ||= o.goalTracker?.goal||'';(o.goalTracker?.steps||[]).forEach((v,i)=>{if(v)state.goals.steps[i]=v});(o.goalTracker?.days||[]).forEach((v,i)=>{if(v){state.hundred.done[i]=!!v.done;state.hundred.notes[i]=v.action||''}});state.legacy=o}}catch(e){}try{const p=JSON.parse(localStorage.getItem(OLD41)||'null');if(p){Object.assign(state.day.done,p.done||{});Object.assign(state.day.notes,p.notes||{});state.legacy41=p}}catch(e){}}
+function migrate(){
+ const fillMissing=(target,source)=>{Object.entries(source||{}).forEach(([k,v])=>{if(!Object.prototype.hasOwnProperty.call(target,k))target[k]=v})};
+ try{
+  const o=JSON.parse(localStorage.getItem(OLD)||'null');
+  if(o){
+   Object.entries(o.answers||{}).forEach(([k,v])=>{const key='archive:'+k;if(!Object.prototype.hasOwnProperty.call(state.answers,key))state.answers[key]=v});
+   if(!String(state.goals.main||'').trim())state.goals.main=o.goalTracker?.goal||'';
+   (o.goalTracker?.steps||[]).forEach((v,i)=>{if(v&&!String(state.goals.steps[i]||'').trim())state.goals.steps[i]=v});
+   (o.goalTracker?.days||[]).forEach((v,i)=>{if(!Object.prototype.hasOwnProperty.call(state.hundred.done,i))state.hundred.done[i]=!!v.done;if(!Object.prototype.hasOwnProperty.call(state.hundred.notes,i))state.hundred.notes[i]=v.action||''});
+   state.legacy=o;
+  }
+ }catch(e){console.warn('Legacy journal migration skipped:',e)}
+ try{
+  const p=JSON.parse(localStorage.getItem(OLD41)||'null');
+  if(p){
+   fillMissing(state.day.done,p.done);
+   fillMissing(state.day.notes,p.notes);
+   state.legacy41=p;
+  }
+ }catch(e){console.warn('Legacy 41-day migration skipped:',e)}
+}
 migrate();const $=id=>document.getElementById(id);let currentChapter=null,questionIndex=0,selectedTrackerDay=0;
 function save(silent){state.updatedAt=new Date().toISOString();let persisted=false;try{localStorage.setItem(KEY,JSON.stringify(state));persisted=true}catch(e){console.error('Diary save failed:',e);if(!silent)alert('Не удалось сохранить изменения: хранилище браузера переполнено или недоступно. Данные пока остаются в открытой вкладке. Скачай резервную копию и освободи место перед закрытием страницы.')}updateProgress();renderHomeDashboard();if(!persisted)return false;window.dispatchEvent(new Event('diary:saved'));window.diaryRewardsCheck?.();return true}
 function updateProgress(){window.diaryState=state;const done=Object.values(state.day.done).filter(Boolean).length;['overallDone','programDone'].forEach(id=>{const el=$(id);if(el)el.textContent=done});['overallBar','programBar'].forEach(id=>{const el=$(id);if(el)el.style.width=Math.min(100,done/41*100)+'%'});const hint=$('overallHint');if(hint)hint.textContent=done?'Выполнено дней: '+done+'. Продолжай в своём темпе.':'Каждый небольшой шаг имеет значение.'}
