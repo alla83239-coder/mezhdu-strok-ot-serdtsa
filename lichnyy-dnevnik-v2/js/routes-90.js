@@ -268,10 +268,10 @@ window.DIARY_ROUTES_API={
   const start=new Date((state.startDate||today())+'T12:00:00');
   const offset=Math.floor((target-start)/86400000)+1;
   const currentDay=Math.max(1,Math.min(90,offset));
-  const active=offset>=1&&offset<=90?domains.map(d=>{const m=state.maps[d.id]||{days:{}};return {id:d.id,title:d.title,day:currentDay,action:daily(d,currentDay),done:!!m.days?.[currentDay]?.done}}):[];
-  const overdue=[];
-  if(offset>1)domains.forEach(d=>{const m=state.maps[d.id]||{days:{}};for(let n=1;n<Math.min(90,offset-1)+1;n++){if(!m.days?.[n]?.done)overdue.push({id:d.id,title:d.title,day:n,action:daily(d,n),done:false})}});
-  return {date:dateValue||today(),offset,currentDay,active,overdue,startDate:state.startDate};
+  const selected=domains.find(d=>d.id===state.active)||domains[0],selectedMap=state.maps[selected.id]||{days:{}};
+  const active=offset>=1&&offset<=90?[{id:selected.id,title:selected.title,day:currentDay,action:daily(selected,currentDay),done:!!selectedMap.days?.[currentDay]?.done}]:[];
+  const overdue=[];if(offset>1)for(let n=1;n<Math.min(90,offset-1)+1;n++)if(!selectedMap.days?.[n]?.done)overdue.push({id:selected.id,title:selected.title,day:n,action:daily(selected,n),done:false});
+  return {date:dateValue||today(),offset,currentDay,active,overdue,startDate:state.startDate,selectedRoute:selected.id,selectedTitle:selected.title,available:domains.map(d=>({id:d.id,title:d.title}))};
  },
  mark:function(id,day,done){
   const m=state.maps[id];if(!m||!m.days)return false;
