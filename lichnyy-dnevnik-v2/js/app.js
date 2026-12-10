@@ -253,7 +253,8 @@ function initWeightLossPlanner(){
  $('wjSaveReview').addEventListener('click',()=>{week.startWeight=$('wjStartWeight').value;week.endWeight=$('wjEndWeight').value;week.note=$('wjNote').value.trim();week.reviewedAt=isoToday();save();const a=Number(week.startWeight),b=Number(week.endWeight);let msg='Итог сохранён. Выполнено '+Object.values(week.days||{}).filter(Boolean).length+' из 7 ежедневных отметок.';if(a>0&&b>0)msg+=' Изменение веса: '+(b-a>0?'+':'')+(b-a).toFixed(1).replace('.',',')+' кг. Оценивай тенденцию по нескольким неделям, а не по одному измерению.';$('wjReviewResult').textContent=msg;});
 }
 
- 
+ // Create the weekly panel before attaching its dependent daily-care block.
+ initWeightLossPlanner();
  /* Ежедневный план питания, жидкости и нагрузки — без самостоятельных лечебных назначений. */
  const care=document.createElement('section');care.className='wj-care';care.innerHTML='<div class="wj-care-head"><div><span class="eyebrow">ПИТАНИЕ · ЖИДКОСТЬ · ДВИЖЕНИЕ</span><h4>Мой ежедневный план</h4><p>План настраивается по последним измерениям давления, весу, ИМТ и отметкам о самочувствии.</p></div><span class="wj-care-date">'+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</span></div><div class="wj-bp-alert" id="wjBpAlert"></div><div class="wj-care-grid"><article><h5>Рацион на день</h5><div id="wjMenu"></div></article><article><h5>Движение с учётом давления</h5><div id="wjActivity"></div></article><article><h5>Жидкость</h5><div id="wjFluid"></div></article><article><h5>Контроль дня</h5><div id="wjDailyLog"></div></article></div>';
  $('wjSummary').insertAdjacentElement('afterend',care);
