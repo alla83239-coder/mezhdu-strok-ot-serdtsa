@@ -56,6 +56,9 @@ jobs:
             throw new Error('Child and parent cabinets must use the same local family workspace key');
           }
           const profileStoreKey = 'myUniverse.familyProfile.v1';
+if (!child.script.includes("event.key==='myUniverse.familyProfile.v1'")) {
+  throw new Error('An open child tab must accept parent profile updates without reload');
+}
 if (!child.script.includes('familyProfile.childName') || !child.script.includes('familyProfile.childAge') || !parent.script.includes(profileStoreKey)) {
   throw new Error('Child cabinet must inherit the configured child name and age from the parent family profile');
 }
