@@ -24,9 +24,9 @@ function init(){
   return '<article class="challenge21-card" data-c21="'+p.id+'"><span class="eyebrow">'+p.area+'</span><h3>'+p.title+'</h3><video controls playsinline preload="metadata" poster="assets/videos/'+p.file+'.jpg"><source src="assets/videos/'+p.file+'.mp4" type="video/mp4">Видео не поддерживается браузером.</video><p>'+p.intro+'</p><div class="challenge21-controls"><label>Дата начала<input type="date" data-c21-start value="'+esc(start)+'"></label><button class="outline-button" type="button" data-c21-today>Начать сегодня</button></div><div class="challenge21-progress"><i data-c21-bar style="width:'+(done.length/21*100)+'%"></i></div><strong data-c21-count>'+done.length+' / 21 дней</strong><div class="challenge21-calendar"></div><p class="challenge21-note"></p><button class="text-button" type="button" data-c21-reset>Сбросить челлендж</button></article>';
  }
  const hs=document.createElement('section');hs.className='challenge21-wrap';hs.innerHTML='<div class="view-heading"><span class="eyebrow">21 ДЕНЬ · ДВИЖЕНИЕ</span><h2>Зарядка и активность</h2><p>Три самостоятельные видеопрограммы с отдельными календарями и прогрессом.</p></div><div class="challenge21-grid">'+P.slice(1).map(card).join('')+'</div><p class="health-privacy">Выбирай комфортную нагрузку. При боли, головокружении или необычной одышке остановись. При медицинских ограничениях согласуй упражнения с врачом.</p>';
- health.append(hs);
+ const healthAnchor=health.querySelector('.tracker-tabs');if(healthAnchor)health.insertBefore(hs,healthAnchor);else health.append(hs);
  const ds=document.createElement('section');ds.className='challenge21-wrap';ds.innerHTML='<div class="view-heading"><span class="eyebrow">21 ДЕНЬ · ПРОСТРАНСТВО</span><h2>Челлендж «Дом в порядке»</h2><p>Один небольшой участок за раз — без генеральной уборки и перегрузки.</p></div><div class="challenge21-grid">'+card(P[0])+'</div>';
- home.append(ds);
+ const homeAnchor=home.querySelector('.lt-view');if(homeAnchor)home.insertBefore(ds,homeAnchor);else home.append(ds);
  function render(){
   P.forEach(p=>{
    const el=document.querySelector('[data-c21="'+p.id+'"]');if(!el)return;
