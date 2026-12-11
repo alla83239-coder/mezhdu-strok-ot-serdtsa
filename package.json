@@ -1,14 +1,15 @@
 {
   "name": "mezhdu-strok-desktop",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
-  "description": "Windows desktop app for the personal Between the Lines diary",
+  "description": "Windows desktop apps for personal and public Between the Lines diaries",
   "main": "desktop/main.js",
   "scripts": {
     "start": "electron .",
     "build:win": "electron-builder --win nsis --x64 --publish never",
+    "build:win:public": "electron-builder --win nsis --x64 --config desktop/public-builder.yml --publish never",
     "release": "electron-builder --win nsis --x64 --publish always",
-    "build:win:public": "electron-builder --win nsis --x64 --config desktop/public-builder.yml --publish never"
+    "release:public": "electron-builder --win nsis --x64 --config desktop/public-builder.yml --publish always"
   },
   "devDependencies": {
     "electron": "^45.6.1",

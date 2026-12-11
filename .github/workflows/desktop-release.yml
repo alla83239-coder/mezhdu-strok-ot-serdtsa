@@ -1,4 +1,4 @@
-name: Build Windows desktop installer
+name: Build Windows desktop installers
 
 on:
   workflow_dispatch:
@@ -18,23 +18,28 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install
-
-      - name: Build Windows installer
+      - name: Build personal diary installer
         run: npm run build:win
-
-      - name: Upload installer preview
+      - name: Build public diary installer
+        run: npm run build:win:public
+      - name: Upload personal installer preview
         uses: actions/upload-artifact@v4
         with:
-          name: mezhdu-strok-windows-installer
+          name: mezhdu-strok-personal-windows-installer
           path: desktop-dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload public installer preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: mezhdu-strok-public-windows-installer
+          path: desktop-dist-public/*.exe
           if-no-files-found: error
           retention-days: 14
 
@@ -44,15 +49,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install
-
       - name: Ensure version tag exists
         shell: pwsh
         run: |
@@ -63,8 +65,11 @@ jobs:
             git tag $tag
             git push origin $tag
           }
-
-      - name: Build and publish Windows installer
+      - name: Build and publish personal diary installer
         run: npm run release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish public diary installer
+        run: npm run release:public
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
