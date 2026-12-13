@@ -1,12 +1,9 @@
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
-const path = require('node:path');
 const { autoUpdater } = require('electron-updater');
 
-const DIARIES = {
-  personal: 'https://alla83239-coder.github.io/mezhdu-strok-ot-serdtsa/lichnyy-dnevnik-v2/?source=desktop',
-  shared: 'https://alla83239-coder.github.io/mezhdu-strok-ot-serdtsa/public-diary/?source=desktop'
-};
+const PERSONAL_DIARY_URL = 'https://alla83239-coder.github.io/mezhdu-strok-ot-serdtsa/lichnyy-dnevnik-v2/?source=desktop';
 const TRUSTED_HOST = 'alla83239-coder.github.io';
+const TRUSTED_PATH = '/mezhdu-strok-ot-serdtsa/lichnyy-dnevnik-v2/';
 let mainWindow;
 let updatePromptShown = false;
 
@@ -15,7 +12,7 @@ function isTrustedDiaryUrl(rawUrl) {
     const url = new URL(rawUrl);
     return url.protocol === 'https:' &&
       url.hostname === TRUSTED_HOST &&
-      url.pathname.startsWith('/mezhdu-strok-ot-serdtsa/');
+      url.pathname.startsWith(TRUSTED_PATH);
   } catch {
     return false;
   }
@@ -29,10 +26,9 @@ function createWindow() {
     minHeight: 680,
     show: false,
     backgroundColor: '#f5f0e9',
-    title: 'Между строк — Дневник',
+    title: 'Между строк — Личный дневник',
     autoHideMenuBar: true,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
@@ -45,20 +41,13 @@ function createWindow() {
     return { action: 'deny' };
   });
   mainWindow.webContents.on('will-navigate', (event, url) => {
-    if (url.startsWith('file://') || isTrustedDiaryUrl(url)) return;
+    if (isTrustedDiaryUrl(url)) return;
     event.preventDefault();
     if (url.startsWith('https://') || url.startsWith('mailto:')) shell.openExternal(url);
   });
-  mainWindow.loadFile(path.join(__dirname, 'home.html'));
+  mainWindow.loadURL(PERSONAL_DIARY_URL);
   mainWindow.on('closed', () => { mainWindow = null; });
 }
-
-ipcMain.handle('diary:open', async (_event, key) => {
-  const target = DIARIES[key];
-  if (!target || !mainWindow) return false;
-  await mainWindow.loadURL(target);
-  return true;
-});
 
 ipcMain.handle('app:version', () => app.getVersion());
 
