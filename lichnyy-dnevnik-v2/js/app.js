@@ -105,10 +105,11 @@ window.diaryFinanceDeleteShoppingList=function(date){
   var day=state.finance.days&&state.finance.days[dayIndex];
   if(day){
    day.categories=day.categories||{};
+   var oldUnassigned=financeNumber(day.shoppingImportedUnassigned);
+   var legacy=day.legacySpent!==undefined?financeNumber(day.legacySpent):Math.max(0,financeNumber(day.spent)-financeCategoryTotal(day));
    var imported=day.shoppingImportedCategories||{};
    Object.keys(imported).forEach(function(key){var remaining=Math.max(0,financeNumber(day.categories[key])-financeNumber(imported[key]));if(remaining>0)day.categories[key]=Number(remaining.toFixed(2));else delete day.categories[key]});
-   var oldUnassigned=financeNumber(day.shoppingImportedUnassigned);
-   if(oldUnassigned>0){var legacy=day.legacySpent!==undefined?financeNumber(day.legacySpent):Math.max(0,financeNumber(day.spent)-financeCategoryTotal(day));day.legacySpent=Math.max(0,Number((legacy-oldUnassigned).toFixed(2)))}
+   if(oldUnassigned>0)day.legacySpent=Math.max(0,Number((legacy-oldUnassigned).toFixed(2)))
    day.shoppingImportedCategories={};day.shoppingImportedUnassigned=0;day.spent=financeSpentFor(day);
   }
  }
