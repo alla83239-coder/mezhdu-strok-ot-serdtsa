@@ -60,7 +60,14 @@ function init(){
  q('[data-sl-next]').addEventListener('click',()=>{save();selected=Math.min(20,selected+1);render()});
  q('[data-sl-start]').addEventListener('change',e=>{data.startDate=e.target.value;window.diarySaveNow?.();render()});
  q('[data-sl-today]').addEventListener('click',()=>{data.startDate=today();window.diarySaveNow?.();render()});
- const btn=document.createElement('button');btn.type='button';btn.className='nav-btn';btn.dataset.view='self-love-challenge';btn.dataset.navCategory='growth';btn.dataset.navLabel='21 дней любви к себе';btn.textContent='21 день любви к себе';nav.append(btn);
+ const btn=document.createElement('button');btn.type='button';btn.className='nav-btn';btn.dataset.view='self-love-challenge';btn.dataset.navCategory='planning';btn.dataset.navLabel='21 день любви к себе';btn.textContent='21 день любви к себе';nav.append(btn);
+ const hub=document.getElementById('view-challenges');
+ if(hub&&!hub.querySelector('[data-self-love-entry]')){
+  const card=document.createElement('article');card.dataset.selfLoveEntry='true';card.className='self-love-hub-card';
+  card.innerHTML='<div><span class="eyebrow">НОВЫЙ ЧЕЛЛЕНДЖ · 21 ДЕНЬ</span><h3>21 день любви к себе</h3><p>Забота о теле, личные границы, отдых, маленькие радости и уважение к собственным потребностям. Один посильный шаг в день.</p></div><button type="button" class="primary-button" data-open-self-love>Начать челлендж →</button>';
+  hub.prepend(card);
+  card.querySelector('[data-open-self-love]').addEventListener('click',()=>window.diaryShowView?.('self-love-challenge'));
+ }
  render();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
