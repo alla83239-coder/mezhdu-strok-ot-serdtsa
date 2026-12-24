@@ -34,7 +34,7 @@ function migrate(){
   }
  }catch(e){console.warn('Legacy 41-day migration skipped:',e)}
 }
-migrate();const $=id=>document.getElementById(id);let currentChapter=null,questionIndex=0,selectedTrackerDay=0;
+migrate();window.diaryState=state;const $=id=>document.getElementById(id);let currentChapter=null,questionIndex=0,selectedTrackerDay=0;
 function save(silent){state.updatedAt=new Date().toISOString();let persisted=false;try{localStorage.setItem(KEY,JSON.stringify(state));persisted=true}catch(e){console.error('Diary save failed:',e);if(!silent)alert('Не удалось сохранить изменения: хранилище браузера переполнено или недоступно. Данные пока остаются в открытой вкладке. Скачай резервную копию и освободи место перед закрытием страницы.')}updateProgress();renderHomeDashboard();if(!persisted)return false;window.dispatchEvent(new Event('diary:saved'));window.diaryRewardsCheck?.();return true}
 function updateProgress(){window.diaryState=state;const done=Object.values(state.day.done).filter(Boolean).length;['overallDone','programDone'].forEach(id=>{const el=$(id);if(el)el.textContent=done});['overallBar','programBar'].forEach(id=>{const el=$(id);if(el)el.style.width=Math.min(100,done/41*100)+'%'});const hint=$('overallHint');if(hint)hint.textContent=done?'Выполнено дней: '+done+'. Продолжай в своём темпе.':'Каждый небольшой шаг имеет значение.'}
 
